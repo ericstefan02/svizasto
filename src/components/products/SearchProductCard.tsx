@@ -1,0 +1,63 @@
+/* eslint-disable react-native/no-inline-styles */
+import {Image, Text, View} from 'react-native';
+import {Product} from '../../interfaces';
+import ProductLabel from './ProductLabel';
+import {Pressable} from 'react-native';
+import {useCustomNavigation} from '../../hooks/useCustomNavigation';
+import ProductCartControl from './ProductCartControl';
+
+interface SearchProductCardProps {
+  product: Product;
+  holderClassName?: string;
+}
+
+const SearchProductCard: React.FC<SearchProductCardProps> = ({
+  product,
+  holderClassName = '',
+}) => {
+  const navigation = useCustomNavigation();
+
+  return (
+    <Pressable
+      onPress={() => {
+        navigation.navigate('SingleProduct', {product});
+      }}
+      className={`${holderClassName} flex-row rounded-md border border-primary-600/80 relative`}>
+      <Image
+        source={{uri: product.url}}
+        style={{width: 124, height: '100%', minHeight: 124}}
+        className="rounded-l-md"
+      />
+      <View className="bg-primary-800 flex-1 rounded-r-md p-4">
+        <Text className="text-neutral-50 text-lg font-bold ">
+          {product.name}
+        </Text>
+        <Text className="text-neutral-50 text-sm font-medium my-1">
+          {product.manufacturer}
+        </Text>
+        <View className="mt-auto flex-row items-center gap-1">
+          <Text className="text-xl font-semibold text-neutral-50">
+            {product.price}
+          </Text>
+          <Text className="text-neutral-50 font-medium text-sm mt-1">
+            din / {product.unit}
+          </Text>
+        </View>
+      </View>
+      <View className="absolute left-0 top-0">
+        {product.label && (
+          <ProductLabel
+            label={product.label}
+            iconLabel={true}
+            fullBorder={true}
+          />
+        )}
+      </View>
+      <View className="absolute right-4 bottom-4">
+        <ProductCartControl product={product} size="sm" />
+      </View>
+    </Pressable>
+  );
+};
+
+export default SearchProductCard;
