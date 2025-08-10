@@ -2,7 +2,7 @@
 import {Image, Pressable, Text, View} from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useCustomNavigation} from '../../hooks/useCustomNavigation';
-import {colors} from '../../configs/colors';
+import {colors} from '../../configs/colors.js';
 
 interface HeaderBasicBarProps {
   screenName: string;

@@ -3,7 +3,7 @@ import {Product} from '../../interfaces';
 import useCartStore from '../../stores/useCartStore';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import {colors} from '../../configs/colors';
+import {colors} from '../../configs/colors.js';
 
 type cardSize = 'sm' | 'lg';
 
@@ -20,7 +20,7 @@ const ProductCartControl: React.FC<ProductCartControlProps> = ({
   const addProduct = useCartStore(state => state.addProduct);
   const removeProduct = useCartStore(state => state.removeProduct);
   const updateQuantity = useCartStore(state => state.updateQuantity);
-  const productCount = products.find(p => p.name === product.name)?.quantity;
+  const productCount = products.find(p => p.id === product.id)?.quantity;
 
   const decreaseDisabled = productCount === 1;
 

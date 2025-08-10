@@ -3,65 +3,31 @@ import {SafeAreaView} from 'react-native-safe-area-context';
 import HeaderBar from '../components/layout/HeaderBar';
 import BottomNavigationBar from '../components/layout/BottomNavigationBar';
 import TitleText from '../components/common/TitleText';
+import CategoryCard from '../components/category/CategoryCard';
+import useCategoriesStore from '../stores/useCategoriesStore';
 import {Category} from '../interfaces';
-import CategoryCard from '../components/products/CategoryCard';
 
 const Categories: React.FC = () => {
-  const categories: Category[] = [
-    {
-      name: 'Mesara',
-      icon: 'drumstick-bite',
-    },
-    {
-      name: 'Mlekara',
-      icon: 'cheese',
-    },
-    {
-      name: 'Pekara',
-      icon: 'bread-slice',
-    },
-    {
-      name: 'Slatkiši',
-      icon: 'candy-cane',
-    },
-    {
-      name: 'Obroci',
-      icon: 'utensils',
-    },
-    {
-      name: 'Prirodna pića',
-      icon: 'glass-water',
-    },
-    {
-      name: 'Zimnica',
-      icon: 'pepper-hot',
-    },
-    {
-      name: 'Konzervisano',
-      icon: 'jar',
-    },
-    {
-      name: 'Žitarice',
-      icon: 'wheat-awn',
-    },
-    {
-      name: 'Namirnice',
-      icon: 'basket-shopping',
-    },
-    {
-      name: 'Svi proizvodi',
-      icon: 'list',
-    },
-  ];
+  const categories = useCategoriesStore(state => state.parentCategories);
+
+  const allProductsCategory: Category = {
+    id: 0,
+    name: 'Svi proizvodi',
+    picture: 'bla',
+    parentCategory: null,
+    childCategories: [],
+  };
+
+  const allParentCategories = [...categories, allProductsCategory];
 
   return (
     <SafeAreaView className="flex-1 bg-primary-700">
       <HeaderBar />
-      <ScrollView className="px-4 gap-4">
+      <ScrollView className="px-4 gap-4" showsVerticalScrollIndicator={false}>
         <TitleText text="Kategorije" />
         <View className="my-4 gap-4 flex-row flex-1 basis-2 flex-wrap">
-          {categories.map(c => (
-            <CategoryCard category={c} key={c.name} />
+          {allParentCategories.map(c => (
+            <CategoryCard category={c} key={c.id.toString()} />
           ))}
         </View>
       </ScrollView>

@@ -1,7 +1,7 @@
 import {Pressable, Text, View} from 'react-native';
 import type {BottomNavigationTab} from '../../interfaces';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import {colors} from '../../configs/colors';
+import {colors} from '../../configs/colors.js';
 
 interface BottomNavigationTabProps {
   tab: BottomNavigationTab;

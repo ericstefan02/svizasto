@@ -1,14 +1,86 @@
-import {Pressable, Text, View} from 'react-native';
+import {Linking, Pressable, Text, View} from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import {colors} from '../../configs/colors';
+import {colors} from '../../configs/colors.js';
 import UserPicture from '../User/UserPicture';
 import useCartStore from '../../stores/useCartStore';
 import {useCustomNavigation} from '../../hooks/useCustomNavigation';
+import React, {useState} from 'react';
+import SideModal from '../common/SideModal';
+import useUserStore from '../../stores/useUserStore';
+import {SideMenuItemType} from '../../interfaces/index.js';
+import SideMenuSection from '../common/SideMenuSection';
+import {useLogin} from '../../hooks/useLogin';
+import Toast from 'react-native-toast-message';
 
 const HeaderBar = () => {
   const navigation = useCustomNavigation();
 
   const productsInCart = useCartStore(state => state.products.length);
+  const user = useUserStore(state => state.user);
+
+  const {logout} = useLogin();
+
+  const [isSideModalOpen, setIsSideModalOpen] = useState<boolean>(false);
+
+  const handleLogout = async () => {
+    await logout();
+    navigation.replace('Login');
+  };
+
+  const navigateToUserProfile = () => {
+    navigation.navigate('UserProfile');
+    setIsSideModalOpen(false);
+  };
+
+  const navigateToLogin = () => {
+    navigation.navigate('Login');
+    setIsSideModalOpen(false);
+  };
+
+  const openContactMail = () => {
+    try {
+      // TODO: dodati mejl
+      Linking.openURL('mailto:contact@underdogz.com');
+      setIsSideModalOpen(false);
+    } catch {
+      Toast.show({
+        type: 'error',
+        text1: 'Greška',
+        text2: 'Nije moguće otvoriti mail aplikaciju',
+      });
+    }
+  };
+
+  const contactMenuItems: SideMenuItemType[] = [
+    {
+      text: 'Putem mejla',
+      icon: 'mail-outline',
+      onPress: openContactMail,
+    },
+  ];
+
+  const loggedInMenuItems = [
+    {
+      text: 'Podešavanja',
+      icon: 'settings-outline',
+      onPress: navigateToUserProfile,
+    },
+    {
+      text: 'Izloguj se',
+      icon: 'log-out-outline',
+      onPress: handleLogout,
+    },
+  ];
+
+  const loggedOutMenuItems = [
+    {
+      text: 'Uloguj se',
+      icon: 'log-in-outline',
+      onPress: navigateToLogin,
+    },
+  ];
+
+  const userMenuItems = user?.id ? loggedInMenuItems : loggedOutMenuItems;
 
   const productsCount = () => {
     if (productsInCart < 10) {
@@ -19,11 +91,17 @@ const HeaderBar = () => {
 
   return (
     <View className="flex-row items-center w-full h-16 p-4">
-      <Pressable>
+      <Pressable
+        onPress={() => {
+          setIsSideModalOpen(true);
+        }}>
         <Ionicons name="menu-outline" size={24} color={colors.secondary_500} />
       </Pressable>
       <View className="flex-row items-center ml-auto gap-4">
-        <Pressable>
+        <Pressable
+          onPress={() => {
+            navigation.navigate('Notifications');
+          }}>
           <Ionicons
             name="notifications-outline"
             size={24}
@@ -48,8 +126,24 @@ const HeaderBar = () => {
             </View>
           )}
         </Pressable>
-        <UserPicture />
+        <UserPicture user={user} />
       </View>
+      <SideModal
+        isOpen={isSideModalOpen}
+        onClose={() => setIsSideModalOpen(false)}>
+        <View className="gap-4">
+          <SideMenuSection
+            title="Kontakt"
+            items={contactMenuItems}
+            onClose={() => setIsSideModalOpen(false)}
+          />
+
+          <React.Fragment>
+            <View className="h-px w-full bg-primary-600" />
+            <SideMenuSection title="Moj profil" items={userMenuItems} />
+          </React.Fragment>
+        </View>
+      </SideModal>
     </View>
   );
 };

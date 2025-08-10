@@ -4,28 +4,16 @@ import Carousel from 'react-native-reanimated-carousel';
 import {Manufacturer} from '../../interfaces';
 import ManufacturerCard from './ManufacturerCard';
 
-const ManufacturersCarousel: React.FC = () => {
+interface ManufacturersCarouselProps {
+  manufacturers: Manufacturer[];
+}
+
+const ManufacturersCarousel: React.FC<ManufacturersCarouselProps> = ({
+  manufacturers,
+}) => {
   const progress = useSharedValue<number>(0);
 
   const width = Dimensions.get('window').width;
-
-  const manufacturers: Manufacturer[] = [
-    {
-      name: 'Takovo',
-      image:
-        'https://swisslion-takovo.com/wp-content/uploads/2022/05/swisslion-takovo-logo-500x400-1.webp',
-    },
-    {
-      name: 'Zlatiborac',
-      image:
-        'https://infomediagroup.rs/wp-content/uploads/2021/10/Zlatiborac.png',
-    },
-    {
-      name: 'Yuhor',
-      image:
-        'https://yuhor.rs/wp-content/uploads/2024/10/yuhor_logo_2024_home_hero-en.png',
-    },
-  ];
 
   const renderItem = ({item}: any) => {
     return <ManufacturerCard manufacturer={item} />;

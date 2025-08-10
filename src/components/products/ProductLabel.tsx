@@ -1,10 +1,10 @@
 import {Text, View} from 'react-native';
-import type {Label} from '../../interfaces';
+import type {supplierLevel} from '../../interfaces';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import {colors} from '../../configs/colors';
+import {colors} from '../../configs/colors.js';
 
 interface ProductLabelProps {
-  label: Label;
+  label: supplierLevel;
   fullBorder?: boolean;
   iconLabel?: boolean;
 }

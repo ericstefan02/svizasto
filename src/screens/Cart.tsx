@@ -4,14 +4,32 @@ import useCartStore from '../stores/useCartStore';
 import {useCustomNavigation} from '../hooks/useCustomNavigation';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import {FlatList, ListRenderItem, Text, View} from 'react-native';
-import {CartProduct} from '../interfaces';
-import {useCallback, useMemo} from 'react';
-import {colors} from '../configs/colors';
+import {
+  CartProduct,
+  CreateOrder,
+  PaymentOption,
+  PaymentType,
+  UserAddress,
+} from '../interfaces';
+import {useCallback, useEffect, useMemo, useState} from 'react';
+import {colors} from '../configs/colors.js';
 import Button from '../components/common/Button';
 import CartProductCard from '../components/products/CartProductCard';
+import useUserStore from '../stores/useUserStore';
+import Toast from 'react-native-toast-message';
+import CustomModal from '../components/common/CustomModal';
+import CustomSwipeButton from '../components/common/CustomSwipeButton';
+import {useUserAddresses} from '../hooks/useUserAddresses';
+import CustomSelectModal from '../components/common/CustomSelectModal';
+import {formatUserAddress} from '../utils/index';
+import orderServices from '../services/orderServices';
+import Input from '../components/common/Input';
 
 const Cart: React.FC = () => {
+  const navigation = useCustomNavigation();
+
   const products = useCartStore(state => state.products);
+  const clearProducts = useCartStore(state => state.clearProducts);
 
   const fullProductsPrice = useMemo(() => {
     return products
@@ -19,9 +37,55 @@ const Cart: React.FC = () => {
       .toFixed(2);
   }, [products]);
 
-  const navigation = useCustomNavigation();
+  const user = useUserStore(state => state.user);
+  const favoritePaymentMethod = useUserStore(
+    state => state.favoritePaymentMethod,
+  );
+  const favoriteAddress = useUserStore(state => state.favoriteAddress);
+  const setFavoritePaymentMethod = useUserStore(
+    state => state.setFavoritePaymentMethod,
+  );
+  const setFavoriteAddress = useUserStore(state => state.setFavoriteAddress);
 
-  const renderItem: ListRenderItem<CartProduct> = useCallback(
+  const userAddresses = useUserAddresses();
+
+  // TODO: prosiriti ovo sa karticama
+  const paymentOptions: PaymentOption[] = [
+    {
+      text: 'Pouzećem',
+      value: 'CASH',
+      icon: 'cash',
+    },
+  ];
+
+  const [paymentMethod, setPaymentMethod] = useState<PaymentOption | null>(
+    null,
+  );
+  const [paymentMethodError, setPaymentMethodError] = useState<string>('');
+
+  const [selectedAddress, setSelectedAddress] = useState<UserAddress | null>(
+    null,
+  );
+
+  const [selectedAddressError, setSelectedAddressError] = useState<string>('');
+
+  const [note, setNote] = useState<string>('');
+
+  const [loading, setLoading] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (favoritePaymentMethod) {
+      setPaymentMethod(favoritePaymentMethod);
+    }
+    if (favoriteAddress) {
+      setSelectedAddress(favoriteAddress);
+    }
+  }, [favoriteAddress, favoritePaymentMethod]);
+
+  const [showFinishOrderModal, setShowFinishOrderModal] =
+    useState<boolean>(false);
+
+  const renderCartItem: ListRenderItem<CartProduct> = useCallback(
     ({item, index}) => {
       return (
         <CartProductCard
@@ -55,14 +119,102 @@ const Cart: React.FC = () => {
     );
   };
 
+  const handleOrder = async () => {
+    if (!user) {
+      Toast.show({
+        text1: 'Greška',
+        text2: 'Porudžbinu mogu izvršiti samo registrovani korisniici',
+        type: 'error',
+      });
+      navigation.navigate('Login');
+      return;
+    }
+    setShowFinishOrderModal(true);
+  };
+
+  const checkOrderDetails = () => {
+    const isAddressValid = !!selectedAddress;
+    if (!isAddressValid) {
+      setSelectedAddressError('Adresa je obavezna');
+    }
+    const isPaymentMethodValid = !!paymentMethod;
+    if (!isPaymentMethodValid) {
+      setPaymentMethodError('Način plaćanja je obavezan');
+    }
+
+    return isAddressValid && isPaymentMethodValid;
+  };
+
+  const formatItemsForOrder = (productsForOrder: CartProduct[]) => {
+    return productsForOrder.map(p => ({
+      id: p.id,
+      name: p.name,
+      picture: p.picture,
+      price: +p.price,
+      marketPrice: p.marketPrice ? +p.marketPrice : null,
+      weight: +p.weight,
+      unit: p.unit,
+      quantity: p.quantity,
+    }));
+  };
+
+  const finishTheOrder = async () => {
+    const isValid = checkOrderDetails();
+    if (!isValid) {
+      return;
+    }
+    try {
+      setLoading(true);
+
+      const body: CreateOrder = {
+        userId: user?.id as string,
+        paymentType: paymentMethod?.value as PaymentType,
+        userAddressId: selectedAddress?.id as number,
+        items: formatItemsForOrder(products),
+        notes: note,
+      };
+
+      await orderServices.createAnOrder(body);
+
+      if (!favoriteAddress && selectedAddress) {
+        setFavoriteAddress(selectedAddress);
+      }
+      if (!favoritePaymentMethod && paymentMethod) {
+        setFavoritePaymentMethod(paymentMethod);
+      }
+      setShowFinishOrderModal(false);
+      navigation.navigate('Home');
+      Toast.show({
+        type: 'success',
+        text1: 'Uspeh',
+        text2:
+          'Uspešno obavljena porudžbina, poslaćemo vam detalje putem mejla',
+        onHide() {
+          clearProducts();
+        },
+      });
+    } catch (err) {
+      console.log('Error while creating order', err);
+      setShowFinishOrderModal(false);
+      Toast.show({
+        type: 'error',
+        text1: 'Greška',
+        text2:
+          'Žao nam je, došlo je do greške prilikom kreiranja vaše porudžbine',
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <SafeAreaView className="flex-1 bg-primary-700">
       <HeaderBasicBar screenName="Korpa" />
       <FlatList
         data={products}
         className="px-4 my-4"
-        renderItem={renderItem}
-        keyExtractor={item => item.name}
+        renderItem={renderCartItem}
+        keyExtractor={item => item.id.toString()}
         showsVerticalScrollIndicator={false}
         contentContainerClassName={products.length ? '' : 'my-auto'}
         ListEmptyComponent={renderListEmpty}
@@ -77,9 +229,76 @@ const Cart: React.FC = () => {
               {fullProductsPrice} din
             </Text>
           </View>
-          <Button text="Poruči" type="outlined" />
+          <Button text="Poruči" type="outlined" onPress={handleOrder} />
         </View>
       )}
+      <CustomModal
+        isVisible={showFinishOrderModal}
+        onClose={() => {
+          setShowFinishOrderModal(false);
+        }}
+        title="Završi kupovinu"
+        modalType="FINISH_ORDER">
+        <View className="gap-4">
+          <Text className="text-lg font-semibold text-neutral-50">
+            Adresa dostave
+          </Text>
+          <CustomSelectModal
+            items={userAddresses}
+            itemText={formatUserAddress}
+            errorMessage={selectedAddressError}
+            modalTitle="Adrese"
+            selectText="Izaberite adresu dostave"
+            itemsEmptyMessage="Nemate sačuvanih adresa"
+            additionalControlButtonText="Dodaj adresu"
+            onAdditionalControlButtonPress={() => {
+              navigation.navigate('AddressCreationScreen');
+            }}
+            selectedValue={selectedAddress}
+            onSelect={address => {
+              setSelectedAddress(address);
+              setSelectedAddressError('');
+            }}
+            onClear={() => {
+              setSelectedAddress(null);
+            }}
+          />
+          {/* TODO: dodati za kartice nekad */}
+          <Text className="text-lg font-semibold text-neutral-50">
+            Način plaćanja
+          </Text>
+          <CustomSelectModal
+            items={paymentOptions}
+            itemText="text"
+            errorMessage={paymentMethodError}
+            itemIconKey="icon"
+            selectText="Odaberite način plaċanja"
+            selectedValue={paymentMethod}
+            onSelect={method => {
+              setPaymentMethod(method);
+              setPaymentMethodError('');
+            }}
+            onClear={() => {
+              setPaymentMethod(null);
+            }}
+          />
+          <Text className="text-lg font-semibold text-neutral-50">
+            Napomena
+          </Text>
+          <Input
+            value={note}
+            onChangeText={setNote}
+            placeholder="Unesite napomenu"
+            multiline={true}
+            numberOfLines={4}
+          />
+          <CustomSwipeButton
+            title="Prevuci za porudžbinu"
+            onSwipeSuccess={finishTheOrder}
+            loading={loading}
+          />
+        </View>
+      </CustomModal>
     </SafeAreaView>
   );
 };

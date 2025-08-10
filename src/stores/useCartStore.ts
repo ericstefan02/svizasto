@@ -18,12 +18,12 @@ const useCartStore = create<CartStore>()(
       addProduct: newProduct =>
         set(state => {
           const existingProduct = state.products.find(
-            p => p.name === newProduct.name,
+            p => p.id === newProduct.id,
           );
           if (existingProduct) {
             return {
               products: state.products.map(p =>
-                p.name === newProduct.name
+                p.id === newProduct.id
                   ? {...p, quantity: p.quantity + newProduct.quantity}
                   : p,
               ),
@@ -33,20 +33,18 @@ const useCartStore = create<CartStore>()(
         }),
       removeProduct: productToRemove =>
         set(state => ({
-          products: state.products.filter(p => p.name !== productToRemove.name),
+          products: state.products.filter(p => p.id !== productToRemove.id),
         })),
       updateQuantity: (productToUpdate, quantity) =>
         set(state => {
           if (quantity <= 0) {
             return {
-              products: state.products.filter(
-                p => p.name !== productToUpdate.name,
-              ),
+              products: state.products.filter(p => p.id !== productToUpdate.id),
             };
           }
           return {
             products: state.products.map(p =>
-              p.name === productToUpdate.name ? {...p, quantity} : p,
+              p.id === productToUpdate.id ? {...p, quantity} : p,
             ),
           };
         }),

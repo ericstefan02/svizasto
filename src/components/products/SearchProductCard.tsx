@@ -24,7 +24,7 @@ const SearchProductCard: React.FC<SearchProductCardProps> = ({
       }}
       className={`${holderClassName} flex-row rounded-md border border-primary-600/80 relative`}>
       <Image
-        source={{uri: product.url}}
+        source={{uri: product.picture}}
         style={{width: 124, height: '100%', minHeight: 124}}
         className="rounded-l-md"
       />
@@ -33,7 +33,7 @@ const SearchProductCard: React.FC<SearchProductCardProps> = ({
           {product.name}
         </Text>
         <Text className="text-neutral-50 text-sm font-medium my-1">
-          {product.manufacturer}
+          {product.supplier.name}
         </Text>
         <View className="mt-auto flex-row items-center gap-1">
           <Text className="text-xl font-semibold text-neutral-50">
@@ -45,9 +45,9 @@ const SearchProductCard: React.FC<SearchProductCardProps> = ({
         </View>
       </View>
       <View className="absolute left-0 top-0">
-        {product.label && (
+        {product.supplier.level && (
           <ProductLabel
-            label={product.label}
+            label={product.supplier.level}
             iconLabel={true}
             fullBorder={true}
           />

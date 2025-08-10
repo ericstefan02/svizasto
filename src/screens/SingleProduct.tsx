@@ -5,6 +5,7 @@ import {SafeAreaView} from 'react-native-safe-area-context';
 import HeaderBasicBar from '../components/layout/HeaderBasicBar';
 import ProductLabel from '../components/products/ProductLabel';
 import ProductCartControl from '../components/products/ProductCartControl';
+import CartShortcut from '../components/products/CartShortcut';
 
 const SingleProduct: React.FC = () => {
   const route = useCustomRoute<'SingleProduct'>();
@@ -15,7 +16,7 @@ const SingleProduct: React.FC = () => {
       <HeaderBasicBar screenName={product.name} />
       <ScrollView className="px-4">
         <Image
-          source={{uri: product.url}}
+          source={{uri: product.picture}}
           style={{height: 320, width: 'auto'}}
           className="rounded-lg mt-2"
         />
@@ -24,10 +25,10 @@ const SingleProduct: React.FC = () => {
             {product.name}
           </Text>
           <Text className="text-neutral-50 font-medium text-xl">
-            {product.manufacturer}
+            {product.supplier.name}
           </Text>
           <Text className="text-neutral-50 text-lg font-medium">
-            {product.description}
+            {product.info}
           </Text>
           <View className="flex-row justify-between">
             <View className="flex-row gap-1.5 items-center">
@@ -38,15 +39,16 @@ const SingleProduct: React.FC = () => {
                 din / {product.unit}
               </Text>
             </View>
-            {product.label && (
-              <ProductLabel label={product.label} fullBorder={true} />
+            {product.supplier.level && (
+              <ProductLabel label={product.supplier.level} fullBorder={true} />
             )}
           </View>
         </View>
       </ScrollView>
-      <View className="absolute bottom-10 right-10">
+      <View className="absolute bottom-20 right-10">
         <ProductCartControl product={product} />
       </View>
+      <CartShortcut />
     </SafeAreaView>
   );
 };

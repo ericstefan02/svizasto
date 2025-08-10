@@ -46,7 +46,9 @@ module.exports = {
           900: '#171717',
           950: '#0a0a0a',
         },
+
         error: '#be123c',
+        success: '#2E7D32',
         platinum: '#6b88c3',
       },
     },

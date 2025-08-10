@@ -1,6 +1,6 @@
 import {Pressable, StyleSheet, Text, TextInput, View} from 'react-native';
 import {TextInputProps} from 'react-native/Libraries/Components/TextInput/TextInput';
-import {colors} from '../../configs/colors';
+import {colors} from '../../configs/colors.js';
 import {useState} from 'react';
 import Ionicon from 'react-native-vector-icons/Ionicons';
 
@@ -23,6 +23,8 @@ const Input: React.FC<InputProps> = ({
   appendIconPress = () => {},
   placeholder = '',
   holderClassName = '',
+  multiline = false,
+  numberOfLines = 1,
 }) => {
   const [isFocused, setIsFocused] = useState(false);
 
@@ -70,6 +72,8 @@ const Input: React.FC<InputProps> = ({
     <View className={`w-full ${holderClassName}`}>
       <View className="w-full relative">
         <TextInput
+          multiline={multiline}
+          numberOfLines={numberOfLines}
           value={value}
           secureTextEntry={secureTextEntry}
           keyboardType={keyboardType}

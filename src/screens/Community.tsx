@@ -6,12 +6,19 @@ import BottomNavigationBar from '../components/layout/BottomNavigationBar';
 import TitleText from '../components/common/TitleText';
 import OrganizationsCarousel from '../components/organizations/OrganizationsCarousel';
 import ManufacturersCarousel from '../components/manufacturers/ManufacturersCarousel';
+import useOrganizationsStore from '../stores/useOrganizationsStore';
+import useManufacturersStore from '../stores/useManufacturersStore';
 
 const Community: React.FC = () => {
+  const organizations = useOrganizationsStore(state => state.organizations);
+  const premiumManufacturers = useManufacturersStore(
+    state => state.premiumManufacturers,
+  );
+
   return (
     <SafeAreaView className="flex-1 bg-primary-700">
       <HeaderBar />
-      <ScrollView>
+      <ScrollView showsVerticalScrollIndicator={false}>
         <View className="gap-4">
           <Image
             source={require('../assets/img/foodAppLogo.png')}
@@ -44,9 +51,9 @@ const Community: React.FC = () => {
             <Text className="font-bold"> jedni za druge, hrana za sve!</Text>
           </Text>
           <TitleText text="Članovi zajednice" className="px-4 mt-2" />
-          <OrganizationsCarousel />
+          <OrganizationsCarousel organizations={organizations} />
           <TitleText text="Dobavljači saradnici" className="px-4" />
-          <ManufacturersCarousel />
+          <ManufacturersCarousel manufacturers={premiumManufacturers} />
         </View>
       </ScrollView>
       <BottomNavigationBar activeTab="Community" />

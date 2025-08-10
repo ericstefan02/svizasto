@@ -1,7 +1,7 @@
 import {useEffect, useState} from 'react';
 import {StyleProp, Text, TextStyle, View} from 'react-native';
 import AnimatedNumbers from 'react-native-animated-numbers';
-import {colors} from '../../configs/colors';
+import {colors} from '../../configs/colors.js';
 import {useCustomNavigation} from '../../hooks/useCustomNavigation';
 
 const UserSavingsCounter: React.FC = () => {

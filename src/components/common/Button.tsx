@@ -5,7 +5,7 @@ import {
   Text,
   View,
 } from 'react-native';
-import {colors} from '../../configs/colors';
+import {colors} from '../../configs/colors.js';
 
 type ButtonType = 'filled' | 'outlined' | 'text';
 

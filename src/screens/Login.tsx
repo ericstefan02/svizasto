@@ -7,24 +7,49 @@ import BottomFixedButton from '../components/common/BottomFixedButton';
 import {useState} from 'react';
 import {Image, Pressable, ScrollView, Text, View} from 'react-native';
 import Input from '../components/common/Input';
-import {colors} from '../configs/colors';
+import {colors} from '../configs/colors.js';
 import Button from '../components/common/Button';
+import {useFormik} from 'formik';
+import loginSchema, {LoginFormValues} from '../validation/loginSchema';
+import {getFieldError} from '../utils/formHelpers';
+import {useBackPressExit} from '../hooks/useBackPressExit';
+import {useLogin} from '../hooks/useLogin';
 
 const Login: React.FC = () => {
+  useBackPressExit();
+
   const navigation = useCustomNavigation();
 
   const [loading, setLoading] = useState<boolean>(false);
-
-  const [email, setEmail] = useState<string>('');
-  const [password, setPassword] = useState<string>('');
   const [isPasswordHidden, setIsPasswordHidden] = useState<boolean>(true);
 
-  const login = () => {
-    setLoading(true);
-    setTimeout(() => {
-      navigation.navigate('Home');
+  const [showLoginError, setShowLoginError] = useState<boolean>(false);
+
+  const formik = useFormik<LoginFormValues>({
+    initialValues: {email: '', password: ''},
+    validationSchema: loginSchema,
+    onSubmit: values => loginFun(values),
+  });
+
+  const {login} = useLogin();
+
+  const loginFun = async (values: LoginFormValues) => {
+    if (loading) {
+      return;
+    }
+    try {
+      setLoading(true);
+      await login(values.email, values.password);
+      setShowLoginError(false);
+      navigation.replace('Home');
+    } catch (err: any) {
+      if (err.response.status === 401) {
+        setShowLoginError(true);
+      }
+      console.log('Error while login', err);
+    } finally {
       setLoading(false);
-    }, 400);
+    }
   };
 
   return (
@@ -49,15 +74,28 @@ const Login: React.FC = () => {
             }}
           />
 
-          <Input value={email} onChangeText={setEmail} placeholder="Email" />
           <Input
-            value={password}
-            onChangeText={setPassword}
+            value={formik.values.email}
+            onChangeText={formik.handleChange('email')}
+            onBlur={formik.handleBlur('email')}
+            errorMessage={getFieldError(formik, 'email')}
+            placeholder="Email"
+          />
+          <Input
+            value={formik.values.password}
+            onChangeText={formik.handleChange('password')}
+            onBlur={formik.handleBlur('password')}
+            errorMessage={getFieldError(formik, 'password')}
             placeholder="Lozinka"
             secureTextEntry={isPasswordHidden}
             appendIcon={isPasswordHidden ? 'eye-off' : 'eye'}
             appendIconPress={() => setIsPasswordHidden(!isPasswordHidden)}
           />
+          {showLoginError && (
+            <Text className="text-error  font-medium">
+              Korisnik sa ovim kredenicjalima nije pronađen
+            </Text>
+          )}
           <Button text="Zaboravio sam lozinku" type="text" />
           <View className="w-full h-px bg-secondary-500" />
           <Text className="font-medium text-neutral-50">
@@ -74,7 +112,11 @@ const Login: React.FC = () => {
           </Pressable>
         </View>
       </ScrollView>
-      <BottomFixedButton isLoading={loading} onPress={login} text="Uloguj se" />
+      <BottomFixedButton
+        isLoading={loading}
+        onPress={() => formik.handleSubmit()}
+        text="Uloguj se"
+      />
     </SafeAreaView>
   );
 };

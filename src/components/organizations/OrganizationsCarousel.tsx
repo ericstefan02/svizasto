@@ -4,25 +4,16 @@ import Carousel from 'react-native-reanimated-carousel';
 import OrganizationCard from './OrganizationCard';
 import {Organization} from '../../interfaces';
 
-const OrganizationsCarousel: React.FC = () => {
+interface OrganizationsCarouselProps {
+  organizations: Organization[];
+}
+
+const OrganizationsCarousel: React.FC<OrganizationsCarouselProps> = ({
+  organizations,
+}) => {
   const progress = useSharedValue<number>(0);
 
   const width = Dimensions.get('window').width;
-
-  const organizations: Organization[] = [
-    {
-      name: 'Udruženje penzionerski servis',
-      image: require('../../assets/img/penzosi.png'),
-    },
-    {
-      name: 'Nezavisni sindikat policije',
-      image: require('../../assets/img/nsp.png'),
-    },
-    {
-      name: 'Policijski sindikat Srbije',
-      image: require('../../assets/img/pss.png'),
-    },
-  ];
 
   const renderItem = ({item}: any) => {
     return <OrganizationCard organization={item} />;

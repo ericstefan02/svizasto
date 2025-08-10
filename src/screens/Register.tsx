@@ -4,7 +4,7 @@ import {useCustomNavigation} from '../hooks/useCustomNavigation';
 import Ionicon from 'react-native-vector-icons/Ionicons';
 
 import BottomFixedButton from '../components/common/BottomFixedButton';
-import {useEffect, useState} from 'react';
+import {useMemo, useRef, useState} from 'react';
 import {
   Image,
   Platform,
@@ -15,53 +15,107 @@ import {
   View,
 } from 'react-native';
 import Input from '../components/common/Input';
-import {colors} from '../configs/colors';
+import {colors} from '../configs/colors.js';
 import Button from '../components/common/Button';
-import {Organization} from '../interfaces';
-import SelectComponent from '../components/common/SelectComponent';
+import {RegisterEmail, RegisterUniqueNumber} from '../interfaces';
+import {useFormik} from 'formik';
+import registerSchema, {RegisterFormValues} from '../validation/registerSchema';
+import {getFieldError} from '../utils/formHelpers';
 
-const Login: React.FC = () => {
+import userServices from '../services/userServices';
+import Toast from 'react-native-toast-message';
+import useOrganizationsStore from '../stores/useOrganizationsStore';
+import CustomSelectModal from '../components/common/CustomSelectModal';
+
+const Register: React.FC = () => {
   const navigation = useCustomNavigation();
 
   const [loading, setLoading] = useState<boolean>(false);
+  const selectComponentRef = useRef<any>(null);
 
-  const [email, setEmail] = useState<string>('');
-  const [password, setPassword] = useState<string>('');
-  const [confirmPassword, setConfirmPassword] = useState<string>('');
   const [isPasswordHidden, setIsPasswordHidden] = useState<boolean>(true);
   const [isConfirmPasswordHiddent, setIsConfirmPasswordHidden] =
     useState<boolean>(true);
-  const [organization, setOrganization] = useState<Organization | null>(null);
-  const [registerNumber, setRegisterNumber] = useState<string>('');
   const [readPrivacyPolicy, setReadPrivacyPolicy] = useState<boolean>(false);
 
-  const organizations: Organization[] = [
-    {
-      name: 'Udruženje penzionerski servis',
-    },
-    {
-      name: 'Nezavisni sindikat policije',
-    },
-    {
-      name: 'Policijski sindikat Srbije',
-    },
-  ];
+  const organizations = useOrganizationsStore(state => state.organizations);
 
-  const login = () => {
-    setLoading(true);
-    setTimeout(() => {
-      navigation.navigate('Home');
-      setLoading(false);
-    }, 400);
+  const formik = useFormik<RegisterFormValues>({
+    initialValues: {
+      fullName: '',
+      email: '',
+      password: '',
+      confirmPassword: '',
+      organization: null as any,
+      userUniqueIdentifier: '',
+      phoneNumber: '',
+    },
+    validationSchema: registerSchema,
+    onSubmit: values => register(values),
+  });
+
+  const organizationState = useMemo(() => {
+    if (!formik.values.organization) {
+      return 'NOT_SELECTED';
+    } else if (
+      (formik.values.organization as any).name.toLowerCase().trim() ===
+      'udruženje penzionerski servis'
+    ) {
+      return 'SENIOR';
+    } else {
+      return 'OTHER';
+    }
+  }, [formik.values.organization]);
+
+  const resetRegisterForm = () => {
+    formik.resetForm();
+    selectComponentRef.current?.reset();
+    setReadPrivacyPolicy(false);
   };
 
-  useEffect(() => {
-    console.log(organization);
-  }, [organization]);
+  const register = async (values: RegisterFormValues) => {
+    try {
+      setLoading(true);
+      if (organizationState === 'SENIOR') {
+        const {organization, userUniqueIdentifier} = values;
+        const body: RegisterUniqueNumber = {
+          organizationId: (organization as any).id,
+          userUniqueIdentifier: userUniqueIdentifier!,
+        };
+        const response = await userServices.registerWithUniqueNumber(body);
+        // TODO: ulogovati budale odmah
+        console.log(response);
+      } else {
+        const {organization, fullName, email, password, phoneNumber} = values;
+        const body: RegisterEmail = {
+          fullName: fullName!,
+          email: email!,
+          password: password!,
+          phoneNumber: phoneNumber!,
+          organizationId: (organization as any).id,
+        };
+        const response = await userServices.registerWithEmail(body);
+        Toast.show({
+          type: 'success',
+          visibilityTime: 6000,
+          text1: 'Uspeh',
+          text2:
+            'Uspešno ste poslali zahtev za registraciju, kada je budemo pregledali obavestićemo Vas putem mejla',
+        });
+        // TODO: hendlati response
+        console.log(response);
+      }
+      resetRegisterForm();
+    } catch (err) {
+      console.log('Error while attempting registration', err);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <SafeAreaView className="flex-1 bg-primary-700">
-      <ScrollView className="px-4 mb-4" contentContainerStyle={{flexGrow: 1}}>
+      <ScrollView className="px-4 py-4" contentContainerStyle={{flexGrow: 1}}>
         <View className="items-center justify-center grow max-w-[320px] mx-auto w-full gap-4">
           <Image
             source={require('../assets/img/foodAppLogo.png')}
@@ -82,38 +136,82 @@ const Login: React.FC = () => {
               navigation.navigate('Login');
             }}
           />
-
-          <Input value={email} onChangeText={setEmail} placeholder="Email" />
-          <Input
-            value={password}
-            onChangeText={setPassword}
-            placeholder="Lozinka"
-            secureTextEntry={isPasswordHidden}
-            appendIcon={isPasswordHidden ? 'eye-off' : 'eye'}
-            appendIconPress={() => setIsPasswordHidden(!isPasswordHidden)}
+          <CustomSelectModal
+            selectText="Izaberite organizaciju"
+            items={organizations}
+            itemText={(item: any) => item.name}
+            onSelect={item => {
+              formik.setFieldValue('organization', item);
+              formik.setFieldError('organization', '');
+            }}
+            onClear={() => {
+              formik.setFieldValue('organization', null);
+            }}
+            selectedValue={formik.values.organization}
+            errorMessage={getFieldError(formik, 'organization')}
+            modalTitle="Organizacije"
           />
-          <Input
-            value={confirmPassword}
-            onChangeText={setConfirmPassword}
-            placeholder="Potvrdi lozinku"
-            secureTextEntry={isConfirmPasswordHiddent}
-            appendIcon={isConfirmPasswordHiddent ? 'eye-off' : 'eye'}
-            appendIconPress={() =>
-              setIsConfirmPasswordHidden(!isConfirmPasswordHiddent)
-            }
-          />
-          <SelectComponent
-            selectText="Izaberi organizaciju"
-            onSelect={setOrganization}
-            data={organizations}
-            itemTextKey="name"
-            marginTop={-52}
-          />
-          <Input
-            value={registerNumber}
-            onChangeText={setRegisterNumber}
-            placeholder="Registarski broj"
-          />
+          {organizationState !== 'NOT_SELECTED' && (
+            <>
+              {organizationState === 'SENIOR' ? (
+                <Input
+                  value={formik.values.userUniqueIdentifier}
+                  onChangeText={formik.handleChange('userUniqueIdentifier')}
+                  onBlur={formik.handleBlur('userUniqueIdentifier')}
+                  errorMessage={getFieldError(formik, 'userUniqueIdentifier')}
+                  placeholder="Registarski broj"
+                />
+              ) : (
+                <>
+                  <Input
+                    value={formik.values.fullName}
+                    onChangeText={formik.handleChange('fullName')}
+                    onBlur={formik.handleBlur('fullName')}
+                    errorMessage={getFieldError(formik, 'fullName')}
+                    placeholder="Ime i prezime"
+                  />
+                  <Input
+                    value={formik.values.email}
+                    onChangeText={formik.handleChange('email')}
+                    onBlur={formik.handleBlur('email')}
+                    errorMessage={getFieldError(formik, 'email')}
+                    placeholder="Email"
+                  />
+                  <Input
+                    value={formik.values.password}
+                    onChangeText={formik.handleChange('password')}
+                    onBlur={formik.handleBlur('password')}
+                    errorMessage={getFieldError(formik, 'password')}
+                    placeholder="Lozinka"
+                    secureTextEntry={isPasswordHidden}
+                    appendIcon={isPasswordHidden ? 'eye-off' : 'eye'}
+                    appendIconPress={() =>
+                      setIsPasswordHidden(!isPasswordHidden)
+                    }
+                  />
+                  <Input
+                    value={formik.values.confirmPassword}
+                    onChangeText={formik.handleChange('confirmPassword')}
+                    onBlur={formik.handleBlur('confirmPassword')}
+                    errorMessage={getFieldError(formik, 'confirmPassword')}
+                    placeholder="Potvrdi lozinku"
+                    secureTextEntry={isConfirmPasswordHiddent}
+                    appendIcon={isConfirmPasswordHiddent ? 'eye-off' : 'eye'}
+                    appendIconPress={() =>
+                      setIsConfirmPasswordHidden(!isConfirmPasswordHiddent)
+                    }
+                  />
+                  <Input
+                    value={formik.values.phoneNumber}
+                    onChangeText={formik.handleChange('phoneNumber')}
+                    onBlur={formik.handleBlur('phoneNumber')}
+                    errorMessage={getFieldError(formik, 'phoneNumber')}
+                    placeholder="Broj telefona"
+                  />
+                </>
+              )}
+            </>
+          )}
           <View className="w-full flex-row items-start gap-2">
             <Switch
               style={
@@ -141,7 +239,7 @@ const Login: React.FC = () => {
             Ili pregledaj aplikaciju kao gost
           </Text>
           <Pressable
-            className="flex items-center justify-center border border-secondary-500 h-12 w-12 bg-primary-800 rounded-full"
+            className="flex items-center justify-center border mb-8 border-secondary-500 h-12 w-12 bg-primary-800 rounded-full"
             onPress={() => navigation.navigate('Home')}>
             <Ionicon
               name="log-in-outline"
@@ -154,11 +252,11 @@ const Login: React.FC = () => {
       <BottomFixedButton
         isLoading={loading}
         disabled={!readPrivacyPolicy}
-        onPress={login}
+        onPress={() => formik.handleSubmit()}
         text="Registruj se"
       />
     </SafeAreaView>
   );
 };
 
-export default Login;
+export default Register;

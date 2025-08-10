@@ -1,9 +1,10 @@
 /* eslint-disable react-native/no-inline-styles */
-import {Image, Text, View} from 'react-native';
+import {Image, Pressable, Text, View} from 'react-native';
 import {CartProduct} from '../../interfaces';
 import ProductCartControl from './ProductCartControl';
 import useCartStore from '../../stores/useCartStore';
 import {useMemo} from 'react';
+import {useCustomNavigation} from '../../hooks/useCustomNavigation';
 
 interface CartProductCardProps {
   product: CartProduct;
@@ -14,20 +15,27 @@ const CartProductCard: React.FC<CartProductCardProps> = ({
   product,
   wrapperClassName = '',
 }) => {
+  const navigation = useCustomNavigation();
+
   const products = useCartStore(state => state.products);
-  const productInCart = products.find(p => p.name === product.name);
+  const productInCart = products.find(p => p.id === product.id);
   const productPriceInCart = useMemo(() => {
     if (productInCart) {
       return productInCart?.price * productInCart?.quantity;
     }
     return 0;
   }, [productInCart]);
+
+  const handleProductPressed = () => {
+    navigation.navigate('SingleProduct', {product});
+  };
   return (
-    <View
+    <Pressable
+      onPress={handleProductPressed}
       className={`${wrapperClassName} p-4 bg-primary-800 rounded-md gap-4 border border-primary-600/80`}>
       <View className="flex-row gap-4 items-start">
         <Image
-          source={{uri: product.url}}
+          source={{uri: product.picture}}
           style={{height: 80, width: 80}}
           className="rounded-md"
         />
@@ -36,7 +44,7 @@ const CartProductCard: React.FC<CartProductCardProps> = ({
             {product.name}
           </Text>
           <Text className="text-sm font-medium text-neutral-50">
-            {product.manufacturer}
+            {product.supplier.name}
           </Text>
           <Text className="text-neutral-50 font-bold">
             {product.price} din / {product.unit}
@@ -49,7 +57,7 @@ const CartProductCard: React.FC<CartProductCardProps> = ({
         </Text>
         <ProductCartControl product={product} size="sm" />
       </View>
-    </View>
+    </Pressable>
   );
 };
 
