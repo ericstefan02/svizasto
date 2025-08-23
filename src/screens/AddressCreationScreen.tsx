@@ -23,7 +23,6 @@ const AddressCreationScreen: React.FC = () => {
 
   const formik = useFormik<CreateAddressFormValues>({
     initialValues: {
-      state: '',
       district: '',
       city: '',
       address: '',
@@ -55,18 +54,11 @@ const AddressCreationScreen: React.FC = () => {
       <ScrollView className="px-4" contentContainerStyle={{flexGrow: 1}}>
         <View className="items-center justify-center grow max-w-[320px] mx-auto w-full gap-4">
           <Input
-            value={formik.values.state}
-            onChangeText={formik.handleChange('state')}
-            onBlur={formik.handleBlur('state')}
-            errorMessage={getFieldError(formik, 'state')}
-            placeholder="Država"
-          />
-          <Input
             value={formik.values.district}
             onChangeText={formik.handleChange('district')}
             onBlur={formik.handleBlur('district')}
             errorMessage={getFieldError(formik, 'district')}
-            placeholder="Okrug"
+            placeholder="Opština"
           />
           <Input
             value={formik.values.city}

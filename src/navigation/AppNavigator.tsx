@@ -25,6 +25,7 @@ import UserOrdersHistory from '../screens/UserOrdersHistory';
 import SingleUserOrder from '../screens/SingleUserOrder';
 import AddressCreationScreen from '../screens/AddressCreationScreen';
 import UserAddressesScreen from '../screens/UserAddressesScreen';
+import useCommonStore from '../stores/useCommonStore';
 
 export type RootStackParamList = {
   Home: undefined;
@@ -48,9 +49,11 @@ const Stack = createNativeStackNavigator<RootStackParamList>();
 
 const AppNavigator = () => {
   const isUserLoaded = useUserStore(state => state.isUserLoaded);
+  const setShowBootSplashScreen = useCommonStore(
+    state => state.setShowBootSplashScreen,
+  );
 
   useEffect(() => {
-    // TODO: dodati ovde sakrivanje splash screen-a
     const getAllOrganizations = async () => {
       try {
         const response = await organizationServices.getAllOrganizations();
@@ -96,16 +99,17 @@ const AppNavigator = () => {
         getParentCategories(),
       ];
       await Promise.all(calls);
+      setShowBootSplashScreen(true);
     };
 
     fetchData();
-  }, [isUserLoaded]);
+  }, [isUserLoaded, setShowBootSplashScreen]);
 
   return (
     <NavigationContainer>
       <AxiosUnothorizedHandler>
         <Stack.Navigator
-          initialRouteName="Login"
+          initialRouteName="Home"
           screenOptions={{animation: 'ios_from_right'}}>
           <Stack.Group screenOptions={{headerShown: false}}>
             <Stack.Screen name="Home" component={Home} />

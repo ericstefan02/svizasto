@@ -12,11 +12,12 @@ const AxiosUnothorizedHandler = ({children}: {children?: React.ReactNode}) => {
       response => response,
       async error => {
         const {status} = error.response || {};
+
         if (status === 401) {
           await logoutLocally();
           const state = navigation.getState();
           const activeRoute = state?.routes[state.index];
-          if (activeRoute && activeRoute.name !== 'Login') {
+          if ((activeRoute && activeRoute.name !== 'Login') || !activeRoute) {
             navigation.dispatch(StackActions.replace('Login'));
           }
         }

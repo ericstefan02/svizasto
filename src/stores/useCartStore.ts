@@ -8,9 +8,11 @@ interface CartStore {
   addProduct: (product: CartProduct) => void;
   removeProduct: (product: Product) => void;
   updateQuantity: (product: Product, quantity: number) => void;
+  updatePrices: (products: Product[]) => void;
   clearProducts: () => void;
+  addProductsWithQuantity: (products: CartProduct[]) => void;
 }
-//TODO: prebaciti u id svud
+
 const useCartStore = create<CartStore>()(
   persist(
     set => ({
@@ -48,7 +50,24 @@ const useCartStore = create<CartStore>()(
             ),
           };
         }),
+      updatePrices: liveProducts =>
+        set(state => {
+          const updatedProducts = state.products.map(product => {
+            const liveProduct = liveProducts.find(
+              live => live.id === product.id,
+            );
+
+            if (liveProduct) {
+              return {...product, price: liveProduct.price};
+            }
+
+            return product;
+          });
+
+          return {products: updatedProducts};
+        }),
       clearProducts: () => set({products: []}),
+      addProductsWithQuantity: products => set({products}),
     }),
     {
       name: 'cart-storage',

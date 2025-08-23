@@ -24,12 +24,15 @@ import CustomSelectModal from '../components/common/CustomSelectModal';
 import {formatUserAddress} from '../utils/index';
 import orderServices from '../services/orderServices';
 import Input from '../components/common/Input';
+import useCommonStore from '../stores/useCommonStore';
+import productServices from '../services/productServices';
 
 const Cart: React.FC = () => {
   const navigation = useCustomNavigation();
 
   const products = useCartStore(state => state.products);
   const clearProducts = useCartStore(state => state.clearProducts);
+  const updateProductsPrices = useCartStore(state => state.updatePrices);
 
   const fullProductsPrice = useMemo(() => {
     return products
@@ -48,6 +51,28 @@ const Cart: React.FC = () => {
   const setFavoriteAddress = useUserStore(state => state.setFavoriteAddress);
 
   const userAddresses = useUserAddresses();
+
+  const isCartSynced = useCommonStore(state => state.syncedCart);
+  const setIsCartSynced = useCommonStore(state => state.setSyncedCart);
+
+  useEffect(() => {
+    const syncCart = async () => {
+      const productsIds = products.map(p => p.id);
+      try {
+        const liveProducts = await productServices.getLiveProductsByIds(
+          productsIds,
+        );
+        updateProductsPrices(liveProducts);
+        console.log('Sync cart items run');
+      } catch (err) {
+        console.log('Error while fetching live products');
+      }
+    };
+    if (!isCartSynced && products.length) {
+      syncCart();
+      setIsCartSynced(true);
+    }
+  }, [isCartSynced, products, setIsCartSynced, updateProductsPrices]);
 
   // TODO: prosiriti ovo sa karticama
   const paymentOptions: PaymentOption[] = [

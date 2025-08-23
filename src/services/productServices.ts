@@ -26,11 +26,16 @@ const getProductById = async (id: number): Promise<Product> => {
   return response.data;
 };
 
-// const getLiveProductsByIds = async (itemIds: number[]): Promise<Product[]> => {
-//   const response = await apiClient.get<Product[]>('item/sync-cart-items', {})
-// }
+const getLiveProductsByIds = async (itemIds: number[]): Promise<Product[]> => {
+  const response = await apiClient.put<Product[]>(
+    'item/sync-cart-items',
+    itemIds,
+  );
+  return response.data;
+};
 
 export default {
   getProductsWithPagination,
   getProductById,
+  getLiveProductsByIds,
 };

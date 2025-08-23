@@ -154,10 +154,13 @@ export interface Order {
   notes: string;
   user: User;
   userAddress: UserAddress;
+  orderNumber: string;
+  deliveryDate: string;
+  deliveredDate: string;
+  createdAt: string;
 }
 
 export interface AddressBody {
-  state: string;
   city: string;
   district: string;
   address: string;

@@ -4,6 +4,23 @@ export const formatUserAddress = (userAddress: UserAddress) => {
   if (!userAddress) {
     return '';
   }
-  const {state, district, city, address} = userAddress;
-  return `${state}, ${district}, ${city}, ${address}`;
+  const {district, city, address} = userAddress;
+  return `${district}, ${city}, ${address}`;
+};
+
+export const formatDateEUtime = (timestamp: string) => {
+  if (!timestamp) {
+    return null;
+  }
+
+  const date = new Date(timestamp);
+
+  const day = String(date.getDate()).padStart(2, '0');
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const year = date.getFullYear();
+
+  const hours = String(date.getHours()).padStart(2, '0');
+  const minutes = String(date.getMinutes()).padStart(2, '0');
+
+  return `${day}.${month}.${year} ${hours}:${minutes}`;
 };

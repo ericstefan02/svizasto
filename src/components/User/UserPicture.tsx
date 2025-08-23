@@ -29,21 +29,20 @@ const UserPicture: React.FC<UserPictureProps> = ({
   };
 
   const createInitials = () => {
-    const nameParts =
-      user?.fullName
-        .trim()
-        .split(' ')
-        .filter(part => part.length > 0) || [];
-
-    if (nameParts.length === 0) {
+    if (!user?.fullName || user.fullName.trim().length === 0) {
       return 'G';
     }
+
+    const nameParts = user.fullName
+      .trim()
+      .split(' ')
+      .filter(part => part.length > 0);
 
     if (nameParts.length === 1) {
       return nameParts[0][0].toUpperCase();
     }
 
-    return (nameParts[0][0] + nameParts[nameParts.length - 1][0]).toUpperCase();
+    return (nameParts[0][0] + nameParts[1][0]).toUpperCase();
   };
 
   const handlePicturePressed = () => {

@@ -1,6 +1,7 @@
-import {Pressable, Text} from 'react-native';
+import {Image, Pressable, StyleSheet, Text, View} from 'react-native';
 import {Order} from '../../interfaces';
 import {useCustomNavigation} from '../../hooks/useCustomNavigation';
+import {formatDateEUtime} from '../../utils';
 
 interface OrderHistoryCardProps {
   order: Order;
@@ -16,13 +17,59 @@ const OrderHistoryCard: React.FC<OrderHistoryCardProps> = ({
     navigation.navigate('SingleUserOrder', {order});
   };
 
+  const formatProductNames = () => {
+    const names = order.items.map(o => o.name);
+    return names.join(', ');
+  };
+
+  const textByStatus = {
+    PENDING: 'Nije dostavljeno',
+    PAID: 'Dostavljeno',
+    CANCELED: 'Otkazano',
+  };
+
   return (
     <Pressable
-      className={`${holderClassName}`}
+      className={`${holderClassName} px-4 py-3 bg-primary-800 rounded-md flex-row gap-3`}
       onPress={navigateToSingleOrderScreen}>
-      <Text>{order.id}</Text>
+      <Image
+        source={{uri: order.items[0].picture}}
+        style={styles.imageSize}
+        className="rounded-md"
+      />
+      <View className="gap-2 flex-1">
+        <View className="flex-row justify-between items-center">
+          <Text className="text-secondary-500 font-medium">
+            {formatDateEUtime(order.createdAt)}
+          </Text>
+          <Text className="text-lg font-bold text-secondary-500">
+            {order.totalPrice} din
+          </Text>
+        </View>
+        <Text
+          className="text-secondary-500"
+          numberOfLines={1}
+          ellipsizeMode="tail">
+          {formatProductNames()}
+        </Text>
+        <View className="flex-row gap-4 items-center">
+          <Text className="text-secondary-500 font-bold">
+            {textByStatus[order.status]}
+          </Text>
+          <Text className="text-secondary-500 font-medium">
+            {formatDateEUtime(order.deliveredDate)}
+          </Text>
+        </View>
+      </View>
     </Pressable>
   );
 };
+
+const styles = StyleSheet.create({
+  imageSize: {
+    height: 80,
+    width: 80,
+  },
+});
 
 export default OrderHistoryCard;
