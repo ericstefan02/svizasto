@@ -11,7 +11,6 @@ import {
   Pressable,
   ScrollView,
   Switch,
-  Text,
   View,
 } from 'react-native';
 import Input from '../components/common/Input';
@@ -26,6 +25,7 @@ import userServices from '../services/userServices';
 import Toast from 'react-native-toast-message';
 import useOrganizationsStore from '../stores/useOrganizationsStore';
 import CustomSelectModal from '../components/common/CustomSelectModal';
+import CustomText from '../components/common/CustomText';
 
 const Register: React.FC = () => {
   const navigation = useCustomNavigation();
@@ -123,12 +123,12 @@ const Register: React.FC = () => {
             resizeMode="contain"
           />
 
-          <Text className="text-3xl font-bold text-neutral-50">
+          <CustomText className="text-3xl font-bold text-neutral-50">
             Registruj se
-          </Text>
-          <Text className="font-medium text-neutral-50">
+          </CustomText>
+          <CustomText className="font-medium text-neutral-50">
             Već imaš napravljen nalog...
-          </Text>
+          </CustomText>
           <Button
             text="Uloguj se"
             type="text"
@@ -229,15 +229,15 @@ const Register: React.FC = () => {
               value={readPrivacyPolicy}
               onValueChange={() => setReadPrivacyPolicy(!readPrivacyPolicy)}
             />
-            <Text className="text-neutral-50 text-sm flex-1 font-medium">
+            <CustomText className="text-neutral-50 text-sm flex-1 font-medium">
               Pročitao sam politiku privatnosti i slažem se da se moji podaci o
               ličnosti obrađuju u skladu sa njom
-            </Text>
+            </CustomText>
           </View>
           <View className="w-full h-px bg-secondary-500" />
-          <Text className="font-medium text-neutral-50">
+          <CustomText className="font-medium text-neutral-50">
             Ili pregledaj aplikaciju kao gost
-          </Text>
+          </CustomText>
           <Pressable
             className="flex items-center justify-center border mb-8 border-secondary-500 h-12 w-12 bg-primary-800 rounded-full"
             onPress={() => navigation.navigate('Home')}>

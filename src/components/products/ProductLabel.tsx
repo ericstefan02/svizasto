@@ -1,7 +1,8 @@
-import {Text, View} from 'react-native';
+import {View} from 'react-native';
 import type {supplierLevel} from '../../interfaces';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {colors} from '../../configs/colors.js';
+import CustomText from '../common/CustomText';
 
 interface ProductLabelProps {
   label: supplierLevel;
@@ -44,9 +45,9 @@ const ProductLabel: React.FC<ProductLabelProps> = ({
       {iconLabel ? (
         <Ionicons name="star-outline" size={12} color={colors.neutral_50} />
       ) : (
-        <Text className="text-neutral-50 font-bold uppercase text-sm">
+        <CustomText className="text-neutral-50 font-bold uppercase text-sm">
           {labelText()}
-        </Text>
+        </CustomText>
       )}
     </View>
   );

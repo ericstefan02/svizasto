@@ -1,8 +1,9 @@
-import {Pressable, StyleSheet, Text, TextInput, View} from 'react-native';
+import {Pressable, StyleSheet, TextInput, View} from 'react-native';
 import {TextInputProps} from 'react-native/Libraries/Components/TextInput/TextInput';
 import {colors} from '../../configs/colors.js';
 import {useState} from 'react';
 import Ionicon from 'react-native-vector-icons/Ionicons';
+import CustomText from './CustomText';
 
 interface InputProps extends TextInputProps {
   holderClassName?: string;
@@ -49,13 +50,13 @@ const Input: React.FC<InputProps> = ({
 
   const inputStyles = StyleSheet.create({
     input: {
+      fontFamily: 'Poppins',
       fontWeight: '500',
       fontSize: 16,
       color: colors.neutral_50,
       borderWidth: 1,
       borderRadius: 4,
       paddingVertical: 16,
-      lineHeight: 24,
       paddingLeft: 36,
       paddingRight: appendIcon ? 48 : 36,
       borderColor: returnBorderColor(),
@@ -64,7 +65,7 @@ const Input: React.FC<InputProps> = ({
       position: 'absolute',
       right: 12,
       top: '50%',
-      transform: [{translateY: -12}],
+      transform: [{translateY: -14}],
     },
   });
 
@@ -95,9 +96,9 @@ const Input: React.FC<InputProps> = ({
         )}
       </View>
       {errorMessage && (
-        <Text className="text-error ml-2 mt-0.5 font-medium">
+        <CustomText className="text-error ml-2 mt-0.5 font-medium">
           {errorMessage}
-        </Text>
+        </CustomText>
       )}
     </View>
   );

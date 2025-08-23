@@ -1,8 +1,9 @@
 /* eslint-disable react-native/no-inline-styles */
-import {Image, Pressable, Text, View} from 'react-native';
+import {Image, Pressable, View} from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useCustomNavigation} from '../../hooks/useCustomNavigation';
 import {colors} from '../../configs/colors.js';
+import CustomText from '../common/CustomText';
 
 interface HeaderBasicBarProps {
   screenName: string;
@@ -29,7 +30,9 @@ const HeaderBasicBar: React.FC<HeaderBasicBarProps> = ({screenName}) => {
           size={24}
           color={colors.secondary_500}
         />
-        <Text className="text-secondary-500">{screenName}</Text>
+        <CustomText className="text-secondary-500 leading-tight">
+          {screenName}
+        </CustomText>
       </Pressable>
       <Pressable
         onPress={() => {

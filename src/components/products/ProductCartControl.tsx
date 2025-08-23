@@ -1,9 +1,10 @@
-import {Pressable, Text, View} from 'react-native';
+import {Pressable, View} from 'react-native';
 import {Product} from '../../interfaces';
 import useCartStore from '../../stores/useCartStore';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {colors} from '../../configs/colors.js';
+import CustomText from '../common/CustomText';
 
 type cardSize = 'sm' | 'lg';
 
@@ -83,10 +84,10 @@ const ProductCartControl: React.FC<ProductCartControlProps> = ({
               size={dimensionsBySize[size].iconsSize}
             />
           </Pressable>
-          <Text
-            className={`text-neutral-50 font-bold ${dimensionsBySize[size].count} text-center`}>
+          <CustomText
+            className={`text-neutral-50 font-bold ${dimensionsBySize[size].count} text-center leading-tight`}>
             {productCount}
-          </Text>
+          </CustomText>
           <Pressable onPress={handleIncreaseQuantity}>
             <Ionicons
               color={colors.secondary_500}

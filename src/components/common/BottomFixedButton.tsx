@@ -1,11 +1,6 @@
-import {
-  ActivityIndicator,
-  Pressable,
-  PressableProps,
-  Text,
-  View,
-} from 'react-native';
+import {ActivityIndicator, Pressable, PressableProps, View} from 'react-native';
 import {colors} from '../../configs/colors.js';
+import CustomText from './CustomText';
 
 interface BottomFixedButtonProps extends PressableProps {
   text?: string;
@@ -24,12 +19,12 @@ const BottomFixedButton: React.FC<BottomFixedButtonProps> = ({
         <ActivityIndicator size="large" color={colors.secondary_500} />
       ) : (
         <Pressable onPress={onPress} disabled={disabled}>
-          <Text
+          <CustomText
             className={`font-bold text-lg  ${
               disabled ? 'text-secondary-500/70' : 'text-secondary-500'
             }`}>
             {text}
-          </Text>
+          </CustomText>
         </Pressable>
       )}
     </View>

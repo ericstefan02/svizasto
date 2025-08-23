@@ -1,5 +1,6 @@
-import {Image, StyleSheet, Text, View} from 'react-native';
+import {Image, StyleSheet, View} from 'react-native';
 import {Manufacturer} from '../../interfaces';
+import CustomText from '../common/CustomText';
 
 interface ManufacturerCardProps {
   manufacturer: Manufacturer;
@@ -9,9 +10,9 @@ const ManufacturerCard: React.FC<ManufacturerCardProps> = ({manufacturer}) => {
   return (
     <View className="rounded-lg bg-primary-800 border border-secondary-500 h-full items-center justify-center gap-4 px-10">
       <Image source={{uri: manufacturer.picture}} style={styles.imageSyle} />
-      <Text className="font-bold text-2xl text-neutral-50">
+      <CustomText className="font-bold text-2xl text-neutral-50">
         {manufacturer.name}
-      </Text>
+      </CustomText>
     </View>
   );
 };

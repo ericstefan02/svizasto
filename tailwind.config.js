@@ -4,6 +4,9 @@ module.exports = {
   presets: [require('nativewind/preset')],
   theme: {
     extend: {
+      fontFamily: {
+        poppins: ['Poppins'],
+      },
       colors: {
         primary: {
           50: '#e6f3f3',

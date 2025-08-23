@@ -1,4 +1,4 @@
-import {Linking, Pressable, Text, View} from 'react-native';
+import {Linking, Pressable, View} from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {colors} from '../../configs/colors.js';
 import UserPicture from '../User/UserPicture';
@@ -11,6 +11,7 @@ import {SideMenuItemType} from '../../interfaces/index.js';
 import SideMenuSection from '../common/SideMenuSection';
 import {useLogin} from '../../hooks/useLogin';
 import Toast from 'react-native-toast-message';
+import CustomText from '../common/CustomText';
 
 const HeaderBar = () => {
   const navigation = useCustomNavigation();
@@ -120,9 +121,9 @@ const HeaderBar = () => {
           />
           {!!productsInCart && (
             <View className="absolute bg-secondary-500  -top-1 -right-2 items-center justify-center rounded-full h-[18px] w-[18px]">
-              <Text className="text-primary-700 font-bold text-xs">
+              <CustomText className="text-primary-700 font-bold text-xs">
                 {productsCount()}
-              </Text>
+              </CustomText>
             </View>
           )}
         </Pressable>

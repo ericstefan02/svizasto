@@ -1,11 +1,12 @@
 /* eslint-disable react-native/no-inline-styles */
-import {Image, ScrollView, Text, View} from 'react-native';
+import {Image, ScrollView, View} from 'react-native';
 import {useCustomRoute} from '../hooks/useCustomRoute';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import HeaderBasicBar from '../components/layout/HeaderBasicBar';
 import ProductLabel from '../components/products/ProductLabel';
 import ProductCartControl from '../components/products/ProductCartControl';
 import CartShortcut from '../components/products/CartShortcut';
+import CustomText from '../components/common/CustomText';
 
 const SingleProduct: React.FC = () => {
   const route = useCustomRoute<'SingleProduct'>();
@@ -21,23 +22,23 @@ const SingleProduct: React.FC = () => {
           className="rounded-lg mt-2"
         />
         <View className="mt-4 gap-4">
-          <Text className="text-neutral-50 font-bold text-3xl">
+          <CustomText className="text-neutral-50 font-bold text-3xl">
             {product.name}
-          </Text>
-          <Text className="text-neutral-50 font-medium text-xl">
+          </CustomText>
+          <CustomText className="text-neutral-50 font-medium text-xl">
             {product.supplier.name}
-          </Text>
-          <Text className="text-neutral-50 text-lg font-medium">
+          </CustomText>
+          <CustomText className="text-neutral-50 text-lg font-medium">
             {product.info}
-          </Text>
+          </CustomText>
           <View className="flex-row justify-between">
             <View className="flex-row gap-1.5 items-center">
-              <Text className="text-neutral-50 text-3xl font-bold">
+              <CustomText className="text-neutral-50 text-3xl font-bold">
                 {product.price}
-              </Text>
-              <Text className="text-neutral-50 text-lg font-medium">
+              </CustomText>
+              <CustomText className="text-neutral-50 text-lg font-medium">
                 din / {product.unit}
-              </Text>
+              </CustomText>
             </View>
             {product.supplier.level && (
               <ProductLabel label={product.supplier.level} fullBorder={true} />

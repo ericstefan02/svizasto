@@ -1,5 +1,6 @@
-import {Image, StyleSheet, Text, View} from 'react-native';
+import {Image, StyleSheet, View} from 'react-native';
 import {Organization} from '../../interfaces';
+import CustomText from '../common/CustomText';
 
 interface OrganizationCardProps {
   organization: Organization;
@@ -9,9 +10,9 @@ const OrganizationCard: React.FC<OrganizationCardProps> = ({organization}) => {
   return (
     <View className="rounded-lg bg-primary-800 h-full px-10 items-center justify-center border border-secondary-500 gap-4">
       <Image source={{uri: organization.picture}} style={styles.imageSyle} />
-      <Text className="text-2xl font-bold text-neutral-50">
+      <CustomText className="text-2xl font-bold text-neutral-50">
         {organization.name}
-      </Text>
+      </CustomText>
     </View>
   );
 };

@@ -1,6 +1,7 @@
-import {Pressable, Text, View} from 'react-native';
+import {Pressable, View} from 'react-native';
 import {colors} from '../../configs/colors';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import CustomText from './CustomText';
 
 interface ToastProps {
   text1: string;
@@ -13,7 +14,7 @@ const CustomToast: React.FC<ToastProps> = ({text1, text2, type, hide}) => (
   <View
     className={`px-4 pt-4 pb-6 mt-2 w-full max-w-[384px] rounded-lg ${stateClasses[type]}`}>
     <View className="flex flex-row items-center justify-between">
-      <Text className="text-[14px] text-neutral-50">{text1}</Text>
+      <CustomText className="text-[14px] text-neutral-50">{text1}</CustomText>
       <View className="flex flex-row items-center ">
         <View className="bg-neutral-200/30 w-px self-stretch mr-2" />
         <Pressable onPress={hide}>
@@ -21,9 +22,9 @@ const CustomToast: React.FC<ToastProps> = ({text1, text2, type, hide}) => (
         </Pressable>
       </View>
     </View>
-    <Text className="text-[14px] text-neutral-50 font-medium mt-2">
+    <CustomText className="text-[14px] text-neutral-50 font-medium mt-2">
       {text2}
-    </Text>
+    </CustomText>
   </View>
 );
 

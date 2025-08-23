@@ -1,6 +1,7 @@
-import {Image, Pressable, Text} from 'react-native';
+import {Image, Pressable} from 'react-native';
 import {Category} from '../../interfaces';
 import {useCustomNavigation} from '../../hooks/useCustomNavigation';
+import CustomText from '../common/CustomText';
 
 interface CategoryRowProps {
   category: Category;
@@ -15,7 +16,9 @@ const CategoryRow: React.FC<CategoryRowProps> = ({category}) => {
       onPress={() => {
         navigation.navigate('ProductsSearch', {category});
       }}>
-      <Text className="text-lg text-neutral-50 font-bold">{category.name}</Text>
+      <CustomText className="text-lg text-neutral-50 font-bold">
+        {category.name}
+      </CustomText>
       <Image source={{uri: category.picture}} />
     </Pressable>
   );

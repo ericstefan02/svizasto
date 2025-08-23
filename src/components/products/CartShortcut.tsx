@@ -1,8 +1,9 @@
-import {Pressable, Text, View} from 'react-native';
+import {Pressable, View} from 'react-native';
 import useCartStore from '../../stores/useCartStore';
 import {useCustomNavigation} from '../../hooks/useCustomNavigation';
 import Ionicon from 'react-native-vector-icons/Ionicons';
 import {colors} from '../../configs/colors';
+import CustomText from '../common/CustomText';
 
 const CartShortcut: React.FC = () => {
   const navigation = useCustomNavigation();
@@ -23,9 +24,9 @@ const CartShortcut: React.FC = () => {
           name="bag-handle-outline"
           color={colors.secondary_500}
         />
-        <Text className="text-secondary-500 font-medium">
+        <CustomText className="text-secondary-500 font-medium leading-tight">
           Korpa ({products.length})
-        </Text>
+        </CustomText>
       </Pressable>
     </View>
   );

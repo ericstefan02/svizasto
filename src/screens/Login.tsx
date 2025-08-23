@@ -5,7 +5,7 @@ import Ionicon from 'react-native-vector-icons/Ionicons';
 
 import BottomFixedButton from '../components/common/BottomFixedButton';
 import {useState} from 'react';
-import {Image, Pressable, ScrollView, Text, View} from 'react-native';
+import {Image, Pressable, ScrollView, View} from 'react-native';
 import Input from '../components/common/Input';
 import {colors} from '../configs/colors.js';
 import Button from '../components/common/Button';
@@ -14,6 +14,7 @@ import loginSchema, {LoginFormValues} from '../validation/loginSchema';
 import {getFieldError} from '../utils/formHelpers';
 import {useBackPressExit} from '../hooks/useBackPressExit';
 import {useLogin} from '../hooks/useLogin';
+import CustomText from '../components/common/CustomText';
 
 const Login: React.FC = () => {
   useBackPressExit();
@@ -62,10 +63,12 @@ const Login: React.FC = () => {
             resizeMode="contain"
           />
 
-          <Text className="text-3xl font-bold text-neutral-50">Uloguj se</Text>
-          <Text className="font-medium text-neutral-50">
+          <CustomText className="text-3xl font-bold text-neutral-50">
+            Uloguj se
+          </CustomText>
+          <CustomText className="font-medium text-neutral-50">
             Još uvek nemaš napravljen nalog...
-          </Text>
+          </CustomText>
           <Button
             text="Registruj se"
             type="text"
@@ -92,15 +95,15 @@ const Login: React.FC = () => {
             appendIconPress={() => setIsPasswordHidden(!isPasswordHidden)}
           />
           {showLoginError && (
-            <Text className="text-error  font-medium">
+            <CustomText className="text-error  font-medium">
               Korisnik sa ovim kredenicjalima nije pronađen
-            </Text>
+            </CustomText>
           )}
           <Button text="Zaboravio sam lozinku" type="text" />
           <View className="w-full h-px bg-secondary-500" />
-          <Text className="font-medium text-neutral-50">
+          <CustomText className="font-medium text-neutral-50">
             Ili pregledaj aplikaciju kao gost
-          </Text>
+          </CustomText>
           <Pressable
             className="flex items-center justify-center border border-secondary-500 h-12 w-12 bg-primary-800 rounded-full"
             onPress={() => navigation.navigate('Home')}>

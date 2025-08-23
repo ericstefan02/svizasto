@@ -1,7 +1,8 @@
-import {ImageStyle, Pressable, StyleProp, Text, TextStyle} from 'react-native';
+import {ImageStyle, Pressable, StyleProp, TextStyle} from 'react-native';
 import {colors} from '../../configs/colors.js';
 import {User} from '../../interfaces';
 import {useCustomNavigation} from '../../hooks/useCustomNavigation';
+import CustomText from '../common/CustomText';
 
 interface UserPictureProps {
   user: User | null;
@@ -61,7 +62,9 @@ const UserPicture: React.FC<UserPictureProps> = ({
       onPress={handlePicturePressed}
       className="bg-primary-800 rounded-full border border-secondary-500 items-center justify-center"
       style={wrapperStyle}>
-      <Text style={textStyle}>{createInitials()}</Text>
+      <CustomText className="leading-tight" style={textStyle}>
+        {createInitials()}
+      </CustomText>
     </Pressable>
   );
 };

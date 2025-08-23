@@ -15,7 +15,7 @@ const SponsoredOffersCarousel: React.FC = () => {
   };
 
   return (
-    <View className="my-4">
+    <View>
       <Carousel
         autoPlayInterval={2000}
         data={offers}

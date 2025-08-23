@@ -1,11 +1,6 @@
-import {
-  ActivityIndicator,
-  Pressable,
-  PressableProps,
-  Text,
-  View,
-} from 'react-native';
+import {ActivityIndicator, Pressable, PressableProps, View} from 'react-native';
 import {colors} from '../../configs/colors.js';
+import CustomText from './CustomText';
 
 type ButtonType = 'filled' | 'outlined' | 'text';
 
@@ -54,13 +49,16 @@ const Button: React.FC<ButtonProps> = ({
       ) : (
         <Pressable
           onPress={onPress}
-          className={`px-4 py-[7px]  flex items-center justify-center ${
+          className={`px-4 py-2.5 items-center justify-center ${
             classSyles[type].View
           } ${stretched ? 'min-w-full' : 'min-w-[72px]'} ${
             disabled ? 'opacity-50' : ''
           }`}
           disabled={disabled}>
-          <Text className={`font-bold ${classSyles[type].Text}`}>{text}</Text>
+          <CustomText
+            className={`font-bold leading-tight ${classSyles[type].Text}`}>
+            {text}
+          </CustomText>
         </Pressable>
       )}
     </View>

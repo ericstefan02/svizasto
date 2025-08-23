@@ -1,8 +1,9 @@
-import {Text, View} from 'react-native';
+import {View} from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {colors} from '../../configs/colors';
 import Button from '../common/Button';
 import {useCustomNavigation} from '../../hooks/useCustomNavigation';
+import CustomText from '../common/CustomText';
 
 interface EmptyOrdersHistoryFlatListProps {
   loading: boolean;
@@ -24,9 +25,9 @@ const EmptyOrdersHistoryFlatList: React.FC<EmptyOrdersHistoryFlatListProps> = ({
         color={colors.secondary_500}
         size={116}
       />
-      <Text className="text-neutral-50 text-center font-semibold text-3xl">
+      <CustomText className="text-neutral-50 text-center font-semibold text-3xl">
         Još uvek niste izvršili nijednu kupovinu
-      </Text>
+      </CustomText>
       <Button
         text="Pregledaj proizvode"
         type="outlined"

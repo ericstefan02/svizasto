@@ -1,10 +1,11 @@
 /* eslint-disable react-native/no-inline-styles */
-import {Image, Pressable, Text, View} from 'react-native';
+import {Image, Pressable, View} from 'react-native';
 import {CartProduct} from '../../interfaces';
 import ProductCartControl from './ProductCartControl';
 import useCartStore from '../../stores/useCartStore';
 import {useMemo} from 'react';
 import {useCustomNavigation} from '../../hooks/useCustomNavigation';
+import CustomText from '../common/CustomText';
 
 interface CartProductCardProps {
   product: CartProduct;
@@ -40,21 +41,21 @@ const CartProductCard: React.FC<CartProductCardProps> = ({
           className="rounded-md"
         />
         <View className="flex-1 gap-1">
-          <Text className="font-bold text-lg text-neutral-50">
+          <CustomText className="font-bold text-lg text-neutral-50">
             {product.name}
-          </Text>
-          <Text className="text-sm font-medium text-neutral-50">
+          </CustomText>
+          <CustomText className="text-sm font-medium text-neutral-50">
             {product.supplier.name}
-          </Text>
-          <Text className="text-neutral-50 font-bold">
+          </CustomText>
+          <CustomText className="text-neutral-50 font-bold">
             {product.price} din / {product.unit}
-          </Text>
+          </CustomText>
         </View>
       </View>
       <View className="flex-row items-center justify-between">
-        <Text className="text-lg font-bold text-neutral-50">
+        <CustomText className="text-lg font-bold text-neutral-50">
           Cena artikala: {productPriceInCart} din
-        </Text>
+        </CustomText>
         <ProductCartControl product={product} size="sm" />
       </View>
     </Pressable>

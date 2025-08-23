@@ -15,14 +15,20 @@ const Home: React.FC = () => {
     <SafeAreaView className="flex-1 bg-primary-700">
       <HeaderBar />
       <ScrollView showsVerticalScrollIndicator={false}>
-        <TitleText text="Izdvajamo ponudu" className="px-4" />
-        <SponsoredOffersCarousel />
-        <View className="gap-4 px-4">
-          <TitleText text="Mesečna ušteda" />
-          <UserSavingsCounter />
-          <TitleText text="Trenutno najtraženije" />
+        <View className="gap-6">
+          <View>
+            <TitleText text="Izdvajamo ponudu" className="px-4" />
+            <SponsoredOffersCarousel />
+          </View>
+          <View className="gap-4 px-4 mb-3">
+            <TitleText text="Mesečna ušteda" />
+            <UserSavingsCounter />
+          </View>
+          <View>
+            <TitleText text="Trenutno najtraženije" className="px-4" />
+            <TrendingProductsCarousel />
+          </View>
         </View>
-        <TrendingProductsCarousel />
       </ScrollView>
       <BottomNavigationBar activeTab="Home" />
     </SafeAreaView>

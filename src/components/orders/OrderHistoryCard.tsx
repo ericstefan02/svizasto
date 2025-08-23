@@ -1,7 +1,8 @@
-import {Image, Pressable, StyleSheet, Text, View} from 'react-native';
+import {Image, Pressable, StyleSheet, View} from 'react-native';
 import {Order} from '../../interfaces';
 import {useCustomNavigation} from '../../hooks/useCustomNavigation';
 import {formatDateEUtime} from '../../utils';
+import CustomText from '../common/CustomText';
 
 interface OrderHistoryCardProps {
   order: Order;
@@ -39,26 +40,26 @@ const OrderHistoryCard: React.FC<OrderHistoryCardProps> = ({
       />
       <View className="gap-2 flex-1">
         <View className="flex-row justify-between items-center">
-          <Text className="text-secondary-500 font-medium">
+          <CustomText className="text-secondary-500 font-medium">
             {formatDateEUtime(order.createdAt)}
-          </Text>
-          <Text className="text-lg font-bold text-secondary-500">
+          </CustomText>
+          <CustomText className="text-lg font-bold text-secondary-500">
             {order.totalPrice} din
-          </Text>
+          </CustomText>
         </View>
-        <Text
+        <CustomText
           className="text-secondary-500"
           numberOfLines={1}
           ellipsizeMode="tail">
           {formatProductNames()}
-        </Text>
+        </CustomText>
         <View className="flex-row gap-4 items-center">
-          <Text className="text-secondary-500 font-bold">
+          <CustomText className="text-secondary-500 font-bold">
             {textByStatus[order.status]}
-          </Text>
-          <Text className="text-secondary-500 font-medium">
+          </CustomText>
+          <CustomText className="text-secondary-500 font-medium">
             {formatDateEUtime(order.deliveredDate)}
-          </Text>
+          </CustomText>
         </View>
       </View>
     </Pressable>

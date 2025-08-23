@@ -1,7 +1,8 @@
-import {Pressable, Text, View} from 'react-native';
+import {Pressable, View} from 'react-native';
 import type {BottomNavigationTab} from '../../interfaces';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {colors} from '../../configs/colors.js';
+import CustomText from '../common/CustomText';
 
 interface BottomNavigationTabProps {
   tab: BottomNavigationTab;
@@ -26,12 +27,12 @@ const BottomNavigationTabComponent: React.FC<BottomNavigationTabProps> = ({
           size={18}
         />
       </View>
-      <Text
+      <CustomText
         className={`text-sm ${
           isActive ? 'text-neutral-50' : 'text-secondary-500'
         }`}>
         {tab.text}
-      </Text>
+      </CustomText>
     </Pressable>
   );
 };

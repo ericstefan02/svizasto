@@ -1,16 +1,10 @@
-import {
-  Image,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import {Image, Pressable, ScrollView, StyleSheet, View} from 'react-native';
 import {Category} from '../../interfaces';
 import {useCustomNavigation} from '../../hooks/useCustomNavigation';
 import React, {useState} from 'react';
 import CustomModal from '../common/CustomModal';
 import CategoryRow from './CategoryRow';
+import CustomText from '../common/CustomText';
 
 interface CategoryCardProps {
   category: Category;
@@ -42,9 +36,9 @@ const CategoryCard: React.FC<CategoryCardProps> = ({category}) => {
       onPress={handleCategoryPressed}
       className="bg-primary-800 py-10 rounded-2xl items-center justify-center gap-[10px] border border-secondary-500 min-w-[40%] grow">
       <Image source={{uri: category.picture}} style={style.cardImage} />
-      <Text className="text-secondary-500 font-semibold text-xl">
+      <CustomText className="text-secondary-500 font-semibold text-xl">
         {category.name}
-      </Text>
+      </CustomText>
       <CustomModal
         title={category.name}
         isVisible={isChildrenCategoriesModalVisible}

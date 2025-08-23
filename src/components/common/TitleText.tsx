@@ -1,4 +1,4 @@
-import {Text} from 'react-native';
+import CustomText from './CustomText';
 
 interface TitleTextProps {
   text: string;
@@ -8,14 +8,14 @@ interface TitleTextProps {
 
 const TitleText: React.FC<TitleTextProps> = ({
   text,
-  textClassName = 'text-neutral-50',
+  textClassName = 'text-neutral-50 text-[12px]',
   className = '',
 }) => {
   return (
-    <Text
-      className={`${textClassName} ${className} text-[12px] font-bold leading-[150%] tracking-[2.4px] uppercase`}>
+    <CustomText
+      className={`${textClassName} ${className} font-bold leading-tight tracking-[2.4px] uppercase`}>
       {text}
-    </Text>
+    </CustomText>
   );
 };
 

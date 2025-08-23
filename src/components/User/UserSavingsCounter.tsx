@@ -1,13 +1,15 @@
 import {useEffect, useState} from 'react';
-import {StyleProp, Text, TextStyle, View} from 'react-native';
+import {StyleProp, TextStyle, View} from 'react-native';
 import AnimatedNumbers from 'react-native-animated-numbers';
 import {colors} from '../../configs/colors.js';
 import {useCustomNavigation} from '../../hooks/useCustomNavigation';
+import CustomText from '../common/CustomText';
 
 const UserSavingsCounter: React.FC = () => {
   const [savings, setSavings] = useState<number>(0);
 
   const wrapperStyle: StyleProp<TextStyle> = {
+    fontFamily: 'Poppins',
     fontSize: 50,
     fontWeight: '900',
     color: colors.secondary_500,
@@ -29,9 +31,9 @@ const UserSavingsCounter: React.FC = () => {
         includeComma={true}
         fontStyle={wrapperStyle}
       />
-      <Text className="text-secondary-500 text-2xl font-black mb-2 ml-1">
+      <CustomText className="text-secondary-500 text-2xl font-black mb-7 ml-1">
         din
-      </Text>
+      </CustomText>
     </View>
   );
 };

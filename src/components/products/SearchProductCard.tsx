@@ -1,10 +1,11 @@
 /* eslint-disable react-native/no-inline-styles */
-import {Image, Text, View} from 'react-native';
+import {Image, View} from 'react-native';
 import {Product} from '../../interfaces';
 import ProductLabel from './ProductLabel';
 import {Pressable} from 'react-native';
 import {useCustomNavigation} from '../../hooks/useCustomNavigation';
 import ProductCartControl from './ProductCartControl';
+import CustomText from '../common/CustomText';
 
 interface SearchProductCardProps {
   product: Product;
@@ -29,19 +30,19 @@ const SearchProductCard: React.FC<SearchProductCardProps> = ({
         className="rounded-l-md"
       />
       <View className="bg-primary-800 flex-1 rounded-r-md p-4">
-        <Text className="text-neutral-50 text-lg font-bold ">
+        <CustomText className="text-neutral-50 text-lg font-bold ">
           {product.name}
-        </Text>
-        <Text className="text-neutral-50 text-sm font-medium my-1">
+        </CustomText>
+        <CustomText className="text-neutral-50 text-sm font-medium my-1">
           {product.supplier.name}
-        </Text>
+        </CustomText>
         <View className="mt-auto flex-row items-center gap-1">
-          <Text className="text-xl font-semibold text-neutral-50">
+          <CustomText className="text-xl font-semibold text-neutral-50">
             {product.price}
-          </Text>
-          <Text className="text-neutral-50 font-medium text-sm mt-1">
+          </CustomText>
+          <CustomText className="text-neutral-50 font-medium text-sm mt-1">
             din / {product.unit}
-          </Text>
+          </CustomText>
         </View>
       </View>
       <View className="absolute left-0 top-0">

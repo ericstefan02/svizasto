@@ -1,8 +1,9 @@
 import React, {useState} from 'react';
-import {Image, Pressable, Text, View} from 'react-native';
+import {Image, Pressable, View} from 'react-native';
 import CustomModal from './CustomModal';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {colors} from '../../configs/colors';
+import CustomText from './CustomText';
 
 type ItemTextSelector<T> = keyof T | ((item: T) => string);
 
@@ -53,12 +54,12 @@ const CustomSelectModal = <T,>({
       <Pressable
         className={`flex-row items-center justify-between gap-4 border w-full ${
           errorMessage ? 'border-error' : 'border-secondary-500'
-        } rounded pl-10 pr-9 h-16`}
+        } rounded pl-10 pr-9 h-[62px]`}
         onPress={() => {
           setAreOptionsVisible(true);
         }}>
         <View className="flex-row flex-1 items-center gap-3">
-          <Text
+          <CustomText
             numberOfLines={1}
             className={`text-lg font-medium  ${
               selectedValue ? 'text-neutral-50' : 'text-neutral-400'
@@ -68,7 +69,7 @@ const CustomSelectModal = <T,>({
                 ? itemText(selectedValue)
                 : String(selectedValue[itemText])
               : selectText}
-          </Text>
+          </CustomText>
           {itemIconKey &&
             selectedValue &&
             typeof selectedValue[itemIconKey] === 'string' && (
@@ -90,9 +91,9 @@ const CustomSelectModal = <T,>({
         )}
       </Pressable>
       {errorMessage && (
-        <Text className="text-error ml-2 mt-0.5 font-medium">
+        <CustomText className="text-error ml-2 mt-0.5 font-medium">
           {errorMessage}
-        </Text>
+        </CustomText>
       )}
       <CustomModal
         title={modalTitle}
@@ -111,7 +112,7 @@ const CustomSelectModal = <T,>({
                   className={`flex-row items-center justify-between px-6 py-4 rounded-lg ${
                     isThisSelectedItem(i) && 'bg-primary-900'
                   }`}>
-                  <Text
+                  <CustomText
                     className={`${
                       isThisSelectedItem(i)
                         ? 'text-neutral-50'
@@ -120,7 +121,7 @@ const CustomSelectModal = <T,>({
                     {typeof itemText === 'function'
                       ? itemText(i)
                       : String(i[itemText])}
-                  </Text>
+                  </CustomText>
                   {itemPictureKey && typeof i[itemPictureKey] === 'string' && (
                     <Image source={{uri: i[itemPictureKey]}} />
                   )}
@@ -138,17 +139,17 @@ const CustomSelectModal = <T,>({
               </React.Fragment>
             ))
           ) : (
-            <Text className="text-neutral-50 text-xl font-bold text-center">
+            <CustomText className="text-neutral-50 text-xl font-bold text-center">
               {itemsEmptyMessage}
-            </Text>
+            </CustomText>
           )}
           {additionalControlButtonText && (
             <Pressable
               onPress={onAdditionalControlButtonPress}
               className="py-4 rounded-lg bg-secondary-500 items-center justify-center">
-              <Text className="font-medium text-lg">
+              <CustomText className="font-medium text-lg">
                 {additionalControlButtonText}
-              </Text>
+              </CustomText>
             </Pressable>
           )}
         </View>

@@ -3,13 +3,7 @@ import {useCustomRoute} from '../hooks/useCustomRoute';
 import HeaderBasicBar from '../components/layout/HeaderBasicBar';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 
-import {
-  ActivityIndicator,
-  Pressable,
-  ScrollView,
-  Text,
-  View,
-} from 'react-native';
+import {ActivityIndicator, Pressable, ScrollView, View} from 'react-native';
 import {formatDateEUtime, formatUserAddress} from '../utils';
 import {useState} from 'react';
 import {colors} from '../configs/colors';
@@ -17,6 +11,7 @@ import productServices from '../services/productServices';
 import useCartStore from '../stores/useCartStore';
 import {useCustomNavigation} from '../hooks/useCustomNavigation';
 import OrderItem from '../components/orders/OrderItem';
+import CustomText from '../components/common/CustomText';
 
 const SingleUserOrder: React.FC = () => {
   const route = useCustomRoute<'SingleUserOrder'>();
@@ -79,50 +74,59 @@ const SingleUserOrder: React.FC = () => {
       <HeaderBasicBar screenName={`Porudžbina - ${order.orderNumber}`} />
       <ScrollView className="px-4">
         <View className="gap-6">
-          <Text className="text-neutral-50 text-xl font-bold">
+          <CustomText className="text-neutral-50 text-xl font-bold">
             {formatDateEUtime(order.createdAt)}
-          </Text>
+          </CustomText>
           <View className="gap-4">
-            <Text className="text-neutral-50 text-lg font-bold">Adresa</Text>
+            <CustomText className="text-neutral-50 text-lg font-bold leading-tight">
+              Adresa
+            </CustomText>
             <View className="flex-row items-center gap-3">
               <Ionicons
                 name="location-outline"
                 color={colors.neutral_50}
                 size={20}
               />
-              <Text className="text-neutral-50">
+              <CustomText className="text-neutral-50 leading-tight">
                 {formatUserAddress(order.userAddress)}
-              </Text>
+              </CustomText>
             </View>
           </View>
           <View className="gap-4">
-            <Text className="text-neutral-50 text-lg font-bold">Status</Text>
+            <CustomText className="text-neutral-50 text-lg font-bold leading-tight">
+              Status
+            </CustomText>
             <View className="flex-row items-center gap-3">
               <Ionicons
                 name={iconByStatus[order.status]}
                 color={colors.neutral_50}
                 size={20}
               />
-              <Text className="text-neutral-50">
+              <CustomText className="text-neutral-50 leading-tight">
                 {textByStatus[order.status]}
-              </Text>
+              </CustomText>
               {order.status === 'PAID' && (
-                <Text className="text-neutral-50">
+                <CustomText className="text-neutral-50 leading-tight">
                   {' '}
                   {formatDateEUtime(order.deliveredDate)}
-                </Text>
+                </CustomText>
               )}
             </View>
           </View>
           <View className="gap-4">
-            <Text className="text-neutral-50 text-lg font-bold">Iznos</Text>
+            <CustomText className="text-neutral-50 text-lg font-bold leading-tight">
+              Iznos
+            </CustomText>
             <View className="flex-row items-center gap-3">
               <Ionicons
                 name="wallet-outline"
                 size={20}
                 color={colors.neutral_50}
               />
-              <Text className="text-neutral-50"> {order.totalPrice} din</Text>
+              <CustomText className="text-neutral-50 leading-tight">
+                {' '}
+                {order.totalPrice} din
+              </CustomText>
             </View>
           </View>
           <Pressable
@@ -131,19 +135,21 @@ const SingleUserOrder: React.FC = () => {
             {loading ? (
               <ActivityIndicator size={24} color={colors.neutral_950} />
             ) : (
-              <Text className="font-bold text-lg">Poruči ponovo</Text>
+              <CustomText className="font-bold text-lg">
+                Poruči ponovo
+              </CustomText>
             )}
           </Pressable>
-          <Text className="text-neutral-50 text-xl font-bold">
+          <CustomText className="text-neutral-50 text-xl font-bold">
             Rezime porudžbine
-          </Text>
+          </CustomText>
           <View className="flex-row items-center justify-between">
-            <Text className="text-neutral-50 text-lg font-bold">
+            <CustomText className="text-neutral-50 text-lg font-bold">
               Naručeni proizvodi
-            </Text>
-            <Text className="text-neutral-50 text-lg font-bold">
+            </CustomText>
+            <CustomText className="text-neutral-50 text-lg font-bold">
               {order.itemsTotalPrice} din
-            </Text>
+            </CustomText>
           </View>
           <View className="gap-4">
             {order.items.map(i => (
@@ -151,36 +157,36 @@ const SingleUserOrder: React.FC = () => {
             ))}
           </View>
           <View className="flex-row items-center justify-between">
-            <Text className="text-neutral-50 text-lg font-bold">
+            <CustomText className="text-neutral-50 text-lg font-bold">
               Cena dostave
-            </Text>
-            <Text className="text-neutral-50 text-lg font-bold">
+            </CustomText>
+            <CustomText className="text-neutral-50 text-lg font-bold">
               {order.deliveryTotalPrice} din
-            </Text>
+            </CustomText>
           </View>
           <View className="h-px w-full bg-neutral-50/30" />
           <View className="flex-row items-center justify-between">
-            <Text className="text-neutral-50 text-lg font-bold">
+            <CustomText className="text-neutral-50 text-lg font-bold">
               Ukupno u RSD ( sa PDV-om)
-            </Text>
-            <Text className="text-neutral-50 text-lg font-bold">
+            </CustomText>
+            <CustomText className="text-neutral-50 text-lg font-bold">
               {order.totalPrice} din
-            </Text>
+            </CustomText>
           </View>
           <View className="h-px w-full bg-neutral-50/30" />
-          <Text className="text-neutral-50 text-xl font-bold">
+          <CustomText className="text-neutral-50 text-xl font-bold">
             Informacije o porudžbini
-          </Text>
+          </CustomText>
           <View className="gap-2 mb-4">
-            <Text className="text-neutral-50">
+            <CustomText className="text-neutral-50">
               Broj porudžbine: {order.orderNumber}
-            </Text>
-            <Text className="text-neutral-50">
+            </CustomText>
+            <CustomText className="text-neutral-50">
               Vreme porudžbine: {formatDateEUtime(order.createdAt)}
-            </Text>
-            <Text className="text-neutral-50">
+            </CustomText>
+            <CustomText className="text-neutral-50">
               Način plaćanja: {textByPaymentType[order.paymentType]}
-            </Text>
+            </CustomText>
           </View>
         </View>
       </ScrollView>

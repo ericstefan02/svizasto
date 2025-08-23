@@ -3,7 +3,7 @@ import HeaderBasicBar from '../components/layout/HeaderBasicBar';
 import useCartStore from '../stores/useCartStore';
 import {useCustomNavigation} from '../hooks/useCustomNavigation';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import {FlatList, ListRenderItem, Text, View} from 'react-native';
+import {FlatList, ListRenderItem, View} from 'react-native';
 import {
   CartProduct,
   CreateOrder,
@@ -26,6 +26,7 @@ import orderServices from '../services/orderServices';
 import Input from '../components/common/Input';
 import useCommonStore from '../stores/useCommonStore';
 import productServices from '../services/productServices';
+import CustomText from '../components/common/CustomText';
 
 const Cart: React.FC = () => {
   const navigation = useCustomNavigation();
@@ -130,9 +131,9 @@ const Cart: React.FC = () => {
           color={colors.secondary_500}
           size={116}
         />
-        <Text className="text-neutral-50 text-center font-semibold text-3xl">
+        <CustomText className="text-neutral-50 text-center font-semibold text-3xl">
           Vaša korpa je prazna.
-        </Text>
+        </CustomText>
         <Button
           type="outlined"
           text="Pregledaj proizvode"
@@ -247,12 +248,12 @@ const Cart: React.FC = () => {
       {!!products.length && (
         <View className="mt-auto w-full h-[72px] bg-primary-800 flex-row items-center justify-around">
           <View>
-            <Text className="text-neutral-50 font-semibold text-sm">
+            <CustomText className="text-neutral-50 font-semibold text-sm">
               Ukupna cena:
-            </Text>
-            <Text className="text-neutral-50 font-black text-3xl">
+            </CustomText>
+            <CustomText className="text-neutral-50 font-black text-3xl">
               {fullProductsPrice} din
-            </Text>
+            </CustomText>
           </View>
           <Button text="Poruči" type="outlined" onPress={handleOrder} />
         </View>
@@ -265,9 +266,9 @@ const Cart: React.FC = () => {
         title="Završi kupovinu"
         modalType="FINISH_ORDER">
         <View className="gap-4">
-          <Text className="text-lg font-semibold text-neutral-50">
+          <CustomText className="text-lg font-semibold text-neutral-50">
             Adresa dostave
-          </Text>
+          </CustomText>
           <CustomSelectModal
             items={userAddresses}
             itemText={formatUserAddress}
@@ -289,9 +290,9 @@ const Cart: React.FC = () => {
             }}
           />
           {/* TODO: dodati za kartice nekad */}
-          <Text className="text-lg font-semibold text-neutral-50">
+          <CustomText className="text-lg font-semibold text-neutral-50">
             Način plaćanja
-          </Text>
+          </CustomText>
           <CustomSelectModal
             items={paymentOptions}
             itemText="text"
@@ -307,9 +308,9 @@ const Cart: React.FC = () => {
               setPaymentMethod(null);
             }}
           />
-          <Text className="text-lg font-semibold text-neutral-50">
+          <CustomText className="text-lg font-semibold text-neutral-50">
             Napomena
-          </Text>
+          </CustomText>
           <Input
             value={note}
             onChangeText={setNote}
