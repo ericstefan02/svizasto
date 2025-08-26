@@ -2,9 +2,9 @@ import {SafeAreaView} from 'react-native-safe-area-context';
 import {useCustomRoute} from '../hooks/useCustomRoute';
 import HeaderBasicBar from '../components/layout/HeaderBasicBar';
 import Input from '../components/common/Input';
-import {useCallback, useEffect, useState} from 'react';
+import {useCallback, useEffect, useMemo, useState} from 'react';
 import {ActivityIndicator, FlatList, ListRenderItem, View} from 'react-native';
-import {Product} from '../interfaces';
+import {Category, Product} from '../interfaces';
 import SearchProductCard from '../components/products/SearchProductCard';
 import productServices from '../services/productServices';
 import {useDebouncedState} from '../hooks/useDebouncedState';
@@ -12,6 +12,7 @@ import EmptyProductsFlatList from '../components/products/EmptyProductsFlatList'
 import {colors} from '../configs/colors';
 import usePagination from '../hooks/usePagination';
 import CartShortcut from '../components/products/CartShortcut';
+import Tabs from '../components/common/HorizontalTabs';
 
 const LIMIT = 8;
 const SEARCH_DELAY = 300;
@@ -20,7 +21,27 @@ const ProductsSearch: React.FC = () => {
   const route = useCustomRoute<'ProductsSearch'>();
   const category = route.params?.category;
 
-  const categoryId = category?.id === 0 ? undefined : category?.id; // ako je id nula, to znaci da se pretrazuju svi proizvodi
+  const [categoryId, setCategoryId] = useState(
+    category?.id === 0 ? undefined : category?.id,
+  );
+
+  const parentCategoryTab = useMemo(() => {
+    if (category) {
+      return {...category, name: 'Svi proizvodi'};
+    }
+    return undefined;
+  }, [category]);
+
+  const allCategories = useMemo(() => {
+    return [
+      ...(parentCategoryTab ? [parentCategoryTab] : []),
+      ...(category?.childCategories?.length ? category.childCategories : []),
+    ];
+  }, [category, parentCategoryTab]);
+
+  const [activeCategoryTab, setActiveCategoryTab] = useState<Category>(
+    parentCategoryTab as Category,
+  );
 
   const [search, setSearch] = useState<string>('');
 
@@ -30,6 +51,15 @@ const ProductsSearch: React.FC = () => {
   const [products, setProducts] = useState<Product[]>([]);
 
   const debouncedSearch = useDebouncedState(search, SEARCH_DELAY);
+
+  const onCategoryTabPress = useCallback(
+    (categoryParam: Category) => {
+      setActiveCategoryTab(categoryParam);
+      setPage(1);
+      setCategoryId(categoryParam.id);
+    },
+    [setPage, setCategoryId],
+  );
 
   const renderItem: ListRenderItem<Product> = useCallback(({item, index}) => {
     return (
@@ -80,6 +110,17 @@ const ProductsSearch: React.FC = () => {
           appendIcon="search-outline"
           holderClassName="px-4 mt-2"
         />
+        {!!category?.childCategories.length && (
+          <View>
+            <Tabs
+              onTabPress={onCategoryTabPress}
+              activeTab={activeCategoryTab}
+              tabs={allCategories}
+              tabText="name"
+              wrapperClassName="mt-4 mb-2"
+            />
+          </View>
+        )}
         <FlatList
           className="px-4 my-4"
           data={products}
