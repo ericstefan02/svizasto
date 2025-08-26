@@ -1,21 +1,26 @@
 /* eslint-disable react-native/no-inline-styles */
-import {Image, ScrollView, View} from 'react-native';
+import {Image, Pressable, ScrollView, View} from 'react-native';
 import {useCustomRoute} from '../hooks/useCustomRoute';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import HeaderBasicBar from '../components/layout/HeaderBasicBar';
 import ProductLabel from '../components/products/ProductLabel';
 import ProductCartControl from '../components/products/ProductCartControl';
-import CartShortcut from '../components/products/CartShortcut';
 import CustomText from '../components/common/CustomText';
+import Ionicon from 'react-native-vector-icons/Ionicons';
+import useCartStore from '../stores/useCartStore';
+import {colors} from '../configs/colors';
+import {useCustomNavigation} from '../hooks/useCustomNavigation';
 
 const SingleProduct: React.FC = () => {
   const route = useCustomRoute<'SingleProduct'>();
+  const products = useCartStore(state => state.products);
   const product = route.params.product;
+  const navigation = useCustomNavigation();
 
   return (
     <SafeAreaView className="flex-1 bg-primary-700 relative">
       <HeaderBasicBar screenName={product.name} />
-      <ScrollView className="px-4">
+      <ScrollView className="px-6">
         <Image
           source={{uri: product.picture}}
           style={{height: 320, width: 'auto'}}
@@ -46,10 +51,25 @@ const SingleProduct: React.FC = () => {
           </View>
         </View>
       </ScrollView>
-      <View className="absolute bottom-20 right-10">
-        <ProductCartControl product={product} />
+      <View className="h-[72px] bg-primary-800 mt-auto w-full flex flex-row gap-6 justify-center items-center">
+        {!!products.length && (
+          <Pressable
+            className="flex-row items-center gap-2"
+            onPress={() => {
+              navigation.navigate('Cart');
+            }}>
+            <Ionicon
+              size={20}
+              name="bag-handle-outline"
+              color={colors.secondary_500}
+            />
+            <CustomText className="text-secondary-500 font-medium leading-tight">
+              Moja korpa ({products.length})
+            </CustomText>
+          </Pressable>
+        )}
+        <ProductCartControl textVariant={true} product={product} />
       </View>
-      <CartShortcut />
     </SafeAreaView>
   );
 };

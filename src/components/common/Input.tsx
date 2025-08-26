@@ -56,9 +56,9 @@ const Input: React.FC<InputProps> = ({
       color: colors.neutral_50,
       borderWidth: 1,
       borderRadius: 4,
-      paddingVertical: 16,
-      paddingLeft: 36,
-      paddingRight: appendIcon ? 48 : 36,
+      paddingVertical: 14,
+      paddingLeft: 24,
+      paddingRight: appendIcon ? 38 : 24,
       borderColor: returnBorderColor(),
     },
     rigthIcon: {

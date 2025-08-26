@@ -1,4 +1,4 @@
-import {ScrollView, View} from 'react-native';
+import {Alert, ScrollView, View} from 'react-native';
 // import {useCustomNavigation} from '../hooks/useCustomNavigation';
 import useUserStore from '../stores/useUserStore';
 import {SafeAreaView} from 'react-native-safe-area-context';
@@ -7,10 +7,59 @@ import UserPicture from '../components/User/UserPicture';
 import UserSettingsSection from '../components/User/UserSettingsSection';
 import {UserSettingsItemType} from '../interfaces';
 import {useCustomNavigation} from '../hooks/useCustomNavigation';
+import userServices from '../services/userServices';
+import Toast from 'react-native-toast-message';
+import {useLogin} from '../hooks/useLogin';
+import CustomText from '../components/common/CustomText';
+import UserEditForm from '../components/User/UserEditForm';
 
 const UserProfile: React.FC = () => {
   const navigation = useCustomNavigation();
   const user = useUserStore(state => state.user);
+  const {logoutLocally} = useLogin();
+
+  const deleteUser = async () => {
+    try {
+      await userServices.deleteUser(user?.id as string);
+      await logoutLocally();
+      navigation.navigate('Login');
+      Toast.show({
+        text1: 'Uspeh',
+        text2: 'Uspešno ste deaktivirali nalog',
+        type: 'info',
+      });
+    } catch (err) {
+      console.log('Error while deleting user');
+      Toast.show({
+        text1: 'Greška',
+        text2:
+          'Žao nam je, došlo je do greške prilikom deaktivacije vašeg naloga, molimo Vas probajte ponovo kasnije',
+        type: 'error',
+        visibilityTime: 6000,
+      });
+    }
+  };
+
+  const promptDeleteUser = () => {
+    Alert.alert(
+      'Upozorenje',
+      'Ova akcija je nepovratna! Da li ste sigurni da želite da nastavite?',
+      [
+        {
+          text: 'Da',
+          onPress: deleteUser,
+        },
+        {
+          text: 'Ne',
+          onPress: () => null,
+          style: 'cancel',
+        },
+      ],
+      {
+        cancelable: true,
+      },
+    );
+  };
 
   const linkItems: UserSettingsItemType[] = [
     {
@@ -20,13 +69,14 @@ const UserProfile: React.FC = () => {
       },
     },
     {
-      text: 'Kreditne kartice',
-    },
-    {
       text: 'Adrese',
       onPress: () => {
         navigation.navigate('UserAddressesScreen');
       },
+    },
+    {
+      text: 'Deaktiviraj nalog',
+      onPress: promptDeleteUser,
     },
   ];
 
@@ -36,7 +86,13 @@ const UserProfile: React.FC = () => {
       <ScrollView showsVerticalScrollIndicator={false}>
         <View className="gap-6 items-center px-4">
           <UserPicture user={user} disabled={true} size={108} />
-          <UserSettingsSection items={linkItems} />
+          <UserSettingsSection title="Brzi linkovi" items={linkItems} />
+          <View className="gap-4 w-full">
+            <CustomText className="text-xl font-medium text-neutral-50">
+              Upravljaj profilom
+            </CustomText>
+            <UserEditForm />
+          </View>
         </View>
       </ScrollView>
     </SafeAreaView>

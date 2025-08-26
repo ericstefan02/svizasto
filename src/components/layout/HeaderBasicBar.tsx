@@ -24,13 +24,15 @@ const HeaderBasicBar: React.FC<HeaderBasicBarProps> = ({screenName}) => {
     <View className="flex-row items-center w-full h-16 p-4 justify-between">
       <Pressable
         onPress={handleBackPress}
-        className="flex-row items-center gap-1">
+        className="flex-row items-center gap-1 flex-1">
         <Ionicons
           name="arrow-back-outline"
           size={24}
           color={colors.secondary_500}
         />
-        <CustomText className="text-secondary-500 leading-tight">
+        <CustomText
+          className="text-secondary-500 leading-tight flex-1"
+          numberOfLines={1}>
           {screenName}
         </CustomText>
       </Pressable>

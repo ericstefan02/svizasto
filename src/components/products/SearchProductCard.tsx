@@ -26,7 +26,7 @@ const SearchProductCard: React.FC<SearchProductCardProps> = ({
       className={`${holderClassName} flex-row rounded-md border border-primary-600/80 relative`}>
       <Image
         source={{uri: product.picture}}
-        style={{width: 124, height: '100%', minHeight: 124}}
+        style={{width: 100, height: '100%', minHeight: 100}}
         className="rounded-l-md"
       />
       <View className="bg-primary-800 flex-1 rounded-r-md p-4">

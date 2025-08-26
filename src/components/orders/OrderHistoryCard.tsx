@@ -31,7 +31,7 @@ const OrderHistoryCard: React.FC<OrderHistoryCardProps> = ({
 
   return (
     <Pressable
-      className={`${holderClassName} px-4 py-3 bg-primary-800 rounded-md flex-row gap-3`}
+      className={`${holderClassName} px-4 py-3 bg-primary-800 rounded-md flex-row items-center gap-4`}
       onPress={navigateToSingleOrderScreen}>
       <Image
         source={{uri: order.items[0].picture}}
@@ -41,7 +41,7 @@ const OrderHistoryCard: React.FC<OrderHistoryCardProps> = ({
       <View className="gap-2 flex-1">
         <View className="flex-row justify-between items-center">
           <CustomText className="text-secondary-500 font-medium">
-            {formatDateEUtime(order.createdAt)}
+            {formatDateEUtime(order.created_at)}
           </CustomText>
           <CustomText className="text-lg font-bold text-secondary-500">
             {order.totalPrice} din
@@ -68,8 +68,8 @@ const OrderHistoryCard: React.FC<OrderHistoryCardProps> = ({
 
 const styles = StyleSheet.create({
   imageSize: {
-    height: 80,
-    width: 80,
+    height: 70,
+    width: 70,
   },
 });
 

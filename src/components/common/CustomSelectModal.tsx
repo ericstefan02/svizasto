@@ -54,7 +54,7 @@ const CustomSelectModal = <T,>({
       <Pressable
         className={`flex-row items-center justify-between gap-4 border w-full ${
           errorMessage ? 'border-error' : 'border-secondary-500'
-        } rounded pl-10 pr-9 h-[62px]`}
+        } rounded pl-6 pr-5 h-16`}
         onPress={() => {
           setAreOptionsVisible(true);
         }}>

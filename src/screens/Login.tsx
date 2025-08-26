@@ -3,7 +3,6 @@ import {SafeAreaView} from 'react-native-safe-area-context';
 import {useCustomNavigation} from '../hooks/useCustomNavigation';
 import Ionicon from 'react-native-vector-icons/Ionicons';
 
-import BottomFixedButton from '../components/common/BottomFixedButton';
 import {useState} from 'react';
 import {Image, Pressable, ScrollView, View} from 'react-native';
 import Input from '../components/common/Input';
@@ -56,26 +55,20 @@ const Login: React.FC = () => {
   return (
     <SafeAreaView className="flex-1 bg-primary-700">
       <ScrollView className="px-4" contentContainerStyle={{flexGrow: 1}}>
-        <View className="items-center justify-center grow max-w-[320px] mx-auto w-full gap-4">
+        <View className="items-center justify-center grow max-w-[320px] mx-auto w-full gap-6">
           <Image
             source={require('../assets/img/foodAppLogo.png')}
             style={{width: 100, height: 100}}
             resizeMode="contain"
           />
 
-          <CustomText className="text-3xl font-bold text-neutral-50">
-            Uloguj se
+          <CustomText className="text-3xl leading-none font-bold text-neutral-50">
+            Dobro došli nazad
           </CustomText>
-          <CustomText className="font-medium text-neutral-50">
-            Još uvek nemaš napravljen nalog...
+
+          <CustomText className="font-medium text-neutral-50 leading-tight">
+            Ulogujte se u svoj nalog
           </CustomText>
-          <Button
-            text="Registruj se"
-            type="text"
-            onPress={() => {
-              navigation.navigate('Register');
-            }}
-          />
 
           <Input
             value={formik.values.email}
@@ -95,18 +88,39 @@ const Login: React.FC = () => {
             appendIconPress={() => setIsPasswordHidden(!isPasswordHidden)}
           />
           {showLoginError && (
-            <CustomText className="text-error  font-medium">
+            <CustomText className="text-error leading-tight font-medium">
               Korisnik sa ovim kredenicjalima nije pronađen
             </CustomText>
           )}
-          <Button text="Zaboravio sam lozinku" type="text" />
+          <Button text="Zaboravili ste lozinku?" type="text" />
+          <Button
+            text="Ulogujte se"
+            textSize="text-lg"
+            rounded="rounded-md"
+            paddingVertical="py-5"
+            stretched={true}
+            isLoading={loading}
+            onPress={() => formik.handleSubmit()}
+          />
+          <View className="flex-row items-center">
+            <CustomText className="text-neutral-50 font-medium">
+              Nemate nalog?
+            </CustomText>
+            <Button
+              text="Registrujte se!"
+              type="text"
+              onPress={() => {
+                navigation.navigate('Register');
+              }}
+            />
+          </View>
           <View className="w-full h-px bg-secondary-500" />
-          <CustomText className="font-medium text-neutral-50">
-            Ili pregledaj aplikaciju kao gost
-          </CustomText>
           <Pressable
-            className="flex items-center justify-center border border-secondary-500 h-12 w-12 bg-primary-800 rounded-full"
+            className="flex-row items-center gap-3 mb-8"
             onPress={() => navigation.navigate('Home')}>
+            <CustomText className="font-medium text-neutral-50">
+              Ili pregledajte aplikaciju kao gost
+            </CustomText>
             <Ionicon
               name="log-in-outline"
               size={24}
@@ -115,11 +129,6 @@ const Login: React.FC = () => {
           </Pressable>
         </View>
       </ScrollView>
-      <BottomFixedButton
-        isLoading={loading}
-        onPress={() => formik.handleSubmit()}
-        text="Uloguj se"
-      />
     </SafeAreaView>
   );
 };

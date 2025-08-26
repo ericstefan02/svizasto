@@ -71,11 +71,13 @@ const SingleUserOrder: React.FC = () => {
 
   return (
     <SafeAreaView className="flex-1 bg-primary-700">
-      <HeaderBasicBar screenName={`Porudžbina - ${order.orderNumber}`} />
+      <HeaderBasicBar
+        screenName={`Porudžbina - ${formatDateEUtime(order.created_at)}`}
+      />
       <ScrollView className="px-4">
         <View className="gap-6">
           <CustomText className="text-neutral-50 text-xl font-bold">
-            {formatDateEUtime(order.createdAt)}
+            {formatDateEUtime(order.created_at)}
           </CustomText>
           <View className="gap-4">
             <CustomText className="text-neutral-50 text-lg font-bold leading-tight">
@@ -182,7 +184,7 @@ const SingleUserOrder: React.FC = () => {
               Broj porudžbine: {order.orderNumber}
             </CustomText>
             <CustomText className="text-neutral-50">
-              Vreme porudžbine: {formatDateEUtime(order.createdAt)}
+              Vreme porudžbine: {formatDateEUtime(order.created_at)}
             </CustomText>
             <CustomText className="text-neutral-50">
               Način plaćanja: {textByPaymentType[order.paymentType]}

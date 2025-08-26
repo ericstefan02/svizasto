@@ -157,7 +157,7 @@ export interface Order {
   orderNumber: string;
   deliveryDate: string;
   deliveredDate: string;
-  createdAt: string;
+  created_at: string;
 }
 
 export interface AddressBody {

@@ -5,9 +5,10 @@ import CustomText from '../common/CustomText';
 
 interface CategoryRowProps {
   category: Category;
+  onPress: () => void;
 }
 
-const CategoryRow: React.FC<CategoryRowProps> = ({category}) => {
+const CategoryRow: React.FC<CategoryRowProps> = ({category, onPress}) => {
   const navigation = useCustomNavigation();
 
   return (
@@ -15,6 +16,7 @@ const CategoryRow: React.FC<CategoryRowProps> = ({category}) => {
       className="flex flex-row items-center justify-between"
       onPress={() => {
         navigation.navigate('ProductsSearch', {category});
+        onPress();
       }}>
       <CustomText className="text-lg text-neutral-50 font-bold">
         {category.name}

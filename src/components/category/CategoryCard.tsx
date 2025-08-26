@@ -49,7 +49,12 @@ const CategoryCard: React.FC<CategoryCardProps> = ({category}) => {
           <View className="flex flex-col gap-4">
             {allSubCategories.map((c, index) => (
               <React.Fragment key={c.id}>
-                <CategoryRow category={c} />
+                <CategoryRow
+                  category={c}
+                  onPress={() => {
+                    setIsChildrenCategoriesModalVisible(false);
+                  }}
+                />
                 {index !== allSubCategories.length - 1 && (
                   <View className="bg-neutral-50/20 w-full h-px" />
                 )}

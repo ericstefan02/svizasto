@@ -10,6 +10,9 @@ interface ButtonProps extends PressableProps {
   isLoading?: boolean;
   textColor?: string;
   stretched?: boolean;
+  rounded?: string;
+  textSize?: string;
+  paddingVertical?: string;
 }
 
 const Button: React.FC<ButtonProps> = ({
@@ -19,16 +22,19 @@ const Button: React.FC<ButtonProps> = ({
   isLoading = false,
   disabled = false,
   stretched = false,
+  rounded = 'rounded-full',
+  textSize = 'text-base',
+  paddingVertical = 'py-2.5',
   onPress = () => {},
 }) => {
   const classSyles = {
     filled: {
-      View: 'bg-primary-800 rounded-full',
-      Text: 'text-secondary-500',
+      View: `bg-primary-800 ${rounded}`,
+      Text: `text-secondary-500 ${textSize}`,
     },
     outlined: {
-      View: 'bg-transparent rounded-full border-[1.5px] border-secondary-500',
-      Text: 'text-secondary-500',
+      View: `bg-transparent ${rounded} border-[1.5px] border-secondary-500`,
+      Text: `text-secondary-500 ${textSize}`,
     },
     text: {
       View: '',
@@ -38,29 +44,23 @@ const Button: React.FC<ButtonProps> = ({
 
   return (
     <View>
-      {isLoading ? (
-        <View className="py-2">
-          <ActivityIndicator
-            className="min-w-[72px]"
-            size={'small'}
-            color={colors.secondary_500}
-          />
-        </View>
-      ) : (
-        <Pressable
-          onPress={onPress}
-          className={`px-4 py-2.5 items-center justify-center ${
-            classSyles[type].View
-          } ${stretched ? 'min-w-full' : 'min-w-[72px]'} ${
-            disabled ? 'opacity-50' : ''
-          }`}
-          disabled={disabled}>
+      <Pressable
+        onPress={onPress}
+        className={`px-4 ${
+          type !== 'text' && paddingVertical
+        }  items-center justify-center ${classSyles[type].View} ${
+          stretched ? 'min-w-full' : 'min-w-[72px]'
+        } ${disabled ? 'opacity-50' : ''}`}
+        disabled={disabled}>
+        {isLoading ? (
+          <ActivityIndicator color={colors.secondary_500} />
+        ) : (
           <CustomText
             className={`font-bold leading-tight ${classSyles[type].Text}`}>
             {text}
           </CustomText>
-        </Pressable>
-      )}
+        )}
+      </Pressable>
     </View>
   );
 };

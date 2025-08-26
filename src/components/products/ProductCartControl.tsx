@@ -1,7 +1,6 @@
 import {Pressable, View} from 'react-native';
 import {Product} from '../../interfaces';
 import useCartStore from '../../stores/useCartStore';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {colors} from '../../configs/colors.js';
 import CustomText from '../common/CustomText';
@@ -10,12 +9,16 @@ type cardSize = 'sm' | 'lg';
 
 interface ProductCartControlProps {
   product: Product;
+  vertical?: boolean;
   size?: cardSize;
+  textVariant?: boolean;
 }
 
 const ProductCartControl: React.FC<ProductCartControlProps> = ({
   product,
+  vertical = false,
   size = 'lg',
+  textVariant = false,
 }) => {
   const products = useCartStore(state => state.products);
   const addProduct = useCartStore(state => state.addProduct);
@@ -48,16 +51,16 @@ const ProductCartControl: React.FC<ProductCartControlProps> = ({
       count: 'text-[16px] min-w-[19px]',
       addButton: {
         iconSize: 18,
-        wrapper: 'h-10 w-10 border',
+        wrapper: 'min-h-10 min-w-10 border',
       },
     },
     lg: {
-      wrapper: 'gap-3 px-4 py-2.5',
+      wrapper: 'gap-2.5 px-3.5 py-2.5',
       iconsSize: 22,
       count: 'text-xl min-w-[20px]',
       addButton: {
-        iconSize: 28,
-        wrapper: 'h-16 w-16 border-[1.5px]',
+        iconSize: 26,
+        wrapper: 'min-h-12 min-w-12 border-[1.5px]',
       },
     },
   };
@@ -66,7 +69,11 @@ const ProductCartControl: React.FC<ProductCartControlProps> = ({
     <View>
       {productCount ? (
         <View
-          className={`flex-row items-center bg-primary-800 rounded-full border border-secondary-500 ${dimensionsBySize[size].wrapper}`}>
+          className={`${
+            vertical ? 'flex-col' : 'flex-row'
+          } items-center bg-primary-800 rounded-full border border-secondary-500 ${
+            dimensionsBySize[size].wrapper
+          }`}>
           <Pressable onPress={() => removeProduct(product)}>
             <Ionicons
               color={colors.secondary_500}
@@ -98,10 +105,17 @@ const ProductCartControl: React.FC<ProductCartControlProps> = ({
         </View>
       ) : (
         <Pressable
-          className={`${dimensionsBySize[size].addButton.wrapper} items-center justify-center border-secondary-500 rounded-full bg-primary-800`}
+          className={`${dimensionsBySize[size].addButton.wrapper} ${
+            textVariant && 'px-4'
+          } flex-row gap-2 items-center justify-center border-secondary-500 rounded-full bg-primary-800`}
           onPress={handleAddProduct}>
-          <MaterialCommunityIcons
-            name="cart-plus"
+          {textVariant && (
+            <CustomText className="text-secondary-500 font-medium leading-tight">
+              Dodaj u korpu
+            </CustomText>
+          )}
+          <Ionicons
+            name="add"
             color={colors.secondary_500}
             size={dimensionsBySize[size].addButton.iconSize}
           />

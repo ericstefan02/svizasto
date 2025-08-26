@@ -3,7 +3,6 @@ import {SafeAreaView} from 'react-native-safe-area-context';
 import {useCustomNavigation} from '../hooks/useCustomNavigation';
 import Ionicon from 'react-native-vector-icons/Ionicons';
 
-import BottomFixedButton from '../components/common/BottomFixedButton';
 import {useMemo, useRef, useState} from 'react';
 import {
   Image,
@@ -116,26 +115,19 @@ const Register: React.FC = () => {
   return (
     <SafeAreaView className="flex-1 bg-primary-700">
       <ScrollView className="px-4 py-4" contentContainerStyle={{flexGrow: 1}}>
-        <View className="items-center justify-center grow max-w-[320px] mx-auto w-full gap-4">
+        <View className="items-center justify-center grow max-w-[320px] mx-auto w-full gap-6">
           <Image
             source={require('../assets/img/foodAppLogo.png')}
             style={{width: 100, height: 100}}
             resizeMode="contain"
           />
 
-          <CustomText className="text-3xl font-bold text-neutral-50">
+          <CustomText className="text-3xl font-bold leading-tight text-neutral-50">
             Registruj se
           </CustomText>
-          <CustomText className="font-medium text-neutral-50">
-            Već imaš napravljen nalog...
+          <CustomText className="font-medium text-neutral-50 leading-tight">
+            Kreiraj nalog i počni sa uštedom
           </CustomText>
-          <Button
-            text="Uloguj se"
-            type="text"
-            onPress={() => {
-              navigation.navigate('Login');
-            }}
-          />
           <CustomSelectModal
             selectText="Izaberite organizaciju"
             items={organizations}
@@ -234,13 +226,35 @@ const Register: React.FC = () => {
               ličnosti obrađuju u skladu sa njom
             </CustomText>
           </View>
+          <Button
+            text="Registrujte se"
+            disabled={!readPrivacyPolicy}
+            textSize="text-lg"
+            rounded="rounded-md"
+            paddingVertical="py-5"
+            stretched={true}
+            isLoading={loading}
+            onPress={() => formik.handleSubmit()}
+          />
+          <View className="flex-row items-center">
+            <CustomText className="text-neutral-50 font-medium">
+              Već imate nalog?
+            </CustomText>
+            <Button
+              text="Ulogujte se!"
+              type="text"
+              onPress={() => {
+                navigation.navigate('Login');
+              }}
+            />
+          </View>
           <View className="w-full h-px bg-secondary-500" />
-          <CustomText className="font-medium text-neutral-50">
-            Ili pregledaj aplikaciju kao gost
-          </CustomText>
           <Pressable
-            className="flex items-center justify-center border mb-8 border-secondary-500 h-12 w-12 bg-primary-800 rounded-full"
+            className="flex-row items-center gap-3 mb-8"
             onPress={() => navigation.navigate('Home')}>
+            <CustomText className="font-medium text-neutral-50">
+              Ili pregledajte aplikaciju kao gost
+            </CustomText>
             <Ionicon
               name="log-in-outline"
               size={24}
@@ -249,12 +263,6 @@ const Register: React.FC = () => {
           </Pressable>
         </View>
       </ScrollView>
-      <BottomFixedButton
-        isLoading={loading}
-        disabled={!readPrivacyPolicy}
-        onPress={() => formik.handleSubmit()}
-        text="Registruj se"
-      />
     </SafeAreaView>
   );
 };

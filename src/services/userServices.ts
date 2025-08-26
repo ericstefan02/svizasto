@@ -4,8 +4,10 @@ import type {
   LoginResponse,
   RegisterEmail,
   RegisterUniqueNumber,
+  User,
   UserAddress,
 } from '../interfaces';
+import {UserEditFormValues} from '../validation/userEditSchema';
 
 const login = async (
   email: string,
@@ -55,6 +57,19 @@ const createUserAddress = async (body: AddressBody): Promise<UserAddress> => {
   return response.data;
 };
 
+const editUser = async (
+  userId: string,
+  body: UserEditFormValues,
+): Promise<User> => {
+  const response = await apiClient.put<User>(`user/${userId}`, body);
+  return response.data;
+};
+
+const deleteUser = async (userId: string) => {
+  const response = await apiClient.delete(`user/${userId}`);
+  return response.data;
+};
+
 export default {
   login,
   logout,
@@ -62,4 +77,6 @@ export default {
   registerWithUniqueNumber,
   getUserAddresses,
   createUserAddress,
+  deleteUser,
+  editUser,
 };

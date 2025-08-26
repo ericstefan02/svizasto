@@ -41,6 +41,12 @@ const Cart: React.FC = () => {
       .toFixed(2);
   }, [products]);
 
+  const fullPrice = useMemo(() => {
+    const subtotal = parseFloat(fullProductsPrice);
+    const finalPrice = subtotal + 300;
+    return finalPrice.toFixed(2);
+  }, [fullProductsPrice]);
+
   const user = useUserStore(state => state.user);
   const favoritePaymentMethod = useUserStore(
     state => state.favoritePaymentMethod,
@@ -122,6 +128,41 @@ const Cart: React.FC = () => {
     },
     [],
   );
+
+  const renderCartFooter = () => {
+    return (
+      <View className="my-4 gap-3">
+        <CustomText className="text-lg font-medium text-neutral-50">
+          Pregled računa
+        </CustomText>
+        <View className="flex-row items-center justify-between">
+          <CustomText className="text-neutral-50">
+            Cena artikala ( sa PDV-om )
+          </CustomText>
+          <CustomText className="text-neutral-50 font-medium">
+            {fullProductsPrice} din
+          </CustomText>
+        </View>
+        <View className="flex-row items-center justify-between">
+          <CustomText className="text-neutral-50">
+            Cena dostave ( sa PDV-om )
+          </CustomText>
+          <CustomText className="text-neutral-50 font-medium">
+            300.00 din
+          </CustomText>
+        </View>
+        <View className="w-full bg-neutral-50/30 h-px" />
+        <View className="flex-row items-center justify-between">
+          <CustomText className="text-neutral-50">
+            Ukupna cena ( sa PDV-om )
+          </CustomText>
+          <CustomText className="text-neutral-50 font-medium">
+            {fullPrice} din
+          </CustomText>
+        </View>
+      </View>
+    );
+  };
 
   const renderListEmpty = () => {
     return (
@@ -208,7 +249,6 @@ const Cart: React.FC = () => {
       if (!favoritePaymentMethod && paymentMethod) {
         setFavoritePaymentMethod(paymentMethod);
       }
-      setShowFinishOrderModal(false);
       navigation.navigate('Home');
       Toast.show({
         type: 'success',
@@ -219,17 +259,22 @@ const Cart: React.FC = () => {
           clearProducts();
         },
       });
-    } catch (err) {
+    } catch (err: any) {
       console.log('Error while creating order', err);
-      setShowFinishOrderModal(false);
+      const {status} = err.response;
+      if (status === 400) {
+        // TODO: hendl responsa
+      }
       Toast.show({
         type: 'error',
         text1: 'Greška',
+        visibilityTime: 6000,
         text2:
-          'Žao nam je, došlo je do greške prilikom kreiranja vaše porudžbine',
+          'Žao nam je, došlo je do greške prilikom kreiranja vaše porudžbine, molimo Vas probajte ponovo kasnije.',
       });
     } finally {
       setLoading(false);
+      setShowFinishOrderModal(false);
     }
   };
 
@@ -240,6 +285,7 @@ const Cart: React.FC = () => {
         data={products}
         className="px-4 my-4"
         renderItem={renderCartItem}
+        ListFooterComponent={renderCartFooter}
         keyExtractor={item => item.id.toString()}
         showsVerticalScrollIndicator={false}
         contentContainerClassName={products.length ? '' : 'my-auto'}
@@ -251,11 +297,16 @@ const Cart: React.FC = () => {
             <CustomText className="text-neutral-50 font-semibold text-sm">
               Ukupna cena:
             </CustomText>
-            <CustomText className="text-neutral-50 font-black text-3xl">
-              {fullProductsPrice} din
+            <CustomText className="text-secondary-500 font-black text-3xl">
+              {fullPrice} din
             </CustomText>
           </View>
-          <Button text="Poruči" type="outlined" onPress={handleOrder} />
+          <Button
+            text="Poruči"
+            textSize="text-lg"
+            type="outlined"
+            onPress={handleOrder}
+          />
         </View>
       )}
       <CustomModal

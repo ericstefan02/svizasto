@@ -1,4 +1,4 @@
-import {Pressable, View} from 'react-native';
+import {Pressable} from 'react-native';
 import useCartStore from '../../stores/useCartStore';
 import {useCustomNavigation} from '../../hooks/useCustomNavigation';
 import Ionicon from 'react-native-vector-icons/Ionicons';
@@ -13,22 +13,20 @@ const CartShortcut: React.FC = () => {
   }
 
   return (
-    <View className="absolute bottom-[76px] left-10">
-      <Pressable
-        className="flex-row items-center gap-3 px-4 py-1.5 bg-primary-800 rounded-full border border-secondary-500"
-        onPress={() => {
-          navigation.navigate('Cart');
-        }}>
-        <Ionicon
-          size={24}
-          name="bag-handle-outline"
-          color={colors.secondary_500}
-        />
-        <CustomText className="text-secondary-500 font-medium leading-tight">
-          Korpa ({products.length})
-        </CustomText>
-      </Pressable>
-    </View>
+    <Pressable
+      onPress={() => {
+        navigation.navigate('Cart');
+      }}
+      className="h-[72px] bg-primary-800 mt-auto w-full flex flex-row gap-3 justify-center items-center">
+      <Ionicon
+        size={28}
+        name="bag-handle-outline"
+        color={colors.secondary_500}
+      />
+      <CustomText className="text-secondary-500 font-medium text-lg leading-tight">
+        Pregledajte korpu ({products.length})
+      </CustomText>
+    </Pressable>
   );
 };
 
