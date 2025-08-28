@@ -6,6 +6,7 @@ import type {
   RegisterUniqueNumber,
   User,
   UserAddress,
+  UserSavings,
 } from '../interfaces';
 import {UserEditFormValues} from '../validation/userEditSchema';
 
@@ -70,6 +71,20 @@ const deleteUser = async (userId: string) => {
   return response.data;
 };
 
+const getUserSavings = async (
+  page: number,
+  limit: number,
+  userId: string,
+): Promise<{total: number; userSavings: UserSavings[]}> => {
+  const response = await apiClient.get<{
+    total: number;
+    userSavings: UserSavings[];
+  }>('user/savings', {
+    params: {page, limit, userId},
+  });
+  return response.data;
+};
+
 export default {
   login,
   logout,
@@ -79,4 +94,5 @@ export default {
   createUserAddress,
   deleteUser,
   editUser,
+  getUserSavings,
 };

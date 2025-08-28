@@ -130,6 +130,10 @@ const Cart: React.FC = () => {
   );
 
   const renderCartFooter = () => {
+    if (!products.length) {
+      return null;
+    }
+
     return (
       <View className="my-4 gap-3">
         <CustomText className="text-lg font-medium text-neutral-50">
@@ -140,7 +144,7 @@ const Cart: React.FC = () => {
             Cena artikala ( sa PDV-om )
           </CustomText>
           <CustomText className="text-neutral-50 font-medium">
-            {fullProductsPrice} din
+            {fullProductsPrice} RSD
           </CustomText>
         </View>
         <View className="flex-row items-center justify-between">
@@ -148,7 +152,7 @@ const Cart: React.FC = () => {
             Cena dostave ( sa PDV-om )
           </CustomText>
           <CustomText className="text-neutral-50 font-medium">
-            300.00 din
+            300.00 RSD
           </CustomText>
         </View>
         <View className="w-full bg-neutral-50/30 h-px" />
@@ -157,7 +161,7 @@ const Cart: React.FC = () => {
             Ukupna cena ( sa PDV-om )
           </CustomText>
           <CustomText className="text-neutral-50 font-medium">
-            {fullPrice} din
+            {fullPrice} RSD
           </CustomText>
         </View>
       </View>
@@ -298,7 +302,7 @@ const Cart: React.FC = () => {
               Ukupna cena:
             </CustomText>
             <CustomText className="text-secondary-500 font-black text-3xl">
-              {fullPrice} din
+              {fullPrice} RSD
             </CustomText>
           </View>
           <Button

@@ -4,8 +4,9 @@ export const formatUserAddress = (userAddress: UserAddress) => {
   if (!userAddress) {
     return '';
   }
-  const {district, city, address} = userAddress;
-  return `${district}, ${city}, ${address}`;
+
+  const {district, city, address, label} = userAddress;
+  return label ? label : `${city.name}, ${district.name}, ${address}`;
 };
 
 export const formatDateEUtime = (timestamp: string) => {

@@ -32,7 +32,7 @@ const UserSavingsCounter: React.FC = () => {
         fontStyle={wrapperStyle}
       />
       <CustomText className="text-secondary-500 text-2xl font-black mb-7 ml-1">
-        din
+        RSD
       </CustomText>
     </View>
   );

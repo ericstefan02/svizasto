@@ -38,17 +38,20 @@ const SingleProduct: React.FC = () => {
           </CustomText>
           <View className="flex-row justify-between">
             <View className="flex-row gap-1.5 items-center">
-              <CustomText className="text-neutral-50 text-3xl font-bold">
+              <CustomText className="text-secondary-500 text-3xl font-bold">
                 {product.price}
               </CustomText>
-              <CustomText className="text-neutral-50 text-lg font-medium">
-                din / {product.unit}
+              <CustomText className="text-neutral-50 mt-1 text-lg font-medium">
+                RSD
               </CustomText>
             </View>
             {product.supplier.level && (
               <ProductLabel label={product.supplier.level} fullBorder={true} />
             )}
           </View>
+          <CustomText>
+            {product.weight} {product.unit}
+          </CustomText>
         </View>
       </ScrollView>
       <View className="h-[72px] bg-primary-800 mt-auto w-full flex flex-row gap-6 justify-center items-center">

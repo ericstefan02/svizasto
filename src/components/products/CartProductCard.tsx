@@ -48,13 +48,17 @@ const CartProductCard: React.FC<CartProductCardProps> = ({
             {product.supplier.name}
           </CustomText>
           <CustomText className="text-neutral-50 font-bold">
-            {product.price} din / {product.unit}
+            {product.price} RSD / {product.unit}
           </CustomText>
         </View>
       </View>
       <View className="flex-row items-center justify-between">
         <CustomText className="text-lg font-bold text-neutral-50">
-          Cena artikala: {productPriceInCart} din
+          Cena artikala:{' '}
+          <CustomText className="text-secondary-500">
+            {productPriceInCart}
+          </CustomText>{' '}
+          RSD
         </CustomText>
         <ProductCartControl product={product} size="sm" />
       </View>

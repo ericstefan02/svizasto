@@ -136,11 +136,16 @@ export type orderStatus = 'PENDING' | 'PAID' | 'CANCELED';
 
 export interface UserAddress {
   id: number;
-  user: User;
-  state: string;
-  city: string;
-  district: string;
+  city: {
+    id: number;
+    name: string;
+  };
+  district: {
+    id: number;
+    name: string;
+  };
   address: string;
+  label: string | null;
 }
 
 export interface Order {
@@ -160,15 +165,17 @@ export interface Order {
   created_at: string;
 }
 
-export interface AddressBody {
-  city: string;
-  district: string;
-  address: string;
-  userId: string;
-}
-
 export interface PaymentOption {
   text: string;
   value: PaymentType;
   icon: string;
+}
+
+export interface UserSavings {
+  id: number;
+  amountSaved: number;
+  date: string;
+  user: User;
+  order: Order;
+  orderId: string;
 }

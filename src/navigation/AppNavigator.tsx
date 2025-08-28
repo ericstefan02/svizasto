@@ -26,6 +26,7 @@ import SingleUserOrder from '../screens/SingleUserOrder';
 import AddressCreationScreen from '../screens/AddressCreationScreen';
 import UserAddressesScreen from '../screens/UserAddressesScreen';
 import useCommonStore from '../stores/useCommonStore';
+import UserSavings from '../screens/UserSavings';
 
 export type RootStackParamList = {
   Home: undefined;
@@ -43,6 +44,7 @@ export type RootStackParamList = {
   AddressCreationScreen: undefined;
   SingleUserOrder: {order: Order};
   UserAddressesScreen: undefined;
+  UserSavings: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -136,6 +138,7 @@ const AppNavigator = () => {
               name="UserAddressesScreen"
               component={UserAddressesScreen}
             />
+            <Stack.Screen name="UserSavings" component={UserSavings} />
           </Stack.Group>
         </Stack.Navigator>
       </AxiosUnothorizedHandler>

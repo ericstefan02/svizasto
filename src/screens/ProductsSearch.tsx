@@ -14,7 +14,7 @@ import usePagination from '../hooks/usePagination';
 import CartShortcut from '../components/products/CartShortcut';
 import Tabs from '../components/common/HorizontalTabs';
 
-const LIMIT = 8;
+const LIMIT = 15;
 const SEARCH_DELAY = 300;
 
 const ProductsSearch: React.FC = () => {

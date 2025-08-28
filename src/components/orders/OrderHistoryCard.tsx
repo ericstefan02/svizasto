@@ -44,7 +44,7 @@ const OrderHistoryCard: React.FC<OrderHistoryCardProps> = ({
             {formatDateEUtime(order.created_at)}
           </CustomText>
           <CustomText className="text-lg font-bold text-secondary-500">
-            {order.totalPrice} din
+            {order.totalPrice} RSD
           </CustomText>
         </View>
         <CustomText

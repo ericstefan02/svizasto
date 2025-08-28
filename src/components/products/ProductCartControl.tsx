@@ -46,11 +46,11 @@ const ProductCartControl: React.FC<ProductCartControlProps> = ({
 
   const dimensionsBySize = {
     sm: {
-      wrapper: 'gap-[5px] px-2.5 py-1.5',
-      iconsSize: 15,
-      count: 'text-[16px] min-w-[19px]',
+      wrapper: 'gap-2 px-2.5 py-1.5',
+      iconsSize: 20,
+      count: 'text-[18px] min-w-[20px]',
       addButton: {
-        iconSize: 18,
+        iconSize: 22,
         wrapper: 'min-h-10 min-w-10 border',
       },
     },
@@ -74,7 +74,7 @@ const ProductCartControl: React.FC<ProductCartControlProps> = ({
           } items-center bg-primary-800 rounded-full border border-secondary-500 ${
             dimensionsBySize[size].wrapper
           }`}>
-          <Pressable onPress={() => removeProduct(product)}>
+          <Pressable hitSlop={6} onPress={() => removeProduct(product)}>
             <Ionicons
               color={colors.secondary_500}
               name="close-outline"
@@ -83,6 +83,7 @@ const ProductCartControl: React.FC<ProductCartControlProps> = ({
           </Pressable>
           <Pressable
             disabled={decreaseDisabled}
+            hitSlop={6}
             className={`${decreaseDisabled ? 'opacity-50' : ''}`}
             onPress={handleDecreaseQuantity}>
             <Ionicons
@@ -95,7 +96,7 @@ const ProductCartControl: React.FC<ProductCartControlProps> = ({
             className={`text-neutral-50 font-bold ${dimensionsBySize[size].count} text-center leading-tight`}>
             {productCount}
           </CustomText>
-          <Pressable onPress={handleIncreaseQuantity}>
+          <Pressable hitSlop={6} onPress={handleIncreaseQuantity}>
             <Ionicons
               color={colors.secondary_500}
               name="add-outline"

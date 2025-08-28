@@ -18,7 +18,7 @@ const Tabs = <T,>({
   activeTab,
   onTabPress,
   tabText,
-  wrapperClassName,
+  wrapperClassName = '',
 }: TabsProps<T>) => {
   const [showLeftShadow, setShowLeftShadow] = useState(false);
   const [showRightShadow, setShowRightShadow] = useState(false);

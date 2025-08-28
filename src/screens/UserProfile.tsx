@@ -75,6 +75,12 @@ const UserProfile: React.FC = () => {
       },
     },
     {
+      text: 'Pregled uštede',
+      onPress: () => {
+        navigation.navigate('UserSavings');
+      },
+    },
+    {
       text: 'Deaktiviraj nalog',
       onPress: promptDeleteUser,
     },

@@ -127,7 +127,7 @@ const SingleUserOrder: React.FC = () => {
               />
               <CustomText className="text-neutral-50 leading-tight">
                 {' '}
-                {order.totalPrice} din
+                {order.totalPrice} RSD
               </CustomText>
             </View>
           </View>
@@ -150,7 +150,7 @@ const SingleUserOrder: React.FC = () => {
               Naručeni proizvodi
             </CustomText>
             <CustomText className="text-neutral-50 text-lg font-bold">
-              {order.itemsTotalPrice} din
+              {order.itemsTotalPrice} RSD
             </CustomText>
           </View>
           <View className="gap-4">
@@ -163,7 +163,7 @@ const SingleUserOrder: React.FC = () => {
               Cena dostave
             </CustomText>
             <CustomText className="text-neutral-50 text-lg font-bold">
-              {order.deliveryTotalPrice} din
+              {order.deliveryTotalPrice} RSD
             </CustomText>
           </View>
           <View className="h-px w-full bg-neutral-50/30" />
@@ -172,7 +172,7 @@ const SingleUserOrder: React.FC = () => {
               Ukupno u RSD ( sa PDV-om)
             </CustomText>
             <CustomText className="text-neutral-50 text-lg font-bold">
-              {order.totalPrice} din
+              {order.totalPrice} RSD
             </CustomText>
           </View>
           <View className="h-px w-full bg-neutral-50/30" />

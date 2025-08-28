@@ -20,7 +20,7 @@ const OrderItem: React.FC<OrderItemProps> = ({item}) => {
         <CustomText className="text-neutral-50">
           Ukupno: {item.price} x{item.quantity} ={' '}
           <CustomText className="font-bold">
-            {item.price * item.quantity} din
+            {item.price * item.quantity} RSD
           </CustomText>
         </CustomText>
       </View>
