@@ -108,6 +108,7 @@ const UserEditForm: React.FC = () => {
         stretched={true}
         isLoading={loading}
         onPress={() => formik.handleSubmit()}
+        disabled={!formik.dirty}
       />
     </View>
   );

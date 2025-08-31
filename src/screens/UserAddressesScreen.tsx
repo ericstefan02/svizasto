@@ -10,21 +10,21 @@ import CustomText from '../components/common/CustomText';
 
 const UserAddressesScreen: React.FC = () => {
   const navigation = useCustomNavigation();
-  const userAddresses = useUserAddresses();
+  const {addresses} = useUserAddresses();
 
   return (
     <SafeAreaView className="flex-1 bg-primary-700">
       <HeaderBasicBar screenName="Moje adrese" />
       <ScrollView>
         <View className="gap-4 px-4">
-          {userAddresses.map((u, index) => (
+          {addresses.map((u, index) => (
             <React.Fragment key={u.id}>
               <View className="p-4 rounded-lg bg-primary-800">
                 <CustomText className="font-medium text-secondary-500">
                   {formatUserAddress(u)}
                 </CustomText>
               </View>
-              {index !== userAddresses.length - 1 && (
+              {index !== addresses.length - 1 && (
                 <View className="w-full h-px bg-secondary-500/30" />
               )}
             </React.Fragment>

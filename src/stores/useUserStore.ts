@@ -1,19 +1,19 @@
 import {create} from 'zustand';
-import {PaymentOption, User, UserAddress} from '../interfaces';
+import {PaymentOption, User, Address} from '../interfaces';
 import {createJSONStorage, persist} from 'zustand/middleware';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 interface UserStore {
   user: User | null;
-  userAddresses: UserAddress[];
-  favoriteAddress: UserAddress | null;
+  userAddresses: Address[];
+  favoriteAddress: Address | null;
   favoritePaymentMethod: PaymentOption | null;
   alreadyFetchedAddresses: boolean;
   isUserLoaded: boolean;
   setUser: (user: User) => void;
-  setUserAddresses: (addresses: UserAddress[]) => void;
-  addUserAddress: (address: UserAddress) => void;
-  setFavoriteAddress: (address: UserAddress) => void;
+  setUserAddresses: (addresses: Address[]) => void;
+  addUserAddress: (address: Address) => void;
+  setFavoriteAddress: (address: Address) => void;
   setFavoritePaymentMethod: (paymentMethod: PaymentOption) => void;
   setAlreadyFetchedAddresses: (state: boolean) => void;
   resetUser: () => void;

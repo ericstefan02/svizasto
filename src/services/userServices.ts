@@ -1,11 +1,9 @@
 import apiClient from '../api';
 import type {
-  AddressBody,
   LoginResponse,
   RegisterEmail,
   RegisterUniqueNumber,
   User,
-  UserAddress,
   UserSavings,
 } from '../interfaces';
 import {UserEditFormValues} from '../validation/userEditSchema';
@@ -39,25 +37,6 @@ const registerWithUniqueNumber = async (body: RegisterUniqueNumber) => {
   return response.data;
 };
 
-const getUserAddresses = async (
-  userId: string,
-): Promise<{addresses: UserAddress[]}> => {
-  const response = await apiClient.get<{addresses: UserAddress[]}>(
-    'user/addresses',
-    {
-      params: {
-        userId,
-      },
-    },
-  );
-  return response.data;
-};
-
-const createUserAddress = async (body: AddressBody): Promise<UserAddress> => {
-  const response = await apiClient.post<UserAddress>('user/address', body);
-  return response.data;
-};
-
 const editUser = async (
   userId: string,
   body: UserEditFormValues,
@@ -85,14 +64,38 @@ const getUserSavings = async (
   return response.data;
 };
 
+const getWeeklySavings = async (userId: string): Promise<number> => {
+  const response = await apiClient.get<number>('user/weekly-saved', {
+    params: {userId},
+  });
+  return response.data;
+};
+
+const getMonthlySavings = async (userId: string): Promise<number> => {
+  const response = await apiClient.get<number>('user/monthly-saved', {
+    params: {userId},
+  });
+  return response.data;
+};
+
+const getYearlysavings = async (userId: string): Promise<number> => {
+  const response = await apiClient.get<number>('user/yearly-saved', {
+    params: {
+      userId,
+    },
+  });
+  return response.data;
+};
+
 export default {
   login,
   logout,
   registerWithEmail,
   registerWithUniqueNumber,
-  getUserAddresses,
-  createUserAddress,
   deleteUser,
   editUser,
   getUserSavings,
+  getWeeklySavings,
+  getMonthlySavings,
+  getYearlysavings,
 };

@@ -25,8 +25,14 @@ const OrderHistoryCard: React.FC<OrderHistoryCardProps> = ({
 
   const textByStatus = {
     PENDING: 'Nije dostavljeno',
-    PAID: 'Dostavljeno',
+    DELIVERED: 'Dostavljeno',
     CANCELED: 'Otkazano',
+  };
+
+  const dateByStatus = {
+    PENDING: null,
+    DELIVERED: order.deliveredDate,
+    CANCELED: order.canceledDate,
   };
 
   return (
@@ -58,7 +64,7 @@ const OrderHistoryCard: React.FC<OrderHistoryCardProps> = ({
             {textByStatus[order.status]}
           </CustomText>
           <CustomText className="text-secondary-500 font-medium">
-            {formatDateEUtime(order.deliveredDate)}
+            {formatDateEUtime(dateByStatus[order.status], false)}
           </CustomText>
         </View>
       </View>

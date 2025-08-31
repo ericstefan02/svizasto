@@ -27,6 +27,9 @@ const ProductCartControl: React.FC<ProductCartControlProps> = ({
   const productCount = products.find(p => p.id === product.id)?.quantity;
 
   const decreaseDisabled = productCount === 1;
+  const increaseDisabled = product.maxPerOrderQuantity
+    ? Number(productCount) === Number(product.maxPerOrderQuantity)
+    : false;
 
   const handleAddProduct = () => {
     addProduct({...product, quantity: 1});
@@ -84,7 +87,7 @@ const ProductCartControl: React.FC<ProductCartControlProps> = ({
           <Pressable
             disabled={decreaseDisabled}
             hitSlop={6}
-            className={`${decreaseDisabled ? 'opacity-50' : ''}`}
+            className={`${decreaseDisabled && 'opacity-50'}`}
             onPress={handleDecreaseQuantity}>
             <Ionicons
               color={colors.secondary_500}
@@ -96,7 +99,11 @@ const ProductCartControl: React.FC<ProductCartControlProps> = ({
             className={`text-neutral-50 font-bold ${dimensionsBySize[size].count} text-center leading-tight`}>
             {productCount}
           </CustomText>
-          <Pressable hitSlop={6} onPress={handleIncreaseQuantity}>
+          <Pressable
+            disabled={increaseDisabled}
+            hitSlop={6}
+            className={`${increaseDisabled && 'opacity-50'}`}
+            onPress={handleIncreaseQuantity}>
             <Ionicons
               color={colors.secondary_500}
               name="add-outline"

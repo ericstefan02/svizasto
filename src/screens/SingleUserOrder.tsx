@@ -26,14 +26,25 @@ const SingleUserOrder: React.FC = () => {
 
   const iconByStatus = {
     PENDING: 'bag-handle-outline',
-    PAID: 'bag-check-outline',
+    DELIVERED: 'bag-check-outline',
     CANCELED: 'trash-outline',
   };
 
   const textByStatus = {
     PENDING: 'Nije dostavljeno',
-    PAID: 'Dostavljeno',
+    DELIVERED: 'Dostavljeno',
     CANCELED: 'Otkazano',
+  };
+
+  const dateByStatus = {
+    PENDING: null,
+    DELIVERED: order.deliveredDate,
+    CANCELED: order.canceledDate,
+  };
+
+  const textByPaymentStatus = {
+    PAID: 'Plaćeno',
+    UNPAID: 'Nije plaćeno',
   };
 
   const textByPaymentType = {
@@ -90,7 +101,7 @@ const SingleUserOrder: React.FC = () => {
                 size={20}
               />
               <CustomText className="text-neutral-50 leading-tight">
-                {formatUserAddress(order.userAddress)}
+                {formatUserAddress(order.address)}
               </CustomText>
             </View>
           </View>
@@ -107,12 +118,10 @@ const SingleUserOrder: React.FC = () => {
               <CustomText className="text-neutral-50 leading-tight">
                 {textByStatus[order.status]}
               </CustomText>
-              {order.status === 'PAID' && (
-                <CustomText className="text-neutral-50 leading-tight">
-                  {' '}
-                  {formatDateEUtime(order.deliveredDate)}
-                </CustomText>
-              )}
+              <CustomText className="text-neutral-50 leading-tight">
+                {' '}
+                {formatDateEUtime(dateByStatus[order.status])}
+              </CustomText>
             </View>
           </View>
           <View className="gap-4">
@@ -127,7 +136,7 @@ const SingleUserOrder: React.FC = () => {
               />
               <CustomText className="text-neutral-50 leading-tight">
                 {' '}
-                {order.totalPrice} RSD
+                {Number(order.totalPrice).toFixed(2)} RSD
               </CustomText>
             </View>
           </View>
@@ -188,6 +197,9 @@ const SingleUserOrder: React.FC = () => {
             </CustomText>
             <CustomText className="text-neutral-50">
               Način plaćanja: {textByPaymentType[order.paymentType]}
+            </CustomText>
+            <CustomText className="text-neutral-50">
+              Status plaćanja: {textByPaymentStatus[order.paymentStatus]}
             </CustomText>
           </View>
         </View>

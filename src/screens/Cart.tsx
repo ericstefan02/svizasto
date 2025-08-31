@@ -3,13 +3,13 @@ import HeaderBasicBar from '../components/layout/HeaderBasicBar';
 import useCartStore from '../stores/useCartStore';
 import {useCustomNavigation} from '../hooks/useCustomNavigation';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import {FlatList, ListRenderItem, View} from 'react-native';
+import {ActivityIndicator, FlatList, ListRenderItem, View} from 'react-native';
 import {
   CartProduct,
   CreateOrder,
   PaymentOption,
   PaymentType,
-  UserAddress,
+  Address,
 } from '../interfaces';
 import {useCallback, useEffect, useMemo, useState} from 'react';
 import {colors} from '../configs/colors.js';
@@ -27,6 +27,7 @@ import Input from '../components/common/Input';
 import useCommonStore from '../stores/useCommonStore';
 import productServices from '../services/productServices';
 import CustomText from '../components/common/CustomText';
+import {useDeliveryPlan} from '../hooks/useDeliveryPlan';
 
 const Cart: React.FC = () => {
   const navigation = useCustomNavigation();
@@ -41,12 +42,6 @@ const Cart: React.FC = () => {
       .toFixed(2);
   }, [products]);
 
-  const fullPrice = useMemo(() => {
-    const subtotal = parseFloat(fullProductsPrice);
-    const finalPrice = subtotal + 300;
-    return finalPrice.toFixed(2);
-  }, [fullProductsPrice]);
-
   const user = useUserStore(state => state.user);
   const favoritePaymentMethod = useUserStore(
     state => state.favoritePaymentMethod,
@@ -57,7 +52,7 @@ const Cart: React.FC = () => {
   );
   const setFavoriteAddress = useUserStore(state => state.setFavoriteAddress);
 
-  const userAddresses = useUserAddresses();
+  const {addresses} = useUserAddresses(true);
 
   const isCartSynced = useCommonStore(state => state.syncedCart);
   const setIsCartSynced = useCommonStore(state => state.setSyncedCart);
@@ -95,9 +90,7 @@ const Cart: React.FC = () => {
   );
   const [paymentMethodError, setPaymentMethodError] = useState<string>('');
 
-  const [selectedAddress, setSelectedAddress] = useState<UserAddress | null>(
-    null,
-  );
+  const [selectedAddress, setSelectedAddress] = useState<Address | null>(null);
 
   const [selectedAddressError, setSelectedAddressError] = useState<string>('');
 
@@ -116,6 +109,15 @@ const Cart: React.FC = () => {
 
   const [showFinishOrderModal, setShowFinishOrderModal] =
     useState<boolean>(false);
+
+  const {deliveryPlan, loadingDeliveryPlan} = useDeliveryPlan(selectedAddress);
+
+  const fullPrice = useMemo(() => {
+    const subtotal = parseFloat(fullProductsPrice);
+    const finalPrice =
+      subtotal + (deliveryPlan?.price ? deliveryPlan?.price : 0);
+    return finalPrice.toFixed(2);
+  }, [fullProductsPrice, deliveryPlan]);
 
   const renderCartItem: ListRenderItem<CartProduct> = useCallback(
     ({item, index}) => {
@@ -151,9 +153,16 @@ const Cart: React.FC = () => {
           <CustomText className="text-neutral-50">
             Cena dostave ( sa PDV-om )
           </CustomText>
-          <CustomText className="text-neutral-50 font-medium">
-            300.00 RSD
-          </CustomText>
+          {loadingDeliveryPlan && !deliveryPlan ? (
+            <ActivityIndicator
+              className="min-w-[64px]"
+              color={colors.secondary_500}
+            />
+          ) : (
+            <CustomText className="text-neutral-50 font-medium">
+              {deliveryPlan?.price?.toFixed(2)} RSD
+            </CustomText>
+          )}
         </View>
         <View className="w-full bg-neutral-50/30 h-px" />
         <View className="flex-row items-center justify-between">
@@ -240,9 +249,10 @@ const Cart: React.FC = () => {
       const body: CreateOrder = {
         userId: user?.id as string,
         paymentType: paymentMethod?.value as PaymentType,
-        userAddressId: selectedAddress?.id as number,
+        addressId: selectedAddress?.id as number,
         items: formatItemsForOrder(products),
         notes: note,
+        deliveryPlanId: deliveryPlan!.id,
       };
 
       await orderServices.createAnOrder(body);
@@ -265,9 +275,19 @@ const Cart: React.FC = () => {
       });
     } catch (err: any) {
       console.log('Error while creating order', err);
-      const {status} = err.response;
+      const {status, data} = err.response;
       if (status === 400) {
-        // TODO: hendl responsa
+        const match = data.message.match(/"(.*?)"/);
+        const extractedItem = match[1];
+        if (extractedItem) {
+          Toast.show({
+            type: 'error',
+            text1: 'Greška',
+            visibilityTime: 6000,
+            text2: `Žao nam je, artikal: ${extractedItem} trenutno nije na lageru.`,
+          });
+        }
+        return;
       }
       Toast.show({
         type: 'error',
@@ -325,7 +345,7 @@ const Cart: React.FC = () => {
             Adresa dostave
           </CustomText>
           <CustomSelectModal
-            items={userAddresses}
+            items={addresses}
             itemText={formatUserAddress}
             errorMessage={selectedAddressError}
             modalTitle="Adrese"

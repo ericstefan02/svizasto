@@ -1,15 +1,15 @@
-import {UserAddress} from '../interfaces';
+import {Address} from '../interfaces';
 
-export const formatUserAddress = (userAddress: UserAddress) => {
+export const formatUserAddress = (userAddress: Address) => {
   if (!userAddress) {
     return '';
   }
 
-  const {district, city, address, label} = userAddress;
-  return label ? label : `${city.name}, ${district.name}, ${address}`;
+  const {district, city, street, label} = userAddress;
+  return label ? label : `${city.name}, ${district.name}, ${street}`;
 };
 
-export const formatDateEUtime = (timestamp: string) => {
+export const formatDateEUtime = (timestamp: string | null, showTime = true) => {
   if (!timestamp) {
     return null;
   }
@@ -23,5 +23,5 @@ export const formatDateEUtime = (timestamp: string) => {
   const hours = String(date.getHours()).padStart(2, '0');
   const minutes = String(date.getMinutes()).padStart(2, '0');
 
-  return `${day}.${month}.${year} ${hours}:${minutes}`;
+  return `${day}.${month}.${year} ${showTime ? `| ${hours}:${minutes}` : ''}`;
 };

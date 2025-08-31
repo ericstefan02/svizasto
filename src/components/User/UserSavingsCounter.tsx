@@ -4,9 +4,12 @@ import AnimatedNumbers from 'react-native-animated-numbers';
 import {colors} from '../../configs/colors.js';
 import {useCustomNavigation} from '../../hooks/useCustomNavigation';
 import CustomText from '../common/CustomText';
+import userServices from '../../services/userServices';
+import useUserStore from '../../stores/useUserStore';
 
 const UserSavingsCounter: React.FC = () => {
   const [savings, setSavings] = useState<number>(0);
+  const user = useUserStore(state => state.user);
 
   const wrapperStyle: StyleProp<TextStyle> = {
     fontFamily: 'Poppins',
@@ -18,10 +21,28 @@ const UserSavingsCounter: React.FC = () => {
   const navigation = useCustomNavigation();
 
   useEffect(() => {
-    navigation.addListener('transitionEnd', () => {
-      setSavings(12730);
+    const getMonthlySavings = async (userId: string) => {
+      try {
+        const response = await userServices.getMonthlySavings(userId);
+        if (typeof response === 'number') {
+          setSavings(response);
+        }
+      } catch (error) {
+        console.error('Error fetching monthly savings:', error);
+        setSavings(0);
+      }
+    };
+
+    const focusListener = navigation.addListener('focus', () => {
+      if (user?.id) {
+        getMonthlySavings(user.id);
+      }
     });
-  }, [navigation]);
+
+    return () => {
+      focusListener();
+    };
+  }, [navigation, user?.id]);
 
   return (
     <View className="bg-primary-800 rounded-lg flex-row items-end justify-center py-6 border border-secondary-500">

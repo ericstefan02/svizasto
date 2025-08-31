@@ -5,31 +5,85 @@ import {UserSavings as UserSavingsType} from '../interfaces';
 import usePagination from '../hooks/usePagination';
 import {ActivityIndicator, FlatList, ListRenderItem, View} from 'react-native';
 import UserSavingsCard from '../components/User/UserSavingsCard';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 import userServices from '../services/userServices';
 import useUserStore from '../stores/useUserStore';
 import {colors} from '../configs/colors';
 import CustomText from '../components/common/CustomText';
+import Button from '../components/common/Button';
+import {useCustomNavigation} from '../hooks/useCustomNavigation';
 
 const LIMIT = 20;
 
 const UserSavings: React.FC = () => {
+  const navigation = useCustomNavigation();
   const user = useUserStore(state => state.user);
   const [userSavings, setUserSavings] = useState<UserSavingsType[]>([]);
+
+  const [weeklySavedAmount, setWeeklySavedAmount] = useState<number>(0);
+  const [monthlySavedAmount, setMonthlySavedAmount] = useState<number>(0);
+  const [yearlySavedAmount, setYearlySavedAmount] = useState<number>(0);
+
+  const [loadingSavings, setLoadingSavings] = useState(false);
 
   const {page, setTotal, loading, setLoading, increasePageIfPossible, setPage} =
     usePagination({limit: LIMIT});
 
-  const renderItem: ListRenderItem<UserSavingsType> = useCallback(
-    ({item, index}) => {
-      return (
-        <UserSavingsCard
-          holderClassName={index ? 'mt-4' : ''}
-          userSavings={item}
-        />
-      );
-    },
-    [],
-  );
+  const renderItem: ListRenderItem<UserSavingsType> = useCallback(({item}) => {
+    return <UserSavingsCard holderClassName="mt-4" userSavings={item} />;
+  }, []);
+
+  useEffect(() => {
+    const fetchWeeklySavedAmount = async () => {
+      if (!user?.id) {
+        return;
+      }
+      try {
+        const response = await userServices.getWeeklySavings(user?.id);
+        setWeeklySavedAmount(response);
+      } catch (err) {
+        console.log('Error while fetching weekly savings');
+      }
+    };
+
+    const fetchMonthlySavings = async () => {
+      if (!user?.id) {
+        return;
+      }
+      try {
+        const response = await userServices.getMonthlySavings(user?.id);
+        setMonthlySavedAmount(response);
+      } catch (err) {
+        console.log('Error while fetching monthly savings');
+      }
+    };
+
+    const fetchYearlySavings = async () => {
+      if (!user?.id) {
+        return;
+      }
+      try {
+        const response = await userServices.getYearlysavings(user?.id);
+        setYearlySavedAmount(response);
+      } catch (err) {
+        console.log('Error while fetching yearly savings');
+      }
+    };
+
+    const fetchSavings = async () => {
+      setLoadingSavings(true);
+      const calls = [
+        fetchWeeklySavedAmount(),
+        fetchMonthlySavings(),
+        fetchYearlySavings(),
+      ];
+
+      await Promise.all(calls);
+      setLoadingSavings(false);
+    };
+
+    fetchSavings();
+  }, [user?.id]);
 
   useEffect(() => {
     const fetchSavings = async () => {
@@ -63,8 +117,58 @@ const UserSavings: React.FC = () => {
       return null;
     }
     return (
-      <View>
-        <CustomText>Prazno</CustomText>
+      <View className="items-center justify-center gap-4">
+        <Ionicons
+          name="wallet-outline"
+          color={colors.secondary_500}
+          size={116}
+        />
+        <CustomText className="text-neutral-50 text-center font-semibold text-3xl">
+          Još uvek nema uštede.
+        </CustomText>
+        <Button
+          type="outlined"
+          text="Pregledaj proizvode"
+          onPress={() => {
+            navigation.navigate('Categories');
+          }}
+        />
+      </View>
+    );
+  };
+
+  const renderHeader = () => {
+    if (loadingSavings) {
+      return null;
+    }
+    return (
+      <View className="gap-3">
+        <View className="flex-row items-center justify-between">
+          <CustomText className="text-neutral-50 font-medium">
+            Nedeljna ušteda
+          </CustomText>
+          <CustomText className="text-xl font-bold text-secondary-500 leading-tight">
+            {weeklySavedAmount.toFixed(2)} RSD
+          </CustomText>
+        </View>
+        <View className="w-full h-px bg-neutral-50/30" />
+        <View className="flex-row items-center justify-between">
+          <CustomText className="text-neutral-50 font-medium">
+            Mesečna ušteda
+          </CustomText>
+          <CustomText className="text-xl font-bold text-secondary-500 leading-tight">
+            {monthlySavedAmount.toFixed(2)} RSD
+          </CustomText>
+        </View>
+        <View className="w-full h-px bg-neutral-50/30" />
+        <View className="flex-row items-center justify-between">
+          <CustomText className="text-neutral-50 font-medium">
+            Godišnja ušteda
+          </CustomText>
+          <CustomText className="text-xl font-bold text-secondary-500 leading-tight">
+            {yearlySavedAmount.toFixed(2)} RSD
+          </CustomText>
+        </View>
       </View>
     );
   };
@@ -81,6 +185,7 @@ const UserSavings: React.FC = () => {
         showsVerticalScrollIndicator={false}
         contentContainerClassName={userSavings.length ? '' : 'my-auto'}
         ListEmptyComponent={renderEmptyList}
+        ListHeaderComponent={renderHeader}
         ListFooterComponent={
           <>
             {loading && (

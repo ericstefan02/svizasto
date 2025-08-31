@@ -18,6 +18,8 @@ export interface Product {
   picture: string;
   category: Category;
   supplier: Manufacturer;
+  lagerQuantity: number | null;
+  maxPerOrderQuantity: number | null;
 }
 
 export interface CartProduct extends Product {
@@ -126,27 +128,50 @@ export interface OrderProduct {
 }
 export interface CreateOrder {
   userId: string;
-  userAddressId: number;
+  addressId: number;
   paymentType: PaymentType;
   notes?: string;
   items: OrderProduct[];
+  deliveryPlanId: number;
 }
 
-export type orderStatus = 'PENDING' | 'PAID' | 'CANCELED';
-
-export interface UserAddress {
+export interface City {
   id: number;
-  city: {
-    id: number;
-    name: string;
-  };
-  district: {
-    id: number;
-    name: string;
-  };
-  address: string;
+  name: string;
+  districts: District[];
+}
+
+export interface District {
+  id: number;
+  name: string;
+}
+
+export type AddressType = 'USER_ADDRESS' | 'ORGANIZATION_ADDRESS';
+
+export interface AddressBody {
+  cityId: number;
+  districtId: number;
+  street: string;
+  type: AddressType;
+  userId: string | null;
+  organizationId: string | null;
   label: string | null;
 }
+
+export interface Address {
+  id: number;
+  street: string;
+  label: string | null;
+  type: AddressType;
+  city: City;
+  district: District;
+  user: User | null;
+  organization: Organization | null;
+}
+
+export type orderStatus = 'PENDING' | 'DELIVERED' | 'CANCELED';
+
+export type PaymentStatus = 'PAID' | 'UNPAID';
 
 export interface Order {
   id: number;
@@ -154,14 +179,17 @@ export interface Order {
   itemsTotalPrice: number;
   deliveryTotalPrice: number;
   paymentType: PaymentType;
+  paymentStatus: PaymentStatus;
   status: orderStatus;
   items: OrderProduct[];
   notes: string;
   user: User;
-  userAddress: UserAddress;
+  address: Address;
   orderNumber: string;
   deliveryDate: string;
   deliveredDate: string;
+  canceledDate: string;
+  paidDate: string;
   created_at: string;
 }
 
@@ -178,4 +206,20 @@ export interface UserSavings {
   user: User;
   order: Order;
   orderId: string;
+  created_at: string;
+}
+
+export interface Courier {
+  id: number;
+  name: string;
+  phoneNumber: string | null;
+  email: string | null;
+  picture: string | null;
+}
+
+export interface DeliveryPlan {
+  id: number;
+  weightLimit: number;
+  price: number;
+  courier: Courier;
 }

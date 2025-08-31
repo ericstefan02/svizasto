@@ -49,7 +49,7 @@ const SingleProduct: React.FC = () => {
               <ProductLabel label={product.supplier.level} fullBorder={true} />
             )}
           </View>
-          <CustomText>
+          <CustomText className="text-neutral-50 font-medium">
             {product.weight} {product.unit}
           </CustomText>
         </View>

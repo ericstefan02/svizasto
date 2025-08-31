@@ -20,6 +20,7 @@ interface CustomSelectModalProps<T> {
   itemsEmptyMessage?: string;
   errorMessage?: string;
   additionalControlButtonText?: string;
+  disabled?: boolean;
   onAdditionalControlButtonPress?: () => void;
 }
 
@@ -37,6 +38,7 @@ const CustomSelectModal = <T,>({
   errorMessage = '',
   additionalControlButtonText = '',
   onAdditionalControlButtonPress = () => {},
+  disabled = false,
 }: CustomSelectModalProps<T>) => {
   const [areOptionsVisible, setAreOptionsVisible] = useState<boolean>(false);
 
@@ -53,10 +55,14 @@ const CustomSelectModal = <T,>({
     <View>
       <Pressable
         className={`flex-row items-center justify-between gap-4 border w-full ${
+          disabled && 'opacity-50'
+        } ${
           errorMessage ? 'border-error' : 'border-secondary-500'
         } rounded pl-6 pr-5 h-16`}
         onPress={() => {
-          setAreOptionsVisible(true);
+          if (!disabled) {
+            setAreOptionsVisible(true);
+          }
         }}>
         <View className="flex-row flex-1 items-center gap-3">
           <CustomText
