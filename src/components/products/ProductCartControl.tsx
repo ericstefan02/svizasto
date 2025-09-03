@@ -37,13 +37,20 @@ const ProductCartControl: React.FC<ProductCartControlProps> = ({
     addProduct({...product, quantity: 1});
   };
 
+  // neki problem ima sa event propagationom, pa se zbog toga disable proverava direktno unutar metoda
   const handleDecreaseQuantity = () => {
+    if (decreaseDisabled) {
+      return;
+    }
     if (productCount) {
       updateQuantity(product, productCount - 1);
     }
   };
 
   const handleIncreaseQuantity = () => {
+    if (increaseDisabled) {
+      return;
+    }
     if (productCount) {
       updateQuantity(product, productCount + 1);
     }
@@ -89,7 +96,6 @@ const ProductCartControl: React.FC<ProductCartControlProps> = ({
             />
           </Pressable>
           <Pressable
-            disabled={decreaseDisabled}
             hitSlop={6}
             className={`${decreaseDisabled && 'opacity-50'}`}
             onPress={handleDecreaseQuantity}>
@@ -104,7 +110,6 @@ const ProductCartControl: React.FC<ProductCartControlProps> = ({
             {productCount}
           </CustomText>
           <Pressable
-            disabled={increaseDisabled}
             hitSlop={6}
             className={`${increaseDisabled && 'opacity-50'}`}
             onPress={handleIncreaseQuantity}>

@@ -298,8 +298,9 @@ const Cart: React.FC = () => {
       Toast.show({
         type: 'success',
         text1: 'Uspeh',
+        visibilityTime: 8000,
         text2:
-          'Uspešno obavljena porudžbina, poslaćemo vam detalje putem mejla',
+          'Porudžbina je uspešno obavljena. Detalji su poslati na mejl, a možete je pregledati i u sekciji Istorija porudžbina u okviru Mog profila.',
         onHide() {
           clearProducts();
         },
@@ -443,7 +444,8 @@ const Cart: React.FC = () => {
         <CustomText className="text-suplementary-700 font-medium">
           Poštovani, dok ne odaberete tačnu adresu dostave, prikazana je
           prosečna cena dostave za ovu težinu proizvoda u svim gradovima. Molimo
-          vas da izaberete adresu kako biste videli tačan iznos dostave.
+          vas da klikom na dugme poruči izaberete adresu kako biste videli tačan
+          iznos dostave.
         </CustomText>
       </CustomModal>
     </SafeAreaView>
