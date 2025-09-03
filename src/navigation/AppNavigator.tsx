@@ -5,7 +5,7 @@ import Login from '../screens/Login';
 import Register from '../screens/Register';
 import Categories from '../screens/Categories';
 import ProductsSearch from '../screens/ProductsSearch';
-import {Category, Order, Product} from '../interfaces';
+import {Address, Category, Order, Product} from '../interfaces';
 import SingleProduct from '../screens/SingleProduct';
 import Cart from '../screens/Cart';
 import Community from '../screens/Community';
@@ -24,7 +24,6 @@ import useCategoriesStore from '../stores/useCategoriesStore';
 import UserOrdersHistory from '../screens/UserOrdersHistory';
 import SingleUserOrder from '../screens/SingleUserOrder';
 import AddressCreationScreen from '../screens/AddressCreationScreen';
-import UserAddressesScreen from '../screens/UserAddressesScreen';
 import useCommonStore from '../stores/useCommonStore';
 import UserSavings from '../screens/UserSavings';
 
@@ -41,9 +40,8 @@ export type RootStackParamList = {
   UserProfile: undefined;
   Offers: undefined;
   UserOrdersHistory: undefined;
-  AddressCreationScreen: undefined;
+  AddressCreationScreen: {address: Address} | undefined;
   SingleUserOrder: {order: Order};
-  UserAddressesScreen: undefined;
   UserSavings: undefined;
 };
 
@@ -133,10 +131,6 @@ const AppNavigator = () => {
             <Stack.Screen
               name="AddressCreationScreen"
               component={AddressCreationScreen}
-            />
-            <Stack.Screen
-              name="UserAddressesScreen"
-              component={UserAddressesScreen}
             />
             <Stack.Screen name="UserSavings" component={UserSavings} />
           </Stack.Group>

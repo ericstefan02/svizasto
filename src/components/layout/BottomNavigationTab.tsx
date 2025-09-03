@@ -19,17 +19,17 @@ const BottomNavigationTabComponent: React.FC<BottomNavigationTabProps> = ({
     <Pressable onPress={onPress} className="items-center gap-0.5">
       <View
         className={`px-4 py-2 rounded-full ${
-          isActive ? 'bg-secondary-800' : 'bg-transparent'
+          isActive ? 'bg-suplementary-700' : 'bg-transparent'
         }`}>
         <Ionicons
-          color={isActive ? colors.neutral_50 : colors.secondary_500}
+          color={isActive ? colors.neutral_50 : colors.suplementary_500}
           name={tab.icon}
           size={18}
         />
       </View>
       <CustomText
         className={`text-sm ${
-          isActive ? 'text-neutral-50' : 'text-secondary-500'
+          isActive ? 'text-suplementary-700' : 'text-suplementary-500'
         }`}>
         {tab.text}
       </CustomText>

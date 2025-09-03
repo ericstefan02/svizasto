@@ -36,6 +36,20 @@ module.exports = {
           950: '#161008',
         },
 
+        suplementary: {
+          50: '#F7FCF5',
+          100: '#E9F5E6',
+          200: '#C7E2BF',
+          300: '#A4CF99',
+          400: '#81BC72',
+          500: '#5A8D3F', // Vaša glavna nijansa
+          600: '#4D7D31',
+          700: '#3D6526',
+          800: '#2E4C1C',
+          900: '#1E3311',
+          950: '#15210B',
+        },
+
         neutral: {
           50: '#ffffff',
           100: '#f5f5f5',
@@ -53,6 +67,7 @@ module.exports = {
         error: '#be123c',
         success: '#2E7D32',
         platinum: '#6b88c3',
+        highlight: '#F2C75E',
       },
     },
   },

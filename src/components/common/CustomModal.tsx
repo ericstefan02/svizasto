@@ -13,6 +13,7 @@ interface CustomModalProps {
   maxHeight?: string;
   backgroundColor?: string;
   modalType?: string;
+  centeredContent?: boolean;
 }
 
 const CustomModal: React.FC<CustomModalProps> = ({
@@ -21,7 +22,8 @@ const CustomModal: React.FC<CustomModalProps> = ({
   children,
   title = '',
   maxHeight = 'max-h-[680px]',
-  backgroundColor = 'bg-primary-800',
+  backgroundColor = 'bg-neutral-50',
+  centeredContent = false,
 }) => {
   const [visible, setVisible] = useState<boolean>(isVisible);
   const slideAnim = useRef(new Animated.Value(0)).current;
@@ -51,7 +53,9 @@ const CustomModal: React.FC<CustomModalProps> = ({
     <Pressable onPress={onClose} style={styles.overlay}>
       <Pressable>
         <Animated.View
-          className={`flex flex-col min-h-[200px] ${maxHeight} ${backgroundColor} px-8 py-6 rounded-t-lg`}
+          className={`flex flex-col min-h-[200px] ${maxHeight} ${backgroundColor} px-8 py-6 rounded-t-3xl ${
+            centeredContent && 'items-center justify-center'
+          }`}
           style={{
             transform: [
               {

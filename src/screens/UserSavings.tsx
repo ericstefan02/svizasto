@@ -120,10 +120,10 @@ const UserSavings: React.FC = () => {
       <View className="items-center justify-center gap-4">
         <Ionicons
           name="wallet-outline"
-          color={colors.secondary_500}
+          color={colors.suplementary_500}
           size={116}
         />
-        <CustomText className="text-neutral-50 text-center font-semibold text-3xl">
+        <CustomText className="text-suplementary-700 text-center font-semibold text-3xl">
           Još uvek nema uštede.
         </CustomText>
         <Button
@@ -142,30 +142,30 @@ const UserSavings: React.FC = () => {
       return null;
     }
     return (
-      <View className="gap-3">
+      <View className="gap-3 my-4 px-2">
         <View className="flex-row items-center justify-between">
-          <CustomText className="text-neutral-50 font-medium">
+          <CustomText className="text-suplementary-700 font-medium">
             Nedeljna ušteda
           </CustomText>
-          <CustomText className="text-xl font-bold text-secondary-500 leading-tight">
+          <CustomText className="text-xl font-bold text-suplementary-500 leading-tight">
             {weeklySavedAmount.toFixed(2)} RSD
           </CustomText>
         </View>
-        <View className="w-full h-px bg-neutral-50/30" />
+        <View className="w-full h-px bg-suplementary-500/30" />
         <View className="flex-row items-center justify-between">
-          <CustomText className="text-neutral-50 font-medium">
+          <CustomText className="text-suplementary-700 font-medium">
             Mesečna ušteda
           </CustomText>
-          <CustomText className="text-xl font-bold text-secondary-500 leading-tight">
+          <CustomText className="text-xl font-bold text-suplementary-500 leading-tight">
             {monthlySavedAmount.toFixed(2)} RSD
           </CustomText>
         </View>
-        <View className="w-full h-px bg-neutral-50/30" />
+        <View className="w-full h-px bg-suplementary-500/30" />
         <View className="flex-row items-center justify-between">
-          <CustomText className="text-neutral-50 font-medium">
+          <CustomText className="text-suplementary-700font-medium">
             Godišnja ušteda
           </CustomText>
-          <CustomText className="text-xl font-bold text-secondary-500 leading-tight">
+          <CustomText className="text-xl font-bold text-suplementary-500 leading-tight">
             {yearlySavedAmount.toFixed(2)} RSD
           </CustomText>
         </View>
@@ -174,30 +174,32 @@ const UserSavings: React.FC = () => {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-primary-700">
+    <SafeAreaView className="flex-1 bg-suplementary-100">
       <HeaderBasicBar screenName="Pregled uštede" />
-      <FlatList
-        className="px-4 py-4"
-        data={userSavings}
-        renderItem={renderItem}
-        keyExtractor={item => item.id.toString()}
-        onEndReached={increasePageIfPossible}
-        showsVerticalScrollIndicator={false}
-        contentContainerClassName={userSavings.length ? '' : 'my-auto'}
-        ListEmptyComponent={renderEmptyList}
-        ListHeaderComponent={renderHeader}
-        ListFooterComponent={
-          <>
-            {loading && (
-              <ActivityIndicator
-                className="my-4"
-                size="large"
-                color={colors.secondary_500}
-              />
-            )}
-          </>
-        }
-      />
+      <View className="flex-1 bg-neutral-50 rounded-t-3xl">
+        <FlatList
+          className="px-4 my-4"
+          data={userSavings}
+          renderItem={renderItem}
+          keyExtractor={item => item.id.toString()}
+          onEndReached={increasePageIfPossible}
+          showsVerticalScrollIndicator={false}
+          contentContainerClassName={userSavings.length ? '' : 'my-auto'}
+          ListEmptyComponent={renderEmptyList}
+          ListHeaderComponent={renderHeader}
+          ListFooterComponent={
+            <>
+              {loading && (
+                <ActivityIndicator
+                  className="my-4"
+                  size="large"
+                  color={colors.suplementary_500}
+                />
+              )}
+            </>
+          }
+        />
+      </View>
     </SafeAreaView>
   );
 };

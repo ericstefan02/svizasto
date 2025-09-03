@@ -36,10 +36,25 @@ const getDistrictsForCity = async (cityId: number): Promise<District[]> => {
   return response.data;
 };
 
+const deleteAddress = async (addressId: number) => {
+  const response = await apiClient.delete(`address/${addressId}`);
+  return response.data;
+};
+
+const updateAddress = async (
+  addressId: number,
+  body: Omit<AddressBody, 'type'>,
+): Promise<Address> => {
+  const response = await apiClient.put<Address>(`address/${addressId}`, body);
+  return response.data;
+};
+
 export default {
   getUserAddresses,
   createAddress,
   getAllCities,
   getDistrictsForCity,
   getOrganizationAddresses,
+  deleteAddress,
+  updateAddress,
 };

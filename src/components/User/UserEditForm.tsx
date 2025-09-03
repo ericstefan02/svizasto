@@ -59,7 +59,7 @@ const UserEditForm: React.FC = () => {
   return (
     <View className="gap-4">
       <View className="gap-2">
-        <CustomText className="text-neutral-50">Email</CustomText>
+        <CustomText className="text-suplementary-700">Email</CustomText>
         <Input
           value={formik.values.email}
           onChangeText={formik.handleChange('email')}
@@ -69,7 +69,7 @@ const UserEditForm: React.FC = () => {
         />
       </View>
       <View className="gap-2">
-        <CustomText className="text-neutral-50">Ime i prezime</CustomText>
+        <CustomText className="text-suplementary-700">Ime i prezime</CustomText>
         <Input
           value={formik.values.fullName}
           onChangeText={formik.handleChange('fullName')}
@@ -79,7 +79,7 @@ const UserEditForm: React.FC = () => {
         />
       </View>
       <View className="gap-2">
-        <CustomText className="text-neutral-50">Broj telefona</CustomText>
+        <CustomText className="text-suplementary-700">Broj telefona</CustomText>
         <Input
           value={formik.values.phoneNumber}
           onChangeText={formik.handleChange('phoneNumber')}
@@ -89,7 +89,7 @@ const UserEditForm: React.FC = () => {
         />
       </View>
       <View className="gap-2">
-        <CustomText className="text-neutral-50">
+        <CustomText className="text-suplementary-700">
           Dodatni broj telefona
         </CustomText>
         <Input

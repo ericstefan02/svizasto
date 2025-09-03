@@ -21,9 +21,11 @@ const Categories: React.FC = () => {
   const allParentCategories = [...categories, allProductsCategory];
 
   return (
-    <SafeAreaView className="flex-1 bg-primary-700">
+    <SafeAreaView className="flex-1 bg-suplementary-100">
       <HeaderBar />
-      <ScrollView className="px-4 gap-4" showsVerticalScrollIndicator={false}>
+      <ScrollView
+        className="px-4 gap-4 bg-neutral-50 pt-6 rounded-t-3xl"
+        showsVerticalScrollIndicator={false}>
         <TitleText text="Kategorije" />
         <View className="my-4 gap-4 flex-row flex-1 basis-2 flex-wrap">
           {allParentCategories.map(c => (

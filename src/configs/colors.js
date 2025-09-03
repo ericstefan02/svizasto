@@ -25,6 +25,18 @@ export const colors = {
   secondary_900: '#2b2110',
   secondary_950: '#161008',
 
+  suplementary_50: '#F7FCF5',
+  suplementary_100: '#E9F5E6',
+  suplementary_200: '#C7E2BF',
+  suplementary_300: '#A4CF99',
+  suplementary_400: '#81BC72',
+  suplementary_500: '#5A8D3F', // Glavna primarna boja
+  suplementary_600: '#4D7D31',
+  suplementary_700: '#3D6526',
+  suplementary_800: '#2E4C1C',
+  suplementary_900: '#1E3311',
+  suplementary_950: '#15210B',
+
   // Neutral - bele i sive nijanse
   neutral_50: '#ffffff',
   neutral_100: '#f5f5f5',
@@ -39,4 +51,5 @@ export const colors = {
   neutral_950: '#0a0a0a',
 
   error_rose: '#be123c',
+  highlight: '#F2C75E',
 };

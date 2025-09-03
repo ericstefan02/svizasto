@@ -100,15 +100,16 @@ const ProductsSearch: React.FC = () => {
   }, [page, debouncedSearch, categoryId, setLoading, setTotal]);
 
   return (
-    <SafeAreaView className="flex-1 bg-primary-700 relative">
+    <SafeAreaView className="flex-1 bg-suplementary-100 relative">
       <HeaderBasicBar screenName={category?.name || 'Svi proizvodi'} />
-      <View className="flex-1">
+      <View className="flex-1 bg-neutral-50 pt-6 rounded-t-3xl">
         <Input
           value={search}
           onChangeText={handleSearchInput}
           placeholder="Pretraži proizvode"
           appendIcon="search-outline"
-          holderClassName="px-4 mt-2"
+          holderClassName="px-4 mb-2"
+          radius={24}
         />
         {!!category?.childCategories.length && (
           <View>
@@ -136,7 +137,7 @@ const ProductsSearch: React.FC = () => {
                 <ActivityIndicator
                   className="my-4"
                   size="large"
-                  color={colors.secondary_500}
+                  color={colors.suplementary_500}
                 />
               )}
             </>

@@ -37,7 +37,7 @@ const OrderHistoryCard: React.FC<OrderHistoryCardProps> = ({
 
   return (
     <Pressable
-      className={`${holderClassName} px-4 py-3 bg-primary-800 rounded-md flex-row items-center gap-4`}
+      className={`${holderClassName} px-4 py-3 bg-neutral-100 rounded-md flex-row items-center gap-4`}
       onPress={navigateToSingleOrderScreen}>
       <Image
         source={{uri: order.items[0].picture}}
@@ -46,24 +46,24 @@ const OrderHistoryCard: React.FC<OrderHistoryCardProps> = ({
       />
       <View className="gap-2 flex-1">
         <View className="flex-row justify-between items-center">
-          <CustomText className="text-secondary-500 font-medium">
+          <CustomText className="text-suplementary-700 font-medium">
             {formatDateEUtime(order.created_at)}
           </CustomText>
-          <CustomText className="text-lg font-bold text-secondary-500">
+          <CustomText className="text-lg font-bold text-suplementary-500">
             {order.totalPrice} RSD
           </CustomText>
         </View>
         <CustomText
-          className="text-secondary-500"
+          className="text-suplementary-700"
           numberOfLines={1}
           ellipsizeMode="tail">
           {formatProductNames()}
         </CustomText>
         <View className="flex-row gap-4 items-center">
-          <CustomText className="text-secondary-500 font-bold">
+          <CustomText className="text-suplementary-500 font-bold">
             {textByStatus[order.status]}
           </CustomText>
-          <CustomText className="text-secondary-500 font-medium">
+          <CustomText className="text-suplementary-500 font-medium">
             {formatDateEUtime(dateByStatus[order.status], false)}
           </CustomText>
         </View>

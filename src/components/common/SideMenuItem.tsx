@@ -13,8 +13,8 @@ const SideMenuItem: React.FC<SideMenuItemProps> = ({item}) => {
     <Pressable
       onPress={item.onPress}
       className="flex-row items-center gap-3 px-2">
-      <Ionicons name={item.icon} color={colors.neutral_50} size={20} />
-      <CustomText className="font-medium text-neutral-50 leading-tight">
+      <Ionicons name={item.icon} color={colors.suplementary_500} size={20} />
+      <CustomText className="font-medium text-suplementary-500 leading-tight">
         {item.text}
       </CustomText>
     </Pressable>

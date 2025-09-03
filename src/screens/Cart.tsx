@@ -3,7 +3,14 @@ import HeaderBasicBar from '../components/layout/HeaderBasicBar';
 import useCartStore from '../stores/useCartStore';
 import {useCustomNavigation} from '../hooks/useCustomNavigation';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import {ActivityIndicator, FlatList, ListRenderItem, View} from 'react-native';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import {
+  ActivityIndicator,
+  FlatList,
+  ListRenderItem,
+  Pressable,
+  View,
+} from 'react-native';
 import {
   CartProduct,
   CreateOrder,
@@ -56,6 +63,9 @@ const Cart: React.FC = () => {
 
   const isCartSynced = useCommonStore(state => state.syncedCart);
   const setIsCartSynced = useCommonStore(state => state.setSyncedCart);
+
+  const [showDeliveryPriceWarningModal, setShowDeliveryPriceWarningModal] =
+    useState(false);
 
   useEffect(() => {
     const syncCart = async () => {
@@ -110,7 +120,8 @@ const Cart: React.FC = () => {
   const [showFinishOrderModal, setShowFinishOrderModal] =
     useState<boolean>(false);
 
-  const {deliveryPlan, loadingDeliveryPlan} = useDeliveryPlan(selectedAddress);
+  const {deliveryPlan, loadingDeliveryPlan, averageDeliveryPlanPrice} =
+    useDeliveryPlan(selectedAddress);
 
   const fullPrice = useMemo(() => {
     const subtotal = parseFloat(fullProductsPrice);
@@ -138,38 +149,58 @@ const Cart: React.FC = () => {
 
     return (
       <View className="my-4 gap-3">
-        <CustomText className="text-lg font-medium text-neutral-50">
+        <CustomText className="text-lg font-medium text-suplementary-700">
           Pregled računa
         </CustomText>
         <View className="flex-row items-center justify-between">
-          <CustomText className="text-neutral-50">
+          <CustomText className="text-suplementary-700">
             Cena artikala ( sa PDV-om )
           </CustomText>
-          <CustomText className="text-neutral-50 font-medium">
+          <CustomText className="text-suplementary-700 font-medium">
             {fullProductsPrice} RSD
           </CustomText>
         </View>
         <View className="flex-row items-center justify-between">
-          <CustomText className="text-neutral-50">
-            Cena dostave ( sa PDV-om )
+          <CustomText className="text-suplementary-700">
+            {!deliveryPlan
+              ? 'Procenjena cena dostave'
+              : 'Cena dostave ( sa PDV-om )'}
           </CustomText>
-          {loadingDeliveryPlan && !deliveryPlan ? (
-            <ActivityIndicator
-              className="min-w-[64px]"
-              color={colors.secondary_500}
-            />
-          ) : (
-            <CustomText className="text-neutral-50 font-medium">
-              {deliveryPlan?.price?.toFixed(2)} RSD
-            </CustomText>
-          )}
+          <View className="flex-row gap-3 items-center">
+            {loadingDeliveryPlan &&
+            !deliveryPlan &&
+            !averageDeliveryPlanPrice ? (
+              <ActivityIndicator
+                className="min-w-[64px]"
+                color={colors.suplementary_500}
+              />
+            ) : (
+              <CustomText className="text-suplementary-700 font-medium">
+                {deliveryPlan?.price?.toFixed(2) ||
+                  averageDeliveryPlanPrice.toFixed(2)}{' '}
+                RSD
+              </CustomText>
+            )}
+            {!deliveryPlan && !!averageDeliveryPlanPrice && (
+              <Pressable
+                onPress={() => {
+                  setShowDeliveryPriceWarningModal(true);
+                }}>
+                <Ionicons
+                  name="alert-circle-outline"
+                  size={32}
+                  color={colors.error_rose}
+                />
+              </Pressable>
+            )}
+          </View>
         </View>
-        <View className="w-full bg-neutral-50/30 h-px" />
+        <View className="w-full bg-suplementary-700/30 h-px" />
         <View className="flex-row items-center justify-between">
-          <CustomText className="text-neutral-50">
+          <CustomText className="text-suplementary-700">
             Ukupna cena ( sa PDV-om )
           </CustomText>
-          <CustomText className="text-neutral-50 font-medium">
+          <CustomText className="text-suplementary-700 font-medium">
             {fullPrice} RSD
           </CustomText>
         </View>
@@ -182,10 +213,10 @@ const Cart: React.FC = () => {
       <View className="items-center justify-center gap-4">
         <MaterialCommunityIcons
           name="cart-remove"
-          color={colors.secondary_500}
+          color={colors.suplementary_500}
           size={116}
         />
-        <CustomText className="text-neutral-50 text-center font-semibold text-3xl">
+        <CustomText className="text-suplementary-700 text-center font-semibold text-3xl">
           Vaša korpa je prazna.
         </CustomText>
         <Button
@@ -303,36 +334,38 @@ const Cart: React.FC = () => {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-primary-700">
+    <SafeAreaView className="flex-1 bg-suplementary-100">
       <HeaderBasicBar screenName="Korpa" />
-      <FlatList
-        data={products}
-        className="px-4 my-4"
-        renderItem={renderCartItem}
-        ListFooterComponent={renderCartFooter}
-        keyExtractor={item => item.id.toString()}
-        showsVerticalScrollIndicator={false}
-        contentContainerClassName={products.length ? '' : 'my-auto'}
-        ListEmptyComponent={renderListEmpty}
-      />
-      {!!products.length && (
-        <View className="mt-auto w-full h-[72px] bg-primary-800 flex-row items-center justify-around">
-          <View>
-            <CustomText className="text-neutral-50 font-semibold text-sm">
-              Ukupna cena:
-            </CustomText>
-            <CustomText className="text-secondary-500 font-black text-3xl">
-              {fullPrice} RSD
-            </CustomText>
+      <View className="flex-1 bg-neutral-50 rounded-t-3xl">
+        <FlatList
+          data={products}
+          className="px-4 my-4"
+          renderItem={renderCartItem}
+          ListFooterComponent={renderCartFooter}
+          keyExtractor={item => item.id.toString()}
+          showsVerticalScrollIndicator={false}
+          contentContainerClassName={products.length ? '' : 'my-auto'}
+          ListEmptyComponent={renderListEmpty}
+        />
+        {!!products.length && (
+          <View className="mt-auto w-full h-[72px] bg-suplementary-100 flex-row items-center justify-around">
+            <View>
+              <CustomText className="text-suplementary-700 font-semibold text-sm">
+                Ukupna cena:
+              </CustomText>
+              <CustomText className="text-suplementary-500 font-black text-3xl">
+                {fullPrice} RSD
+              </CustomText>
+            </View>
+            <Button
+              text="Poruči"
+              textSize="text-lg"
+              type="outlined"
+              onPress={handleOrder}
+            />
           </View>
-          <Button
-            text="Poruči"
-            textSize="text-lg"
-            type="outlined"
-            onPress={handleOrder}
-          />
-        </View>
-      )}
+        )}
+      </View>
       <CustomModal
         isVisible={showFinishOrderModal}
         onClose={() => {
@@ -341,7 +374,7 @@ const Cart: React.FC = () => {
         title="Završi kupovinu"
         modalType="FINISH_ORDER">
         <View className="gap-4">
-          <CustomText className="text-lg font-semibold text-neutral-50">
+          <CustomText className="text-lg font-semibold text-suplementary-700">
             Adresa dostave
           </CustomText>
           <CustomSelectModal
@@ -365,7 +398,7 @@ const Cart: React.FC = () => {
             }}
           />
           {/* TODO: dodati za kartice nekad */}
-          <CustomText className="text-lg font-semibold text-neutral-50">
+          <CustomText className="text-lg font-semibold text-suplementary-700">
             Način plaćanja
           </CustomText>
           <CustomSelectModal
@@ -383,7 +416,7 @@ const Cart: React.FC = () => {
               setPaymentMethod(null);
             }}
           />
-          <CustomText className="text-lg font-semibold text-neutral-50">
+          <CustomText className="text-lg font-semibold text-suplementary-700">
             Napomena
           </CustomText>
           <Input
@@ -399,6 +432,19 @@ const Cart: React.FC = () => {
             loading={loading}
           />
         </View>
+      </CustomModal>
+      <CustomModal
+        title="Upozorenje"
+        isVisible={showDeliveryPriceWarningModal}
+        centeredContent
+        onClose={() => {
+          setShowDeliveryPriceWarningModal(false);
+        }}>
+        <CustomText className="text-suplementary-700 font-medium">
+          Poštovani, dok ne odaberete tačnu adresu dostave, prikazana je
+          prosečna cena dostave za ovu težinu proizvoda u svim gradovima. Molimo
+          vas da izaberete adresu kako biste videli tačan iznos dostave.
+        </CustomText>
       </CustomModal>
     </SafeAreaView>
   );

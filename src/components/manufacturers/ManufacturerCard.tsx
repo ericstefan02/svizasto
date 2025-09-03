@@ -8,9 +8,9 @@ interface ManufacturerCardProps {
 
 const ManufacturerCard: React.FC<ManufacturerCardProps> = ({manufacturer}) => {
   return (
-    <View className="rounded-lg bg-primary-800 border border-secondary-500 h-full items-center justify-center gap-4 px-10">
+    <View className="rounded-lg bg-neutral-100 border border-suplementary-200 h-full items-center justify-center gap-4 px-10">
       <Image source={{uri: manufacturer.picture}} style={styles.imageSyle} />
-      <CustomText className="font-bold text-2xl text-neutral-50">
+      <CustomText className="font-bold text-2xl text-suplementary-500">
         {manufacturer.name}
       </CustomText>
     </View>

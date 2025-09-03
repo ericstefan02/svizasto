@@ -14,14 +14,14 @@ const BottomFixedButton: React.FC<BottomFixedButtonProps> = ({
   onPress = () => {},
 }) => {
   return (
-    <View className="h-[72px] bg-primary-800 mt-auto w-full flex justify-center items-center">
+    <View className="h-[72px] bg-suplementary-500 mt-auto w-full flex justify-center items-center">
       {isLoading ? (
-        <ActivityIndicator size="large" color={colors.secondary_500} />
+        <ActivityIndicator size="large" color={colors.neutral_50} />
       ) : (
         <Pressable onPress={onPress} disabled={disabled}>
           <CustomText
             className={`font-bold text-lg  ${
-              disabled ? 'text-secondary-500/70' : 'text-secondary-500'
+              disabled ? 'text-neutral-50/70' : 'text-neutral-50'
             }`}>
             {text}
           </CustomText>

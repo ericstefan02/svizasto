@@ -22,10 +22,10 @@ const EmptyOrdersHistoryFlatList: React.FC<EmptyOrdersHistoryFlatListProps> = ({
     <View className="flex-col gap-4 items-center justify-center">
       <Ionicons
         name="bag-handle-outline"
-        color={colors.secondary_500}
+        color={colors.suplementary_500}
         size={116}
       />
-      <CustomText className="text-neutral-50 text-center font-semibold text-3xl">
+      <CustomText className="text-suplementary-700 text-center font-semibold text-3xl">
         Još uvek niste izvršili nijednu kupovinu
       </CustomText>
       <Button

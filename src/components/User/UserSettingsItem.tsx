@@ -13,12 +13,12 @@ const UserSettingsItem: React.FC<UserSettingsItemProps> = ({settingsItem}) => {
     <Pressable
       className="w-full h-10 items-center flex-row justify-between"
       onPress={settingsItem.onPress}>
-      <CustomText className="text-secondary-500 font-medium text-lg">
+      <CustomText className="text-suplementary-500 font-medium text-lg">
         {settingsItem.text}
       </CustomText>
       <Ionicons
         name={settingsItem.icon || 'chevron-forward-outline'}
-        color={colors.secondary_500}
+        color={colors.suplementary_500}
         size={20}
       />
     </Pressable>

@@ -40,7 +40,7 @@ const BottomNavigationBar: React.FC<BottomNavigationBarProps> = ({
   };
 
   return (
-    <View className="w-full h-[72px] bg-primary-800 mt-auto items-center flex-row justify-evenly">
+    <View className="w-full h-[72px] bg-suplementary-100 mt-auto items-center flex-row justify-evenly">
       {tabs &&
         tabs.map(tab => (
           <BottomNavigationTab

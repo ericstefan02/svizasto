@@ -17,6 +17,19 @@ const getDeliveryPlanForOrder = async (
   return response.data;
 };
 
+const getAverageDeliveryPriceForWeight = async (
+  totalItemsWeight: number,
+): Promise<number> => {
+  const response = await apiClient.get<number>(
+    'courier/average-delivery-plan-price',
+    {
+      params: {totalItemsWeight},
+    },
+  );
+  return response.data;
+};
+
 export default {
   getDeliveryPlanForOrder,
+  getAverageDeliveryPriceForWeight,
 };

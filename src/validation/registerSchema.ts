@@ -52,7 +52,7 @@ const registerSchema = yup.object().shape({
         .required('Broj telefona je obavezan')
         .matches(
           /^\+381\s?6[0-9]\s?[\d]{3}[\s-]?[\d]{3,4}$/,
-          'Neispravan format broja telefona, unesite u formatu +381',
+          'Neispravan format broja telefona, unesite u formatu +381XXXXXXXX',
         ),
     otherwise: schema => schema.notRequired(),
   }),

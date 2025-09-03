@@ -28,10 +28,10 @@ const HeaderBasicBar: React.FC<HeaderBasicBarProps> = ({screenName}) => {
         <Ionicons
           name="arrow-back-outline"
           size={24}
-          color={colors.secondary_500}
+          color={colors.suplementary_500}
         />
         <CustomText
-          className="text-secondary-500 leading-tight flex-1"
+          className="text-suplementary-500 font-medium leading-tight flex-1"
           numberOfLines={1}>
           {screenName}
         </CustomText>
@@ -41,8 +41,8 @@ const HeaderBasicBar: React.FC<HeaderBasicBarProps> = ({screenName}) => {
           navigation.navigate('Home');
         }}>
         <Image
-          source={require('../../assets/img/foodAppLogo.png')}
-          style={{height: 42, width: 42}}
+          source={require('../../assets/img/logoLight.png')}
+          style={{height: 34, width: 34}}
         />
       </Pressable>
     </View>

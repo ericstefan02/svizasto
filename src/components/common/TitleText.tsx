@@ -8,12 +8,12 @@ interface TitleTextProps {
 
 const TitleText: React.FC<TitleTextProps> = ({
   text,
-  textClassName = 'text-neutral-50 text-[12px]',
+  textClassName = 'text-suplementary-700 text-base',
   className = '',
 }) => {
   return (
     <CustomText
-      className={`${textClassName} ${className} font-bold leading-tight tracking-[2.4px] uppercase`}>
+      className={`${textClassName} ${className} font-bold leading-tight tracking-wider`}>
       {text}
     </CustomText>
   );

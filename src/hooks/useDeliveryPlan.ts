@@ -7,17 +7,38 @@ export const useDeliveryPlan = (deliveryAddress: Address | null) => {
   const products = useCartStore(state => state.products);
 
   const [deliveryPlan, setDeliveryPlan] = useState<DeliveryPlan | null>(null);
+  const [averageDeliveryPlanPrice, setAverageDeliveryPlanPrice] =
+    useState<number>(0);
   const [loadingDeliveryPlan, setLoadingDeliveryPlan] = useState(false);
 
-  //   FIXME: srediti za njesra kad nema
-
   useEffect(() => {
-    if (!deliveryAddress) {
-      setDeliveryPlan(null);
-      return;
-    }
-
     setLoadingDeliveryPlan(true);
+
+    const getAveragePrice = async (weight: number) => {
+      try {
+        const averagePrice =
+          await courierServices.getAverageDeliveryPriceForWeight(weight);
+        setAverageDeliveryPlanPrice(averagePrice);
+        setDeliveryPlan(null);
+      } catch (err) {
+        console.log('Error while fetching average price');
+        throw err;
+      }
+    };
+
+    const getExactDeliveryPlan = async (weight: number) => {
+      try {
+        const response = await courierServices.getDeliveryPlanForOrder(
+          weight,
+          deliveryAddress!.city.id,
+        );
+        setDeliveryPlan({...response, price: +response.price});
+        setAverageDeliveryPlanPrice(0);
+      } catch (err) {
+        console.log('Error while fetching exact delivery plan', err);
+        throw err;
+      }
+    };
 
     const handler = setTimeout(async () => {
       try {
@@ -26,14 +47,13 @@ export const useDeliveryPlan = (deliveryAddress: Address | null) => {
             sum + product.weight * product.quantity,
           0,
         );
-
-        const response = await courierServices.getDeliveryPlanForOrder(
-          totalWeight,
-          deliveryAddress.city.id,
-        );
-        setDeliveryPlan({...response, price: +response.price});
+        if (deliveryAddress) {
+          await getExactDeliveryPlan(totalWeight);
+        } else {
+          await getAveragePrice(totalWeight);
+        }
       } catch (err) {
-        console.log('Error while fetching suitable delivery plan', err);
+        console.log('Error in use delivery plan hook', err);
       } finally {
         setLoadingDeliveryPlan(false);
       }
@@ -44,5 +64,5 @@ export const useDeliveryPlan = (deliveryAddress: Address | null) => {
     };
   }, [deliveryAddress, products]);
 
-  return {deliveryPlan, loadingDeliveryPlan};
+  return {deliveryPlan, loadingDeliveryPlan, averageDeliveryPlanPrice};
 };

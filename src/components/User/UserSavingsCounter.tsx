@@ -15,7 +15,7 @@ const UserSavingsCounter: React.FC = () => {
     fontFamily: 'Poppins',
     fontSize: 50,
     fontWeight: '900',
-    color: colors.secondary_500,
+    color: colors.neutral_50,
   };
 
   const navigation = useCustomNavigation();
@@ -45,14 +45,14 @@ const UserSavingsCounter: React.FC = () => {
   }, [navigation, user?.id]);
 
   return (
-    <View className="bg-primary-800 rounded-lg flex-row items-end justify-center py-6 border border-secondary-500">
+    <View className="bg-suplementary-500 rounded-lg flex-row items-center justify-center py-6 border border-suplementary-500">
       <AnimatedNumbers
         animateToNumber={savings}
         animationDuration={2000}
         includeComma={true}
         fontStyle={wrapperStyle}
       />
-      <CustomText className="text-secondary-500 text-2xl font-black mb-7 ml-1">
+      <CustomText className="text-neutral-50 text-2xl font-black mt-2 ml-1">
         RSD
       </CustomText>
     </View>

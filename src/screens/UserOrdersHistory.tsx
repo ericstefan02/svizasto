@@ -5,7 +5,7 @@ import {Order} from '../interfaces';
 import orderServices from '../services/orderServices';
 import useUserStore from '../stores/useUserStore';
 import usePagination from '../hooks/usePagination';
-import {ActivityIndicator, FlatList, ListRenderItem} from 'react-native';
+import {ActivityIndicator, FlatList, ListRenderItem, View} from 'react-native';
 import {colors} from '../configs/colors';
 import EmptyOrdersHistoryFlatList from '../components/orders/EmptyOrdersHistoryFlatList';
 import OrderHistoryCard from '../components/orders/OrderHistoryCard';
@@ -50,29 +50,31 @@ const UserOrdersHistory: React.FC = () => {
   }, []);
 
   return (
-    <SafeAreaView className="flex-1 bg-primary-700">
+    <SafeAreaView className="flex-1 bg-suplementary-100">
       <HeaderBasicBar screenName="Istorija porudžbina" />
-      <FlatList
-        className="px-4 my-4"
-        data={orders}
-        renderItem={renderItem}
-        keyExtractor={order => order.id.toString()}
-        onEndReached={increasePageIfPossible}
-        showsVerticalScrollIndicator={false}
-        contentContainerClassName={orders.length ? '' : 'my-auto'}
-        ListEmptyComponent={<EmptyOrdersHistoryFlatList loading={loading} />}
-        ListFooterComponent={
-          <>
-            {loading && (
-              <ActivityIndicator
-                className="my-4"
-                size="large"
-                color={colors.secondary_500}
-              />
-            )}
-          </>
-        }
-      />
+      <View className="flex-1 bg-neutral-50 rounded-t-3xl">
+        <FlatList
+          className="px-4 my-4"
+          data={orders}
+          renderItem={renderItem}
+          keyExtractor={order => order.id.toString()}
+          onEndReached={increasePageIfPossible}
+          showsVerticalScrollIndicator={false}
+          contentContainerClassName={orders.length ? '' : 'my-auto'}
+          ListEmptyComponent={<EmptyOrdersHistoryFlatList loading={loading} />}
+          ListFooterComponent={
+            <>
+              {loading && (
+                <ActivityIndicator
+                  className="my-4"
+                  size="large"
+                  color={colors.suplementary_500}
+                />
+              )}
+            </>
+          }
+        />
+      </View>
     </SafeAreaView>
   );
 };

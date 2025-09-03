@@ -12,10 +12,12 @@ const Home: React.FC = () => {
   useBackPressExit();
 
   return (
-    <SafeAreaView className="flex-1 bg-primary-700">
+    <SafeAreaView className="flex-1 bg-suplementary-100">
       <HeaderBar />
-      <ScrollView showsVerticalScrollIndicator={false}>
-        <View className="gap-6">
+      <ScrollView
+        className="bg-neutral-50 rounded-t-3xl"
+        showsVerticalScrollIndicator={false}>
+        <View className="gap-6 pt-6">
           <View>
             <TitleText text="Izdvajamo ponudu" className="px-4" />
             <SponsoredOffersCarousel />

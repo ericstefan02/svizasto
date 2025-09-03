@@ -16,14 +16,14 @@ const UserSavingsCard: React.FC<UserSavingsProps> = ({
   const navigation = useCustomNavigation();
   return (
     <Pressable
-      className={`${holderClassName} px-6 py-4 flex-row items-center justify-between rounded-md bg-primary-800`}
+      className={`${holderClassName} px-6 py-4 flex-row items-center justify-between rounded-md bg-neutral-100 border border-suplementary-200`}
       onPress={() => {
         navigation.navigate('SingleUserOrder', {order: userSavings.order});
       }}>
-      <CustomText className="text-lg text-secondary-500 font-bold">
+      <CustomText className="text-lg text-suplementary-500 font-medium">
         {formatDateEUtime(userSavings.created_at, false)}
       </CustomText>
-      <CustomText className="text-secondary-500 font-bold text-xl">
+      <CustomText className="text-suplementary-500 font-semibold text-lg">
         {Number(userSavings.amountSaved).toFixed(2)} RSD
       </CustomText>
     </Pressable>

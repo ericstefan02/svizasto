@@ -58,7 +58,7 @@ const Tabs = <T,>({
       {showLeftShadow && (
         <View className="absolute left-0 top-0 bottom-0 z-10 w-4">
           <LinearGradient
-            colors={['#072c2c', 'rgba(7, 44, 44, 0)']}
+            colors={['#E9F5E6', 'rgba(7, 44, 44, 0)']}
             start={{x: 0, y: 0}}
             end={{x: 1, y: 0}}
             className="flex-1"
@@ -73,7 +73,7 @@ const Tabs = <T,>({
         onContentSizeChange={handleContentSizeChange}
         onLayout={handleLayout}
         scrollEventThrottle={16}>
-        <View className="flex-row items-center border-b border-b-neutral-50/40 min-w-full">
+        <View className="flex-row items-center bg-suplementary-100 border-b border-b-suplementary-500/20  min-w-full">
           {tabs.map((tab, index) => {
             const isActive = tabText
               ? tab[tabText] === activeTab[tabText]
@@ -86,15 +86,15 @@ const Tabs = <T,>({
               <Pressable
                 key={tabText ? `${tab[tabText]}-${index}` : `${tab}-${index}`}
                 onPress={() => onTabPress(tab)}
-                className="px-4 min-h-10 min-w-16 items-center justify-center relative">
+                className="px-4 min-h-12 min-w-16 items-center justify-center relative">
                 <CustomText
                   className={`font-medium ${
-                    isActive ? 'text-secondary-500' : 'text-neutral-50'
+                    isActive ? 'text-suplementary-700' : 'text-suplementary-500'
                   }`}>
                   {tabTitle}
                 </CustomText>
                 {isActive && (
-                  <View className="w-12 bg-secondary-500 h-1 rounded-full absolute bottom-0" />
+                  <View className="w-12 bg-suplementary-700 h-1 rounded-full absolute bottom-0" />
                 )}
               </Pressable>
             );
@@ -105,7 +105,7 @@ const Tabs = <T,>({
       {showRightShadow && (
         <View className="absolute right-0 top-0 bottom-0 z-10 w-4">
           <LinearGradient
-            colors={['rgba(7, 44, 44, 0)', '#072c2c']}
+            colors={['rgba(7, 44, 44, 0)', '#E9F5E6']}
             start={{x: 0, y: 0}}
             end={{x: 1, y: 0}}
             className="flex-1"

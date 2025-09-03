@@ -45,7 +45,7 @@ const SideModal: React.FC<SideModalProps> = ({isOpen, onClose, children}) => {
               styles.dialogContainer,
               {transform: [{translateX: slideAnim}]},
             ]}>
-            <Pressable className="h-full p-8 bg-primary-700">
+            <Pressable className="h-full p-8 bg-suplementary-100">
               {children}
             </Pressable>
           </Animated.View>

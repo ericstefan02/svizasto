@@ -12,11 +12,15 @@ import Toast from 'react-native-toast-message';
 import {useLogin} from '../hooks/useLogin';
 import CustomText from '../components/common/CustomText';
 import UserEditForm from '../components/User/UserEditForm';
+import {useState} from 'react';
+import UserAddressesModal from '../components/User/UserAddressesModal';
 
 const UserProfile: React.FC = () => {
   const navigation = useCustomNavigation();
   const user = useUserStore(state => state.user);
   const {logoutLocally} = useLogin();
+
+  const [showAddressesModal, setShowAddressesModal] = useState(false);
 
   const deleteUser = async () => {
     try {
@@ -71,7 +75,7 @@ const UserProfile: React.FC = () => {
     {
       text: 'Adrese',
       onPress: () => {
-        navigation.navigate('UserAddressesScreen');
+        setShowAddressesModal(true);
       },
     },
     {
@@ -87,20 +91,28 @@ const UserProfile: React.FC = () => {
   ];
 
   return (
-    <SafeAreaView className="flex-1 bg-primary-700">
+    <SafeAreaView className="flex-1 bg-suplementary-100">
       <HeaderBasicBar screenName="Moj profil" />
-      <ScrollView showsVerticalScrollIndicator={false}>
-        <View className="gap-6 items-center px-4">
+      <ScrollView
+        className="bg-neutral-50 rounded-t-3xl"
+        showsVerticalScrollIndicator={false}>
+        <View className="gap-6 items-center px-6 pt-6 pb-4">
           <UserPicture user={user} disabled={true} size={108} />
           <UserSettingsSection title="Brzi linkovi" items={linkItems} />
           <View className="gap-4 w-full">
-            <CustomText className="text-xl font-medium text-neutral-50">
+            <CustomText className="text-xl font-medium text-suplementary-700">
               Upravljaj profilom
             </CustomText>
             <UserEditForm />
           </View>
         </View>
       </ScrollView>
+      <UserAddressesModal
+        isVisible={showAddressesModal}
+        onClose={() => {
+          setShowAddressesModal(false);
+        }}
+      />
     </SafeAreaView>
   );
 };

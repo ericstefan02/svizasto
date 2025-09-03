@@ -17,13 +17,13 @@ const CartShortcut: React.FC = () => {
       onPress={() => {
         navigation.navigate('Cart');
       }}
-      className="h-[72px] bg-primary-800 mt-auto w-full flex flex-row gap-3 justify-center items-center">
+      className="h-[72px] bg-suplementary-100 mt-auto w-full flex flex-row gap-3 justify-center items-center">
       <Ionicon
         size={28}
         name="bag-handle-outline"
-        color={colors.secondary_500}
+        color={colors.suplementary_500}
       />
-      <CustomText className="text-secondary-500 font-medium text-lg leading-tight">
+      <CustomText className="text-suplementary-500 font-medium text-lg leading-tight">
         Pregledajte korpu ({products.length})
       </CustomText>
     </Pressable>

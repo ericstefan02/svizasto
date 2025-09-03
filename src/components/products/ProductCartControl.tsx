@@ -12,6 +12,7 @@ interface ProductCartControlProps {
   vertical?: boolean;
   size?: cardSize;
   textVariant?: boolean;
+  theme?: 'light' | 'dark';
 }
 
 const ProductCartControl: React.FC<ProductCartControlProps> = ({
@@ -19,6 +20,7 @@ const ProductCartControl: React.FC<ProductCartControlProps> = ({
   vertical = false,
   size = 'lg',
   textVariant = false,
+  theme = 'dark',
 }) => {
   const products = useCartStore(state => state.products);
   const addProduct = useCartStore(state => state.addProduct);
@@ -72,14 +74,16 @@ const ProductCartControl: React.FC<ProductCartControlProps> = ({
     <View>
       {productCount ? (
         <View
-          className={`${
-            vertical ? 'flex-col' : 'flex-row'
-          } items-center bg-primary-800 rounded-full border border-secondary-500 ${
+          className={`${vertical ? 'flex-col' : 'flex-row'} items-center ${
+            theme === 'light' ? 'bg-suplementary-500' : 'bg-suplementary-900'
+          }  ${
+            size === 'lg' ? 'border-suplementary-700' : 'border-transparent'
+          } ${size === 'lg' ? 'rounded-full' : 'rounded-tl-xl'} ${
             dimensionsBySize[size].wrapper
           }`}>
           <Pressable hitSlop={6} onPress={() => removeProduct(product)}>
             <Ionicons
-              color={colors.secondary_500}
+              color={colors.highlight}
               name="close-outline"
               size={dimensionsBySize[size].iconsSize}
             />
@@ -90,7 +94,7 @@ const ProductCartControl: React.FC<ProductCartControlProps> = ({
             className={`${decreaseDisabled && 'opacity-50'}`}
             onPress={handleDecreaseQuantity}>
             <Ionicons
-              color={colors.secondary_500}
+              color={colors.highlight}
               name="remove-outline"
               size={dimensionsBySize[size].iconsSize}
             />
@@ -105,7 +109,7 @@ const ProductCartControl: React.FC<ProductCartControlProps> = ({
             className={`${increaseDisabled && 'opacity-50'}`}
             onPress={handleIncreaseQuantity}>
             <Ionicons
-              color={colors.secondary_500}
+              color={colors.highlight}
               name="add-outline"
               size={dimensionsBySize[size].iconsSize}
             />
@@ -114,17 +118,21 @@ const ProductCartControl: React.FC<ProductCartControlProps> = ({
       ) : (
         <Pressable
           className={`${dimensionsBySize[size].addButton.wrapper} ${
-            textVariant && 'px-4'
-          } flex-row gap-2 items-center justify-center border-secondary-500 rounded-full bg-primary-800`}
+            textVariant ? 'px-4' : 'px-2'
+          } flex-row gap-2 items-center justify-center  ${
+            size === 'lg' ? 'border-suplementary-700' : 'border-transparent'
+          } ${size === 'lg' ? 'rounded-full' : 'rounded-tl-xl'}  ${
+            theme === 'light' ? 'bg-suplementary-500' : 'bg-suplementary-900'
+          }`}
           onPress={handleAddProduct}>
           {textVariant && (
-            <CustomText className="text-secondary-500 font-medium leading-tight">
+            <CustomText className="text-highlight font-medium leading-tight">
               Dodaj u korpu
             </CustomText>
           )}
           <Ionicons
             name="add"
-            color={colors.secondary_500}
+            color={colors.highlight}
             size={dimensionsBySize[size].addButton.iconSize}
           />
         </Pressable>

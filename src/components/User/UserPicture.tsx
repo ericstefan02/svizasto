@@ -14,7 +14,7 @@ interface UserPictureProps {
 const UserPicture: React.FC<UserPictureProps> = ({
   user = null,
   size = 32,
-  textColor = colors.secondary_500,
+  textColor = colors.suplementary_100,
   disabled = false,
 }) => {
   const navigation = useCustomNavigation();
@@ -60,7 +60,7 @@ const UserPicture: React.FC<UserPictureProps> = ({
   return (
     <Pressable
       onPress={handlePicturePressed}
-      className="bg-primary-800 rounded-full border border-secondary-500 items-center justify-center"
+      className="bg-suplementary-500 rounded-full border border-suplementary-700 items-center justify-center"
       style={wrapperStyle}>
       <CustomText className="leading-tight" style={textStyle}>
         {createInitials()}

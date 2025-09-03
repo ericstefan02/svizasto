@@ -18,10 +18,10 @@ const Notifications: React.FC = () => {
       <View className="items-center justify-center gap-4">
         <Ionicons
           name="notifications-off-outline"
-          color={colors.secondary_500}
+          color={colors.suplementary_500}
           size={116}
         />
-        <CustomText className="text-neutral-50 text-center font-semibold text-3xl">
+        <CustomText className="text-suplementary-700 text-center font-semibold text-3xl">
           Nema notifikacija.
         </CustomText>
         <Button
@@ -40,17 +40,19 @@ const Notifications: React.FC = () => {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-primary-700">
+    <SafeAreaView className="flex-1 bg-suplementary-100">
       <HeaderBasicBar screenName="Notifikacije" />
-      <FlatList
-        data={notifications}
-        className="px-4 my-4"
-        keyExtractor={item => item.id.toString()}
-        showsVerticalScrollIndicator={false}
-        contentContainerClassName={notifications.length ? '' : 'my-auto'}
-        ListFooterComponent={renderListEmpty}
-        renderItem={renderNotificationItem}
-      />
+      <View className="flex-1 bg-neutral-50 rounded-t-3xl">
+        <FlatList
+          data={notifications}
+          className="px-4 my-4"
+          keyExtractor={item => item.id.toString()}
+          showsVerticalScrollIndicator={false}
+          contentContainerClassName={notifications.length ? '' : 'my-auto'}
+          ListFooterComponent={renderListEmpty}
+          renderItem={renderNotificationItem}
+        />
+      </View>
     </SafeAreaView>
   );
 };

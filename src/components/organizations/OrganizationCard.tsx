@@ -8,9 +8,9 @@ interface OrganizationCardProps {
 
 const OrganizationCard: React.FC<OrganizationCardProps> = ({organization}) => {
   return (
-    <View className="rounded-lg bg-primary-800 h-full px-10 items-center justify-center border border-secondary-500 gap-4">
+    <View className="rounded-lg bg-neutral-100 h-full px-10 items-center justify-center border border-suplementary-200 gap-4">
       <Image source={{uri: organization.picture}} style={styles.imageSyle} />
-      <CustomText className="text-2xl font-bold text-neutral-50">
+      <CustomText className="text-2xl font-bold text-suplementary-500">
         {organization.name}
       </CustomText>
     </View>

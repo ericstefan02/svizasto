@@ -33,7 +33,7 @@ const CartProductCard: React.FC<CartProductCardProps> = ({
   return (
     <Pressable
       onPress={handleProductPressed}
-      className={`${wrapperClassName} p-4 bg-primary-800 rounded-md gap-4 border border-primary-600/80`}>
+      className={`${wrapperClassName} p-4 bg-neutral-100 rounded-md gap-4`}>
       <View className="flex-row gap-4 items-start">
         <Image
           source={{uri: product.picture}}
@@ -41,26 +41,26 @@ const CartProductCard: React.FC<CartProductCardProps> = ({
           className="rounded-md"
         />
         <View className="flex-1 gap-1">
-          <CustomText className="font-bold text-lg text-neutral-50">
+          <CustomText className="font-bold text-lg text-suplementary-500">
             {product.name}
           </CustomText>
-          <CustomText className="text-sm font-medium text-neutral-50">
+          <CustomText className="text-sm font-medium text-suplementary-500">
             {product.supplier.name}
           </CustomText>
-          <CustomText className="text-neutral-50 font-bold">
+          <CustomText className="text-suplementary-500 font-bold">
             {product.price} RSD / {product.unit}
           </CustomText>
         </View>
       </View>
       <View className="flex-row items-center justify-between">
-        <CustomText className="text-lg font-bold text-neutral-50">
+        <CustomText className="text-lg font-bold text-suplementary-500">
           Cena artikala:{' '}
-          <CustomText className="text-secondary-500">
+          <CustomText className="text-suplementary-700">
             {productPriceInCart}
           </CustomText>{' '}
           RSD
         </CustomText>
-        <ProductCartControl product={product} size="sm" />
+        <ProductCartControl product={product} size="sm" theme="light" />
       </View>
     </Pressable>
   );

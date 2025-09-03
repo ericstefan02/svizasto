@@ -113,19 +113,19 @@ const Register: React.FC = () => {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-primary-700">
+    <SafeAreaView className="flex-1 bg-neutral-50">
       <ScrollView className="px-4 py-4" contentContainerStyle={{flexGrow: 1}}>
         <View className="items-center justify-center grow max-w-[320px] mx-auto w-full gap-6">
           <Image
-            source={require('../assets/img/foodAppLogo.png')}
-            style={{width: 100, height: 100}}
+            source={require('../assets/img/logoTextVertical.png')}
+            style={{width: 200, height: 195}}
             resizeMode="contain"
           />
 
-          <CustomText className="text-3xl font-bold leading-tight text-neutral-50">
+          <CustomText className="text-3xl font-bold leading-tight text-suplementary-700">
             Registruj se
           </CustomText>
-          <CustomText className="font-medium text-neutral-50 leading-tight">
+          <CustomText className="font-medium text-suplementary-700 leading-tight">
             Kreiraj nalog i počni sa uštedom
           </CustomText>
           <CustomSelectModal
@@ -214,14 +214,14 @@ const Register: React.FC = () => {
                   : {}
               }
               trackColor={{
-                false: colors.neutral_300,
-                true: colors.secondary_500,
+                false: colors.suplementary_200,
+                true: colors.suplementary_600,
               }}
-              thumbColor={colors.secondary_500}
+              thumbColor={colors.suplementary_500}
               value={readPrivacyPolicy}
               onValueChange={() => setReadPrivacyPolicy(!readPrivacyPolicy)}
             />
-            <CustomText className="text-neutral-50 text-sm flex-1 font-medium">
+            <CustomText className="text-suplementary-700 text-sm flex-1 font-medium">
               Pročitao sam politiku privatnosti i slažem se da se moji podaci o
               ličnosti obrađuju u skladu sa njom
             </CustomText>
@@ -237,7 +237,7 @@ const Register: React.FC = () => {
             onPress={() => formik.handleSubmit()}
           />
           <View className="flex-row items-center">
-            <CustomText className="text-neutral-50 font-medium">
+            <CustomText className="text-suplementary-700 font-medium leading-tight">
               Već imate nalog?
             </CustomText>
             <Button
@@ -248,17 +248,17 @@ const Register: React.FC = () => {
               }}
             />
           </View>
-          <View className="w-full h-px bg-secondary-500" />
+          <View className="w-full h-px bg-suplementary-500" />
           <Pressable
             className="flex-row items-center gap-3 mb-8"
             onPress={() => navigation.navigate('Home')}>
-            <CustomText className="font-medium text-neutral-50">
+            <CustomText className="font-medium text-text-suplementary-700">
               Ili pregledajte aplikaciju kao gost
             </CustomText>
             <Ionicon
               name="log-in-outline"
               size={24}
-              color={colors.secondary_500}
+              color={colors.suplementary_500}
             />
           </Pressable>
         </View>

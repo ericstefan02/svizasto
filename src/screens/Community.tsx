@@ -17,27 +17,30 @@ const Community: React.FC = () => {
   );
 
   return (
-    <SafeAreaView className="flex-1 bg-primary-700">
+    <SafeAreaView className="flex-1 bg-suplementary-100">
       <HeaderBar />
-      <ScrollView showsVerticalScrollIndicator={false}>
-        <View className="gap-4">
+      <ScrollView
+        className="bg-neutral-50 rounded-t-3xl"
+        showsVerticalScrollIndicator={false}>
+        <View className="gap-4 pt-6">
           <Image
-            source={require('../assets/img/foodAppLogo.png')}
-            style={{height: 100, width: 100}}
-            className="mx-auto"
+            source={require('../assets/img/logoTextHorizontal.png')}
+            style={{height: 110, width: '100%'}}
+            resizeMode="contain"
+            className="mx-auto my-4"
           />
           <TitleText
             text="Ko smo mi?"
-            className="px-4"
-            textClassName="text-lg text-secondary-500"
+            className="px-6"
+            textClassName="text-lg text-suplementary-500"
           />
-          <CustomText className="font-medium text-neutral-50 px-4 text-lg">
+          <CustomText className="font-medium text-suplementary-700 px-6 text-lg">
             U svetu promenljivih cena, mi verujemo u{' '}
             <CustomText className="font-bold">
               zajedništvo i podršku.
             </CustomText>
           </CustomText>
-          <CustomText className="px-4 font-medium text-neutral-50 text-lg">
+          <CustomText className="px-6 font-medium text-suplementary-700 text-lg">
             Nismo samo dostava hrane. Mi smo vaš{' '}
             <CustomText className="font-bold">saveznik u kuhinji</CustomText> ,
             produžena ruka vašeg sindikata i udruženja. Naša misija je da vam
@@ -46,7 +49,7 @@ const Community: React.FC = () => {
             Verujemo da zarada ne treba da stoji između vas i tanjira punog
             ukusa.
           </CustomText>
-          <CustomText className="px-4 font-medium text-neutral-50 text-lg">
+          <CustomText className="px-6 font-medium text-suplementary-700 text-lg">
             <CustomText className="font-bold">
               Mi smo vaši, baš kao što ste vi naši.
             </CustomText>{' '}
@@ -54,7 +57,7 @@ const Community: React.FC = () => {
             Svaki zalogaj kroz našu aplikaciju jača zajednicu i podržava domaće
             proizvođače.
           </CustomText>
-          <CustomText className="px-4 font-medium text-neutral-50 text-lg">
+          <CustomText className="px-6 font-medium text-suplementary-700 text-lg">
             Pridružite nam se za stolom. Jer,{' '}
             <CustomText className="font-bold">
               {' '}
@@ -63,14 +66,14 @@ const Community: React.FC = () => {
           </CustomText>
           <TitleText
             text="Članovi zajednice"
-            className="px-4 mt-2"
-            textClassName="text-lg text-secondary-500"
+            className="px-6 mt-2"
+            textClassName="text-lg text-suplementary-500"
           />
           <OrganizationsCarousel organizations={organizations} />
           <TitleText
             text="Dobavljači saradnici"
-            className="px-4"
-            textClassName="text-lg text-secondary-500"
+            className="px-6"
+            textClassName="text-lg text-suplementary-500"
           />
           <ManufacturersCarousel manufacturers={premiumManufacturers} />
         </View>

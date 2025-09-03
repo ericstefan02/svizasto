@@ -96,7 +96,11 @@ const HeaderBar = () => {
         onPress={() => {
           setIsSideModalOpen(true);
         }}>
-        <Ionicons name="menu-outline" size={24} color={colors.secondary_500} />
+        <Ionicons
+          name="menu-outline"
+          size={24}
+          color={colors.suplementary_500}
+        />
       </Pressable>
       <View className="flex-row items-center ml-auto gap-4">
         <Pressable
@@ -106,7 +110,7 @@ const HeaderBar = () => {
           <Ionicons
             name="notifications-outline"
             size={24}
-            color={colors.secondary_500}
+            color={colors.suplementary_500}
           />
         </Pressable>
         <Pressable
@@ -117,11 +121,11 @@ const HeaderBar = () => {
           <Ionicons
             name="cart-outline"
             size={24}
-            color={colors.secondary_500}
+            color={colors.suplementary_500}
           />
           {!!productsInCart && (
-            <View className="absolute bg-secondary-500  -top-1 -right-2 items-center justify-center rounded-full h-[18px] w-[18px]">
-              <CustomText className="text-primary-700 font-bold text-xs">
+            <View className="absolute bg-suplementary-500  -top-1 -right-2 items-center justify-center rounded-full h-[18px] w-[18px]">
+              <CustomText className="text-suplementary-100 leading-tight font-bold text-xs">
                 {productsCount()}
               </CustomText>
             </View>
@@ -140,7 +144,7 @@ const HeaderBar = () => {
           />
 
           <React.Fragment>
-            <View className="h-px w-full bg-primary-600" />
+            <View className="h-px w-full bg-suplementary-200" />
             <SideMenuSection title="Moj profil" items={userMenuItems} />
           </React.Fragment>
         </View>

@@ -24,8 +24,8 @@ const SideMenuSection: React.FC<SideMenuSectionProps> = ({
           <Pressable onPress={onClose}>
             <Ionicons
               name="close-outline"
-              size={16}
-              color={colors.neutral_50}
+              size={20}
+              color={colors.suplementary_500}
             />
           </Pressable>
         )}

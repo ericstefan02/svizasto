@@ -18,7 +18,7 @@ interface ButtonProps extends PressableProps {
 const Button: React.FC<ButtonProps> = ({
   type = 'filled',
   text = '',
-  textColor = 'text-secondary-500',
+  textColor = 'text-suplementary-500',
   isLoading = false,
   disabled = false,
   stretched = false,
@@ -29,12 +29,12 @@ const Button: React.FC<ButtonProps> = ({
 }) => {
   const classSyles = {
     filled: {
-      View: `bg-primary-800 ${rounded}`,
-      Text: `text-secondary-500 ${textSize}`,
+      View: `bg-suplementary-500 ${rounded}`,
+      Text: `text-neutral-50 ${textSize}`,
     },
     outlined: {
-      View: `bg-transparent ${rounded} border-[1.5px] border-secondary-500`,
-      Text: `text-secondary-500 ${textSize}`,
+      View: `bg-transparent ${rounded} border-[1.5px] border-suplementary-500`,
+      Text: `text-suplementary-500 ${textSize}`,
     },
     text: {
       View: '',
@@ -53,7 +53,11 @@ const Button: React.FC<ButtonProps> = ({
         } ${disabled ? 'opacity-50' : ''}`}
         disabled={disabled}>
         {isLoading ? (
-          <ActivityIndicator color={colors.secondary_500} />
+          <ActivityIndicator
+            color={
+              type === 'outlined' ? colors.suplementary_500 : colors.neutral_50
+            }
+          />
         ) : (
           <CustomText
             className={`font-bold leading-tight ${classSyles[type].Text}`}>

@@ -4,7 +4,7 @@ import BottomNavigationBar from '../components/layout/BottomNavigationBar';
 
 const Offers: React.FC = () => {
   return (
-    <SafeAreaView className="flex-1 bg-primary-700">
+    <SafeAreaView className="flex-1 bg-suplementary-100">
       <HeaderBar />
       <BottomNavigationBar activeTab="Offers" />
     </SafeAreaView>

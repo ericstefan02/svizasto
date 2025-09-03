@@ -23,29 +23,29 @@ const SearchProductCard: React.FC<SearchProductCardProps> = ({
       onPress={() => {
         navigation.navigate('SingleProduct', {product});
       }}
-      className={`${holderClassName} flex-row rounded-md border border-primary-600/80 relative`}>
+      className={`${holderClassName} flex-row rounded-md relative`}>
       <Image
         source={{uri: product.picture}}
         style={{width: 110, height: '100%', minHeight: 100}}
         className="rounded-l-md"
       />
-      <View className="bg-primary-800 flex-1 rounded-r-md p-4">
-        <CustomText className="text-neutral-50 text-lg font-bold ">
+      <View className="bg-neutral-100 flex-1 rounded-r-md p-4 gap-1.5">
+        <CustomText className="text-suplementary-700 leading-tight text-lg font-bold ">
           {product.name}
         </CustomText>
-        <CustomText className="text-neutral-50 text-sm font-medium my-1">
+        <CustomText className="text-suplementary-700 text-sm font-medium leading-tight">
           {product.supplier.name}
         </CustomText>
         <View>
-          <CustomText className="text-neutral-50 text-sm">
+          <CustomText className="text-suplementary-700 text-sm leading-tight">
             {product.weight} {product.unit}
           </CustomText>
         </View>
-        <View className="mt-auto flex-row items-center gap-1">
-          <CustomText className="text-2xl text-secondary-500 font-semibold">
+        <View className="mt-auto flex-row items-end gap-1">
+          <CustomText className="text-2xl text-suplementary-500 font-semibold leading-none">
             {product.price}
           </CustomText>
-          <CustomText className="text-neutral-50 font-medium text-sm mt-1.5">
+          <CustomText className="text-suplementary-500 font-medium text-sm leading-tight">
             RSD
           </CustomText>
         </View>
@@ -59,8 +59,8 @@ const SearchProductCard: React.FC<SearchProductCardProps> = ({
           />
         )}
       </View>
-      <View className="absolute right-4 bottom-4">
-        <ProductCartControl product={product} size="sm" />
+      <View className="absolute right-0 bottom-0">
+        <ProductCartControl product={product} size="sm" theme="light" />
       </View>
     </Pressable>
   );

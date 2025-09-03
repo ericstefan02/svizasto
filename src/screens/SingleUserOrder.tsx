@@ -3,7 +3,7 @@ import {useCustomRoute} from '../hooks/useCustomRoute';
 import HeaderBasicBar from '../components/layout/HeaderBasicBar';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 
-import {ActivityIndicator, Pressable, ScrollView, View} from 'react-native';
+import {ScrollView, View} from 'react-native';
 import {formatDateEUtime, formatUserAddress} from '../utils';
 import {useState} from 'react';
 import {colors} from '../configs/colors';
@@ -12,6 +12,7 @@ import useCartStore from '../stores/useCartStore';
 import {useCustomNavigation} from '../hooks/useCustomNavigation';
 import OrderItem from '../components/orders/OrderItem';
 import CustomText from '../components/common/CustomText';
+import Button from '../components/common/Button';
 
 const SingleUserOrder: React.FC = () => {
   const route = useCustomRoute<'SingleUserOrder'>();
@@ -81,84 +82,82 @@ const SingleUserOrder: React.FC = () => {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-primary-700">
+    <SafeAreaView className="flex-1 bg-suplementary-100">
       <HeaderBasicBar
         screenName={`Porudžbina - ${formatDateEUtime(order.created_at)}`}
       />
-      <ScrollView className="px-4">
-        <View className="gap-6">
-          <CustomText className="text-neutral-50 text-xl font-bold">
+      <ScrollView className="px-4 bg-neutral-50 rounded-3xl">
+        <View className="gap-6 pt-6">
+          <CustomText className="text-suplementary-700 text-xl font-bold">
             {formatDateEUtime(order.created_at)}
           </CustomText>
           <View className="gap-4">
-            <CustomText className="text-neutral-50 text-lg font-bold leading-tight">
+            <CustomText className="text-suplementary-700 text-lg font-bold leading-tight">
               Adresa
             </CustomText>
             <View className="flex-row items-center gap-3">
               <Ionicons
                 name="location-outline"
-                color={colors.neutral_50}
+                color={colors.suplementary_700}
                 size={20}
               />
-              <CustomText className="text-neutral-50 leading-tight">
+              <CustomText className="text-suplementary-700 leading-tight">
                 {formatUserAddress(order.address)}
               </CustomText>
             </View>
           </View>
           <View className="gap-4">
-            <CustomText className="text-neutral-50 text-lg font-bold leading-tight">
+            <CustomText className="text-suplementary-700 text-lg font-bold leading-tight">
               Status
             </CustomText>
             <View className="flex-row items-center gap-3">
               <Ionicons
                 name={iconByStatus[order.status]}
-                color={colors.neutral_50}
+                color={colors.suplementary_700}
                 size={20}
               />
-              <CustomText className="text-neutral-50 leading-tight">
+              <CustomText className="text-suplementary-700 leading-tight">
                 {textByStatus[order.status]}
               </CustomText>
-              <CustomText className="text-neutral-50 leading-tight">
+              <CustomText className="text-suplementary-700 leading-tight">
                 {' '}
                 {formatDateEUtime(dateByStatus[order.status])}
               </CustomText>
             </View>
           </View>
           <View className="gap-4">
-            <CustomText className="text-neutral-50 text-lg font-bold leading-tight">
+            <CustomText className="text-suplementary-700 text-lg font-bold leading-tight">
               Iznos
             </CustomText>
             <View className="flex-row items-center gap-3">
               <Ionicons
                 name="wallet-outline"
                 size={20}
-                color={colors.neutral_50}
+                color={colors.suplementary_700}
               />
-              <CustomText className="text-neutral-50 leading-tight">
+              <CustomText className="text-suplementary-700 font-medium leading-tight">
                 {' '}
                 {Number(order.totalPrice).toFixed(2)} RSD
               </CustomText>
             </View>
           </View>
-          <Pressable
+          <Button
+            text="Poruči ponovo"
+            textSize="text-lg"
+            rounded="rounded-md"
+            paddingVertical="py-5"
+            stretched={true}
+            isLoading={loading}
             onPress={refetchOrderItems}
-            className="items-center justify-center rounded-lg bg-secondary-500 py-3">
-            {loading ? (
-              <ActivityIndicator size={24} color={colors.neutral_950} />
-            ) : (
-              <CustomText className="font-bold text-lg">
-                Poruči ponovo
-              </CustomText>
-            )}
-          </Pressable>
-          <CustomText className="text-neutral-50 text-xl font-bold">
+          />
+          <CustomText className="text-suplementary-700 text-xl font-bold">
             Rezime porudžbine
           </CustomText>
           <View className="flex-row items-center justify-between">
-            <CustomText className="text-neutral-50 text-lg font-bold">
+            <CustomText className="text-suplementary-700 text-lg font-bold">
               Naručeni proizvodi
             </CustomText>
-            <CustomText className="text-neutral-50 text-lg font-bold">
+            <CustomText className="text-suplementary-500 text-lg font-bold">
               {order.itemsTotalPrice} RSD
             </CustomText>
           </View>
@@ -168,37 +167,37 @@ const SingleUserOrder: React.FC = () => {
             ))}
           </View>
           <View className="flex-row items-center justify-between">
-            <CustomText className="text-neutral-50 text-lg font-bold">
+            <CustomText className="text-suplementary-700 text-lg font-bold">
               Cena dostave
             </CustomText>
-            <CustomText className="text-neutral-50 text-lg font-bold">
+            <CustomText className="text-suplementary-500 text-lg font-bold">
               {order.deliveryTotalPrice} RSD
             </CustomText>
           </View>
-          <View className="h-px w-full bg-neutral-50/30" />
+          <View className="h-px w-full bg-suplementary-700/30" />
           <View className="flex-row items-center justify-between">
-            <CustomText className="text-neutral-50 text-lg font-bold">
+            <CustomText className="text-suplementary-700 text-lg font-bold">
               Ukupno u RSD ( sa PDV-om)
             </CustomText>
-            <CustomText className="text-neutral-50 text-lg font-bold">
+            <CustomText className="text-suplementary-500 text-lg font-bold">
               {order.totalPrice} RSD
             </CustomText>
           </View>
           <View className="h-px w-full bg-neutral-50/30" />
-          <CustomText className="text-neutral-50 text-xl font-bold">
+          <CustomText className="text-suplementary-700 text-xl font-bold">
             Informacije o porudžbini
           </CustomText>
           <View className="gap-2 mb-4">
-            <CustomText className="text-neutral-50">
+            <CustomText className="text-suplementary-700">
               Broj porudžbine: {order.orderNumber}
             </CustomText>
-            <CustomText className="text-neutral-50">
+            <CustomText className="text-suplementary-700">
               Vreme porudžbine: {formatDateEUtime(order.created_at)}
             </CustomText>
-            <CustomText className="text-neutral-50">
+            <CustomText className="text-suplementary-700">
               Način plaćanja: {textByPaymentType[order.paymentType]}
             </CustomText>
-            <CustomText className="text-neutral-50">
+            <CustomText className="text-suplementary-700">
               Status plaćanja: {textByPaymentStatus[order.paymentStatus]}
             </CustomText>
           </View>

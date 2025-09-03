@@ -18,30 +18,30 @@ const SingleProduct: React.FC = () => {
   const navigation = useCustomNavigation();
 
   return (
-    <SafeAreaView className="flex-1 bg-primary-700 relative">
+    <SafeAreaView className="flex-1 bg-suplementary-100 relative">
       <HeaderBasicBar screenName={product.name} />
-      <ScrollView className="px-6">
+      <ScrollView className="px-6 bg-neutral-50 pt-6 rounded-t-3xl">
         <Image
           source={{uri: product.picture}}
           style={{height: 320, width: 'auto'}}
           className="rounded-lg mt-2"
         />
         <View className="mt-4 gap-4">
-          <CustomText className="text-neutral-50 font-bold text-3xl">
+          <CustomText className="text-suplementary-700 font-bold text-3xl">
             {product.name}
           </CustomText>
-          <CustomText className="text-neutral-50 font-medium text-xl">
+          <CustomText className="text-suplementary-700 font-medium text-xl">
             {product.supplier.name}
           </CustomText>
-          <CustomText className="text-neutral-50 text-lg font-medium">
+          <CustomText className="text-suplementary-700 text-lg font-medium">
             {product.info}
           </CustomText>
           <View className="flex-row justify-between">
             <View className="flex-row gap-1.5 items-center">
-              <CustomText className="text-secondary-500 text-3xl font-bold">
+              <CustomText className="text-suplementary-500 text-3xl font-bold">
                 {product.price}
               </CustomText>
-              <CustomText className="text-neutral-50 mt-1 text-lg font-medium">
+              <CustomText className="text-suplementary-500 mt-1 text-lg font-medium">
                 RSD
               </CustomText>
             </View>
@@ -49,12 +49,12 @@ const SingleProduct: React.FC = () => {
               <ProductLabel label={product.supplier.level} fullBorder={true} />
             )}
           </View>
-          <CustomText className="text-neutral-50 font-medium">
+          <CustomText className="text-suplementary-700 font-medium">
             {product.weight} {product.unit}
           </CustomText>
         </View>
       </ScrollView>
-      <View className="h-[72px] bg-primary-800 mt-auto w-full flex flex-row gap-6 justify-center items-center">
+      <View className="h-[72px] bg-suplementary-100 mt-auto w-full flex flex-row gap-6 justify-center items-center">
         {!!products.length && (
           <Pressable
             className="flex-row items-center gap-2"
@@ -64,14 +64,18 @@ const SingleProduct: React.FC = () => {
             <Ionicon
               size={20}
               name="bag-handle-outline"
-              color={colors.secondary_500}
+              color={colors.suplementary_500}
             />
-            <CustomText className="text-secondary-500 font-medium leading-tight">
+            <CustomText className="text-suplementary-500 font-medium leading-tight">
               Moja korpa ({products.length})
             </CustomText>
           </Pressable>
         )}
-        <ProductCartControl textVariant={true} product={product} />
+        <ProductCartControl
+          textVariant={true}
+          product={product}
+          theme="light"
+        />
       </View>
     </SafeAreaView>
   );

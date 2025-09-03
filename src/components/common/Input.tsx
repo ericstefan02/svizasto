@@ -10,6 +10,7 @@ interface InputProps extends TextInputProps {
   appendIcon?: string;
   appendIconPress?: () => void;
   errorMessage?: string;
+  radius?: number;
 }
 
 const Input: React.FC<InputProps> = ({
@@ -26,6 +27,7 @@ const Input: React.FC<InputProps> = ({
   holderClassName = '',
   multiline = false,
   numberOfLines = 1,
+  radius = 4,
 }) => {
   const [isFocused, setIsFocused] = useState(false);
 
@@ -43,9 +45,9 @@ const Input: React.FC<InputProps> = ({
     if (errorMessage) {
       return colors.error_rose;
     } else if (isFocused) {
-      return colors.neutral_50;
+      return colors.suplementary_500;
     }
-    return colors.secondary_500;
+    return colors.suplementary_400;
   };
 
   const inputStyles = StyleSheet.create({
@@ -53,13 +55,14 @@ const Input: React.FC<InputProps> = ({
       fontFamily: 'Poppins',
       fontWeight: '500',
       fontSize: 16,
-      color: colors.neutral_50,
+      color: colors.suplementary_700,
       borderWidth: 1,
-      borderRadius: 4,
+      borderRadius: radius,
       paddingVertical: 14,
       paddingLeft: 24,
       paddingRight: appendIcon ? 38 : 24,
       borderColor: returnBorderColor(),
+      backgroundColor: colors.suplementary_100,
     },
     rigthIcon: {
       position: 'absolute',
@@ -83,15 +86,19 @@ const Input: React.FC<InputProps> = ({
           onFocus={handleFocus}
           style={inputStyles.input}
           placeholder={placeholder}
-          placeholderTextColor={colors.neutral_400}
-          cursorColor={colors.secondary_500}
+          placeholderTextColor={colors.suplementary_500}
+          cursorColor={colors.suplementary_800}
         />
         {appendIcon && (
           <Pressable
             hitSlop={8}
             onPress={appendIconPress}
             style={inputStyles.rigthIcon}>
-            <Ionicon color={colors.neutral_100} name={appendIcon} size={24} />
+            <Ionicon
+              color={colors.suplementary_500}
+              name={appendIcon}
+              size={24}
+            />
           </Pressable>
         )}
       </View>
