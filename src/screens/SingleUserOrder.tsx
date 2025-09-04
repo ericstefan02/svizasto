@@ -183,7 +183,7 @@ const SingleUserOrder: React.FC = () => {
               {order.totalPrice} RSD
             </CustomText>
           </View>
-          <View className="h-px w-full bg-neutral-50/30" />
+          <View className="h-px w-full bg-suplementary-700/30" />
           <CustomText className="text-suplementary-700 text-xl font-bold">
             Informacije o porudžbini
           </CustomText>

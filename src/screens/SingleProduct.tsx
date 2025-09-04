@@ -1,5 +1,4 @@
-/* eslint-disable react-native/no-inline-styles */
-import {Image, Pressable, ScrollView, View} from 'react-native';
+import {Dimensions, Image, Pressable, ScrollView, View} from 'react-native';
 import {useCustomRoute} from '../hooks/useCustomRoute';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import HeaderBasicBar from '../components/layout/HeaderBasicBar';
@@ -10,6 +9,7 @@ import Ionicon from 'react-native-vector-icons/Ionicons';
 import useCartStore from '../stores/useCartStore';
 import {colors} from '../configs/colors';
 import {useCustomNavigation} from '../hooks/useCustomNavigation';
+import {useEffect, useState} from 'react';
 
 const SingleProduct: React.FC = () => {
   const route = useCustomRoute<'SingleProduct'>();
@@ -17,14 +17,36 @@ const SingleProduct: React.FC = () => {
   const product = route.params.product;
   const navigation = useCustomNavigation();
 
+  const [imageHeight, setImageHeight] = useState(320);
+  const screenWidth = Dimensions.get('window').width;
+  const imageWidth = screenWidth * 0.8;
+
+  useEffect(() => {
+    if (product.picture) {
+      Image.getSize(
+        product.picture,
+        (width, height) => {
+          const calculatedHeight = (imageWidth / width) * height;
+          setImageHeight(calculatedHeight);
+        },
+        error => {
+          console.error("Couldn't get image size: ", error);
+        },
+      );
+    }
+  }, [product.picture, imageWidth]);
+
   return (
     <SafeAreaView className="flex-1 bg-suplementary-100 relative">
       <HeaderBasicBar screenName={product.name} />
       <ScrollView className="px-6 bg-neutral-50 pt-6 rounded-t-3xl">
         <Image
           source={{uri: product.picture}}
-          style={{height: 320, width: 'auto'}}
-          className="rounded-lg mt-2"
+          style={{
+            width: imageWidth,
+            height: imageHeight,
+          }}
+          className="rounded-lg mx-auto"
         />
         <View className="mt-4 gap-4">
           <CustomText className="text-suplementary-700 font-bold text-3xl">

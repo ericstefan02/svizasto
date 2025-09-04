@@ -349,14 +349,18 @@ const Cart: React.FC = () => {
           ListEmptyComponent={renderListEmpty}
         />
         {!!products.length && (
-          <View className="mt-auto w-full h-[72px] bg-suplementary-100 flex-row items-center justify-around">
+          <View className="mt-auto w-full h-[72px] bg-suplementary-100 flex-row items-center justify-between px-12">
             <View>
               <CustomText className="text-suplementary-700 font-semibold text-sm">
                 Ukupna cena:
               </CustomText>
-              <CustomText className="text-suplementary-500 font-black text-3xl">
-                {fullPrice} RSD
-              </CustomText>
+              {loadingDeliveryPlan && !deliveryPlan ? (
+                <ActivityIndicator size={32} color={colors.suplementary_500} />
+              ) : (
+                <CustomText className="text-suplementary-500 font-black text-3xl">
+                  {fullPrice} RSD
+                </CustomText>
+              )}
             </View>
             <Button
               text="Poruči"

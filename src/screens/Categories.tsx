@@ -13,7 +13,7 @@ const Categories: React.FC = () => {
   const allProductsCategory: Category = {
     id: 0,
     name: 'Svi proizvodi',
-    picture: 'bla',
+    picture: '',
     parentCategory: null,
     childCategories: [],
   };
