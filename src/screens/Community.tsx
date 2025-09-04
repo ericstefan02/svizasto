@@ -30,39 +30,37 @@ const Community: React.FC = () => {
             className="mx-auto my-4"
           />
           <TitleText
-            text="Ko smo mi?"
+            text="Dobro došli!"
             className="px-6"
             textClassName="text-lg text-suplementary-500"
           />
           <CustomText className="font-medium text-suplementary-700 px-6 text-lg">
-            U svetu promenljivih cena, mi verujemo u{' '}
+            Ovde hrana ima smisao. Kupujete direktno od onih koji je stvaraju -{' '}
             <CustomText className="font-bold">
-              zajedništvo i podršku.
+              bez marže i posrednika
+            </CustomText>
+            . Plaćate manje, jedete bolje i podržavate pravu stvar. Ovo je više
+            od kupovine.{'\n'}
+            <CustomText className="font-bold">
+              Ovo je Jedni za druge - Hrana za sve.
             </CustomText>
           </CustomText>
+          <TitleText
+            text="Ko smo mi?"
+            className="px-6"
+            textClassName="text-lg text-suplementary-500"
+          />
           <CustomText className="px-6 font-medium text-suplementary-700 text-lg">
-            Nismo samo dostava hrane. Mi smo vaš{' '}
-            <CustomText className="font-bold">saveznik u kuhinji</CustomText> ,
-            produžena ruka vašeg sindikata i udruženja. Naša misija je da vam
-            donesemo kvalitetne obroke,{' '}
-            <CustomText className="font-bold"> bez marže na hranu</CustomText> .
-            Verujemo da zarada ne treba da stoji između vas i tanjira punog
-            ukusa.
-          </CustomText>
-          <CustomText className="px-6 font-medium text-suplementary-700 text-lg">
+            Mi smo <CustomText className="font-bold">Svi Za Sto</CustomText> -
+            zajednica koja veruje da kvalitetna hrana treba da bude dostupna
+            svima. Naš projekat{' '}
             <CustomText className="font-bold">
-              Mi smo vaši, baš kao što ste vi naši.
+              „Jedni za druge - Hrana za sve“
             </CustomText>{' '}
-            Izgrađeni smo na poverenju i želji da vam olakšamo svakodnevicu.
-            Svaki zalogaj kroz našu aplikaciju jača zajednicu i podržava domaće
-            proizvođače.
-          </CustomText>
-          <CustomText className="px-6 font-medium text-suplementary-700 text-lg">
-            Pridružite nam se za stolom. Jer,{' '}
-            <CustomText className="font-bold">
-              {' '}
-              jedni za druge, hrana za sve!
-            </CustomText>
+            povezuje ljude, smanjuje troškove i omogućava kupovinu domaće hrane
+            po realnim cenama. Naša aplikacija je jednostavan način da kupujete
+            pametno i sa svrhom - uz zdraviju ishranu, jaču zajednicu i
+            solidarnost za sve nas.
           </CustomText>
           <TitleText
             text="Članovi zajednice"

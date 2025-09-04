@@ -4,6 +4,7 @@ import useCartStore from '../../stores/useCartStore';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {colors} from '../../configs/colors.js';
 import CustomText from '../common/CustomText';
+import Toast from 'react-native-toast-message';
 
 type cardSize = 'sm' | 'lg';
 
@@ -49,6 +50,11 @@ const ProductCartControl: React.FC<ProductCartControlProps> = ({
 
   const handleIncreaseQuantity = () => {
     if (increaseDisabled) {
+      Toast.show({
+        text1: 'Obaveštenje',
+        text2: `Količina ovog proizvoda je ograničena po porudžbini i iznosi ${product.maxPerOrderQuantity}`,
+        type: 'info',
+      });
       return;
     }
     if (productCount) {
