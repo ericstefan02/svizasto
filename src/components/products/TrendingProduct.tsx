@@ -7,7 +7,7 @@ interface TrendingProductProps {
 
 const TrendingProduct: React.FC<TrendingProductProps> = ({product}) => {
   return (
-    <View className="border border-secondary-500 rounded-lg h-full "></View>
+    <View className="border border-suplementary-500 rounded-lg h-full "></View>
   );
 };
 

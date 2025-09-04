@@ -138,7 +138,7 @@ const UserSavings: React.FC = () => {
   };
 
   const renderHeader = () => {
-    if (loadingSavings) {
+    if (loadingSavings || !userSavings.length) {
       return null;
     }
     return (
