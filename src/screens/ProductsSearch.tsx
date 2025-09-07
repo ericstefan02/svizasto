@@ -13,6 +13,7 @@ import {colors} from '../configs/colors';
 import usePagination from '../hooks/usePagination';
 import CartShortcut from '../components/products/CartShortcut';
 import Tabs from '../components/common/HorizontalTabs';
+import useManufacturersStore from '../stores/useManufacturersStore';
 
 const LIMIT = 15;
 const SEARCH_DELAY = 300;
@@ -20,6 +21,7 @@ const SEARCH_DELAY = 300;
 const ProductsSearch: React.FC = () => {
   const route = useCustomRoute<'ProductsSearch'>();
   const category = route.params?.category;
+  const supplierId = route.params?.manufacturerId;
 
   const [categoryId, setCategoryId] = useState(
     category?.id === 0 ? undefined : category?.id,
@@ -31,6 +33,10 @@ const ProductsSearch: React.FC = () => {
     }
     return undefined;
   }, [category]);
+
+  const premiumManufacturers = useManufacturersStore(
+    state => state.premiumManufacturers,
+  );
 
   const allCategories = useMemo(() => {
     return [
@@ -83,6 +89,7 @@ const ProductsSearch: React.FC = () => {
           LIMIT,
           debouncedSearch,
           categoryId,
+          supplierId,
         );
         if (page === 1) {
           setProducts(response.items);
@@ -97,11 +104,24 @@ const ProductsSearch: React.FC = () => {
       }
     };
     fetchItems();
-  }, [page, debouncedSearch, categoryId, setLoading, setTotal]);
+  }, [page, debouncedSearch, categoryId, supplierId, setLoading, setTotal]);
+
+  const returnScreenName = () => {
+    if (category) {
+      return category.name;
+    }
+    if (supplierId) {
+      const manufacturer = premiumManufacturers.find(m => m.id === supplierId);
+      if (manufacturer) {
+        return `Svi proizvodi - ${manufacturer.name}`;
+      }
+    }
+    return 'Svi proizvodi';
+  };
 
   return (
     <SafeAreaView className="flex-1 bg-suplementary-100 relative">
-      <HeaderBasicBar screenName={category?.name || 'Svi proizvodi'} />
+      <HeaderBasicBar screenName={returnScreenName()} />
       <View className="flex-1 bg-neutral-50 pt-6 rounded-t-3xl">
         <Input
           value={search}

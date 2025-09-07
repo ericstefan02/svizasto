@@ -1,5 +1,5 @@
 import apiClient from '../api';
-import {CreateOrder, Order} from '../interfaces';
+import {CreateOrder, Order, TrendingProduct} from '../interfaces';
 
 const createAnOrder = async (body: CreateOrder): Promise<Order> => {
   const response = await apiClient.post<Order>('order', body);
@@ -20,7 +20,13 @@ const getOrdersWithPagination = async (
   return response.data;
 };
 
+const getTrendingProducts = async (): Promise<TrendingProduct[]> => {
+  const response = await apiClient.get<TrendingProduct[]>('order/top-items');
+  return response.data;
+};
+
 export default {
   createAnOrder,
   getOrdersWithPagination,
+  getTrendingProducts,
 };

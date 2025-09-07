@@ -6,6 +6,7 @@ const getProductsWithPagination = async (
   limit: number,
   name?: string,
   categoryId?: number,
+  supplierId?: number,
 ): Promise<{items: Product[]; total: number}> => {
   const response = await apiClient.get<{items: Product[]; total: number}>(
     'item',
@@ -15,6 +16,7 @@ const getProductsWithPagination = async (
         limit,
         name,
         categoryId,
+        supplierId,
       },
     },
   );

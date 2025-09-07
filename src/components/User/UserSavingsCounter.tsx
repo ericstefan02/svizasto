@@ -45,7 +45,7 @@ const UserSavingsCounter: React.FC = () => {
   }, [navigation, user?.id]);
 
   return (
-    <View className="bg-suplementary-500 rounded-lg flex-row items-center justify-center py-6 border border-suplementary-500">
+    <View className="bg-suplementary-500 rounded-xl flex-row items-center justify-center py-6 border border-suplementary-500">
       <AnimatedNumbers
         animateToNumber={savings}
         animationDuration={2000}

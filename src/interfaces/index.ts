@@ -223,3 +223,24 @@ export interface DeliveryPlan {
   price: number;
   courier: Courier;
 }
+
+export type OfferEntityType = 'ITEM' | 'ORGANIZATION' | 'SUPPLIER' | 'COURIER';
+
+export type OfferType = 'SPECIAL' | 'DISCOUNT';
+
+export type OfferStatus = 'ACTIVE' | 'CLOSED';
+
+export interface Offer {
+  id: number;
+  picture: string;
+  type: OfferType;
+  status: OfferStatus;
+  entityType: OfferEntityType;
+  entityId: number;
+}
+
+export interface TrendingProduct {
+  id: number;
+  picture: string;
+  name: string;
+}

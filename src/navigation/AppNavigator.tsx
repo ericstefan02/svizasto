@@ -26,13 +26,18 @@ import SingleUserOrder from '../screens/SingleUserOrder';
 import AddressCreationScreen from '../screens/AddressCreationScreen';
 import useCommonStore from '../stores/useCommonStore';
 import UserSavings from '../screens/UserSavings';
+import offerServices from '../services/offerServices';
+import useOffersStore from '../stores/useOffersStore';
+import orderServices from '../services/orderServices';
+import useProductsStore from '../stores/useProductsStore';
+import productServices from '../services/productServices';
 
 export type RootStackParamList = {
   Home: undefined;
   Login: undefined;
   Register: undefined;
   Categories: undefined;
-  ProductsSearch: {category: Category} | undefined;
+  ProductsSearch: {category?: Category; manufacturerId?: number} | undefined;
   SingleProduct: {product: Product};
   Cart: undefined;
   Community: undefined;
@@ -90,6 +95,29 @@ const AppNavigator = () => {
       }
     };
 
+    const getPremiumManufacturerOffers = async () => {
+      try {
+        const response = await offerServices.getOffersWithPagination(
+          'SUPPLIER',
+          'SPECIAL',
+        );
+        useOffersStore.getState().setPremiumOffers(response.offers);
+      } catch (err) {
+        console.log('Error while fetching premium offers');
+      }
+    };
+
+    const fetchTrendingProducts = async () => {
+      try {
+        const response = await orderServices.getTrendingProducts();
+        const ids = response.map(i => i.id);
+        const wholeProducts = await productServices.getLiveProductsByIds(ids);
+        useProductsStore.getState().setTrendingProducts(wholeProducts);
+      } catch (err) {
+        console.log('Error while fetching trending products');
+      }
+    };
+
     // Fetch data required across whole app
 
     const fetchData = async () => {
@@ -97,6 +125,8 @@ const AppNavigator = () => {
         getAllOrganizations(),
         getPlatinumManufacturers(),
         getParentCategories(),
+        getPremiumManufacturerOffers(),
+        fetchTrendingProducts(),
       ];
       await Promise.all(calls);
       setShowBootSplashScreen(true);

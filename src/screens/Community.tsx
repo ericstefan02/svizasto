@@ -32,7 +32,7 @@ const Community: React.FC = () => {
           <TitleText
             text="Dobro došli!"
             className="px-6"
-            textClassName="text-lg text-suplementary-500"
+            textClassName="text-lg text-suplementary-500 font-bold"
           />
           <CustomText className="font-medium text-suplementary-700 px-6 text-lg">
             Ovde hrana ima smisao. Kupujete direktno od onih koji je stvaraju -{' '}
@@ -48,7 +48,7 @@ const Community: React.FC = () => {
           <TitleText
             text="Ko smo mi?"
             className="px-6"
-            textClassName="text-lg text-suplementary-500"
+            textClassName="text-lg text-suplementary-500 font-bold"
           />
           <CustomText className="px-6 font-medium text-suplementary-700 text-lg">
             Mi smo <CustomText className="font-bold">Svi Za Sto</CustomText> -
@@ -65,13 +65,13 @@ const Community: React.FC = () => {
           <TitleText
             text="Članovi zajednice"
             className="px-6 mt-2"
-            textClassName="text-lg text-suplementary-500"
+            textClassName="text-lg text-suplementary-500 font-bold"
           />
           <OrganizationsCarousel organizations={organizations} />
           <TitleText
             text="Dobavljači saradnici"
             className="px-6"
-            textClassName="text-lg text-suplementary-500"
+            textClassName="text-lg text-suplementary-500 font-bold"
           />
           <ManufacturersCarousel manufacturers={premiumManufacturers} />
         </View>

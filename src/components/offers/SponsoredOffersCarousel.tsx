@@ -2,24 +2,32 @@ import {Dimensions, View} from 'react-native';
 import {useSharedValue} from 'react-native-reanimated';
 import Carousel from 'react-native-reanimated-carousel';
 import SponsoredOffer from './SponsoredOffer';
+import useOffersStore from '../../stores/useOffersStore';
+import {Offer} from '../../interfaces';
 
 const SponsoredOffersCarousel: React.FC = () => {
   const progress = useSharedValue<number>(0);
+  const premiumOffers = useOffersStore(state => state.premiumOffers);
 
-  //   TODO: dohvatanje ponuda
-  const offers = [1, 2, 3];
   const width = Dimensions.get('window').width;
 
-  const renderItem = ({item}: any) => {
+  const originalWidth = 1320;
+  const originalHeight = 540;
+  const bannerAspectRatio = originalHeight / originalWidth;
+
+  const calculatedHeight = width * bannerAspectRatio; // Ovde se dešava magija
+
+  const renderItem = ({item}: {item: Offer}) => {
     return <SponsoredOffer offer={item} />;
   };
 
   return (
-    <View>
+    <View className="-mb-3">
       <Carousel
-        autoPlayInterval={2000}
-        data={offers}
-        height={258}
+        autoPlayInterval={4500}
+        autoPlay={true}
+        data={premiumOffers}
+        height={calculatedHeight}
         loop={true}
         pagingEnabled={true}
         snapEnabled={true}
