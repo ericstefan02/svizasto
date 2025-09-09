@@ -107,7 +107,7 @@ const AppNavigator = () => {
       }
     };
 
-    const fetchTrendingProducts = async () => {
+    const getTrendingProducts = async () => {
       try {
         const response = await orderServices.getTrendingProducts();
         const ids = response.map(i => i.id);
@@ -126,7 +126,7 @@ const AppNavigator = () => {
         getPlatinumManufacturers(),
         getParentCategories(),
         getPremiumManufacturerOffers(),
-        fetchTrendingProducts(),
+        getTrendingProducts(),
       ];
       await Promise.all(calls);
       setShowBootSplashScreen(true);

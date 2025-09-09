@@ -244,3 +244,22 @@ export interface TrendingProduct {
   picture: string;
   name: string;
 }
+
+export type AppPlatform = 'ANDROID' | 'IOS';
+export interface AppVersionType {
+  id: number;
+  platform: AppPlatform;
+  minVersion: string;
+  storeUrl: string;
+  isMandatory: boolean;
+}
+
+export interface AppVersionBody {
+  latest: AppVersionType | null;
+  mandatory: AppVersionType | null;
+}
+
+export interface AppVersions {
+  ios: AppVersionBody;
+  android: AppVersionBody;
+}

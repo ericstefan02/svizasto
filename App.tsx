@@ -1,12 +1,12 @@
 import {SafeAreaProvider} from 'react-native-safe-area-context';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
-import AppNavigator from './src/navigation/AppNavigator';
 
 import './src/assets/style/global.css';
 import Toast from 'react-native-toast-message';
 import toastConfig from './src/components/common/ToastNotification';
 import AnimatedBootSplashScreen from './src/screens/AnimatedBootSplashScreen';
 import useCommonStore from './src/stores/useCommonStore';
+import AppVersionHandler from './src/components/appVersion/AppVersionHandler';
 
 const App = () => {
   const showBootSplashScreen = useCommonStore(
@@ -19,7 +19,7 @@ const App = () => {
   return (
     <GestureHandlerRootView>
       <SafeAreaProvider>
-        <AppNavigator />
+        <AppVersionHandler />
         {showBootSplashScreen && (
           <AnimatedBootSplashScreen
             onAnimationEnd={() => {
