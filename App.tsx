@@ -7,6 +7,7 @@ import toastConfig from './src/components/common/ToastNotification';
 import AnimatedBootSplashScreen from './src/screens/AnimatedBootSplashScreen';
 import useCommonStore from './src/stores/useCommonStore';
 import AppVersionHandler from './src/components/appVersion/AppVersionHandler';
+import NetworkErrorModal from './src/components/common/NetworkErrorModal';
 
 const App = () => {
   const showBootSplashScreen = useCommonStore(
@@ -20,6 +21,7 @@ const App = () => {
     <GestureHandlerRootView>
       <SafeAreaProvider>
         <AppVersionHandler />
+        <NetworkErrorModal />
         {showBootSplashScreen && (
           <AnimatedBootSplashScreen
             onAnimationEnd={() => {

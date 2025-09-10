@@ -2,8 +2,9 @@ import {useEffect} from 'react';
 import {useLogin} from '../hooks/useLogin';
 import apiClient from '.';
 import {StackActions, useNavigation} from '@react-navigation/native';
+import useCommonStore from '../stores/useCommonStore';
 
-const AxiosUnothorizedHandler = ({children}: {children?: React.ReactNode}) => {
+const AxiosErrorHandler = ({children}: {children?: React.ReactNode}) => {
   const {logoutLocally} = useLogin();
   const navigation = useNavigation();
 
@@ -12,6 +13,12 @@ const AxiosUnothorizedHandler = ({children}: {children?: React.ReactNode}) => {
       response => response,
       async error => {
         const {status} = error.response || {};
+
+        if (!error.response) {
+          // kada ne stigne response sa servera to u najvecem broju slucaja znaci da je greska vezana za mrezu
+          useCommonStore.getState().setShowNetworkErrorModal(true);
+          return Promise.reject(error);
+        }
 
         if (status === 401) {
           await logoutLocally();
@@ -32,4 +39,4 @@ const AxiosUnothorizedHandler = ({children}: {children?: React.ReactNode}) => {
   return children || null;
 };
 
-export default AxiosUnothorizedHandler;
+export default AxiosErrorHandler;

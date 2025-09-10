@@ -5,6 +5,8 @@ interface CommonStore {
   setShowBootSplashScreen: (val: boolean) => void;
   syncedCart: boolean;
   setSyncedCart: (val: boolean) => void;
+  showNetworkErrorModal: boolean;
+  setShowNetworkErrorModal: (val: boolean) => void;
 }
 
 const useCommonStore = create<CommonStore>(set => ({
@@ -12,6 +14,8 @@ const useCommonStore = create<CommonStore>(set => ({
   setShowBootSplashScreen: val => set({showBootSplashScreen: val}),
   syncedCart: false,
   setSyncedCart: val => set({syncedCart: val}),
+  showNetworkErrorModal: false,
+  setShowNetworkErrorModal: val => set({showNetworkErrorModal: val}),
 }));
 
 export default useCommonStore;

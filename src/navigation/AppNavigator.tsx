@@ -12,7 +12,7 @@ import Community from '../screens/Community';
 import Notifications from '../screens/Notifications';
 import UserProfile from '../screens/UserProfile';
 import Offers from '../screens/Offers';
-import AxiosUnothorizedHandler from '../api/AxiosUnauthorizedHandler';
+import AxiosErrorHandler from '../api/AxiosErrorHandler';
 import useUserStore from '../stores/useUserStore';
 import {useEffect} from 'react';
 import organizationServices from '../services/organizationServices';
@@ -137,7 +137,7 @@ const AppNavigator = () => {
 
   return (
     <NavigationContainer>
-      <AxiosUnothorizedHandler>
+      <AxiosErrorHandler>
         <Stack.Navigator
           initialRouteName="Home"
           screenOptions={{animation: 'ios_from_right'}}>
@@ -165,7 +165,7 @@ const AppNavigator = () => {
             <Stack.Screen name="UserSavings" component={UserSavings} />
           </Stack.Group>
         </Stack.Navigator>
-      </AxiosUnothorizedHandler>
+      </AxiosErrorHandler>
     </NavigationContainer>
   );
 };
