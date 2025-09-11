@@ -148,7 +148,7 @@ const Cart: React.FC = () => {
     }
 
     return (
-      <View className="my-4 gap-3">
+      <View className="my-4 gap-3 px-2">
         <CustomText className="text-lg font-medium text-suplementary-700">
           Pregled računa
         </CustomText>
@@ -354,7 +354,9 @@ const Cart: React.FC = () => {
               <CustomText className="text-suplementary-700 font-semibold text-sm">
                 Ukupna cena:
               </CustomText>
-              {loadingDeliveryPlan && !deliveryPlan ? (
+              {loadingDeliveryPlan &&
+              !deliveryPlan &&
+              !averageDeliveryPlanPrice ? (
                 <ActivityIndicator size={32} color={colors.suplementary_500} />
               ) : (
                 <CustomText className="text-suplementary-500 font-black text-3xl">

@@ -24,7 +24,8 @@ const HeaderBasicBar: React.FC<HeaderBasicBarProps> = ({screenName}) => {
     <View className="flex-row items-center w-full h-16 p-4 justify-between">
       <Pressable
         onPress={handleBackPress}
-        className="flex-row items-center gap-1 flex-1">
+        className="flex-row items-center gap-1 flex-1"
+        hitSlop={4}>
         <Ionicons
           name="arrow-back-outline"
           size={24}

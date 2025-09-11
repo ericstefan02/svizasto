@@ -27,9 +27,12 @@ const Categories: React.FC = () => {
         className="px-4 gap-4 bg-neutral-50 pt-6 rounded-t-3xl"
         showsVerticalScrollIndicator={false}>
         <TitleText text="Kategorije" />
-        <View className="my-4 gap-4 flex-row flex-1 basis-2 flex-wrap">
+        {/* Ovaj trik sa px i mx obavezno zapamtiti */}
+        <View className="mb-4 mt-2 pb-4 -mx-2 flex-row flex-1 flex-wrap">
           {allParentCategories.map(c => (
-            <CategoryCard category={c} key={c.id.toString()} />
+            <View className="basis-1/2 grow px-2 py-2" key={c.id.toString()}>
+              <CategoryCard category={c} />
+            </View>
           ))}
         </View>
       </ScrollView>

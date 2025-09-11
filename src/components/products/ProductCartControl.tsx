@@ -91,7 +91,7 @@ const ProductCartControl: React.FC<ProductCartControlProps> = ({
             theme === 'light' ? 'bg-suplementary-500' : 'bg-suplementary-900'
           }  ${
             size === 'lg' ? 'border-suplementary-700' : 'border-transparent'
-          } ${size === 'lg' ? 'rounded-full' : 'rounded-tl-xl'} ${
+          } ${size === 'lg' ? 'rounded-full' : 'rounded-tl-lg rounded-br-lg'} ${
             dimensionsBySize[size].wrapper
           }`}>
           <Pressable hitSlop={6} onPress={() => removeProduct(product)}>
@@ -132,7 +132,9 @@ const ProductCartControl: React.FC<ProductCartControlProps> = ({
             textVariant ? 'px-4' : 'px-2'
           } flex-row gap-2 items-center justify-center  ${
             size === 'lg' ? 'border-suplementary-700' : 'border-transparent'
-          } ${size === 'lg' ? 'rounded-full' : 'rounded-tl-xl'}  ${
+          } ${
+            size === 'lg' ? 'rounded-full' : 'rounded-tl-lg rounded-br-lg'
+          }  ${
             theme === 'light' ? 'bg-suplementary-500' : 'bg-suplementary-900'
           }`}
           onPress={handleAddProduct}>

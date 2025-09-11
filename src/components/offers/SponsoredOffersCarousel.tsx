@@ -12,7 +12,7 @@ const SponsoredOffersCarousel: React.FC = () => {
   const width = Dimensions.get('window').width;
 
   const originalWidth = 1320;
-  const originalHeight = 540;
+  const originalHeight = 650;
   const bannerAspectRatio = originalHeight / originalWidth;
 
   const calculatedHeight = width * bannerAspectRatio; // Ovde se dešava magija

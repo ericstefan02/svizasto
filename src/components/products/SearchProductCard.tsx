@@ -1,7 +1,6 @@
 /* eslint-disable react-native/no-inline-styles */
 import {Image, View} from 'react-native';
 import {Product} from '../../interfaces';
-import ProductLabel from './ProductLabel';
 import {Pressable} from 'react-native';
 import {useCustomNavigation} from '../../hooks/useCustomNavigation';
 import ProductCartControl from './ProductCartControl';
@@ -23,13 +22,15 @@ const SearchProductCard: React.FC<SearchProductCardProps> = ({
       onPress={() => {
         navigation.navigate('SingleProduct', {product});
       }}
-      className={`${holderClassName} flex-row rounded-md relative`}>
-      <Image
-        source={{uri: product.picture}}
-        style={{width: 110, height: '100%', minHeight: 100}}
-        className="rounded-l-md"
-      />
-      <View className="bg-neutral-100 flex-1 rounded-r-md p-4 gap-1.5">
+      className={`${holderClassName} flex-row rounded-lg relative bg-neutral-100`}>
+      <View className="px-1 py-1 h-28 w-28 items-center justify-center my-auto">
+        <Image
+          source={{uri: product.picture}}
+          style={{width: '100%', height: '100%', resizeMode: 'contain'}}
+          className="rounded-l-md my-auto"
+        />
+      </View>
+      <View className="flex-1 rounded-r-md p-4 gap-1.5">
         <CustomText className="text-suplementary-700 leading-tight text-lg font-bold ">
           {product.name}
         </CustomText>
@@ -41,16 +42,21 @@ const SearchProductCard: React.FC<SearchProductCardProps> = ({
             {product.weight} {product.unit}
           </CustomText>
         </View>
-        <View className="mt-auto flex-row items-end gap-1">
+        <View className="mt-auto gap-0.5">
           <CustomText className="text-2xl text-suplementary-500 font-semibold leading-none">
-            {product.price}
+            {product.price}{' '}
+            <CustomText className="text-suplementary-500 font-medium text-sm">
+              RSD
+            </CustomText>
           </CustomText>
-          <CustomText className="text-suplementary-500 font-medium text-sm leading-tight">
-            RSD
+
+          <CustomText className="text-sm text-suplementary-700 leading-tigth">
+            {product.marketPrice}{' '}
+            <CustomText className="text-xs">RSD</CustomText>
           </CustomText>
         </View>
       </View>
-      <View className="absolute left-0 top-0">
+      {/* <View className="absolute left-0 top-0">
         {product.supplier.level && (
           <ProductLabel
             label={product.supplier.level}
@@ -58,7 +64,7 @@ const SearchProductCard: React.FC<SearchProductCardProps> = ({
             fullBorder={true}
           />
         )}
-      </View>
+      </View> */}
       <View className="absolute right-0 bottom-0">
         <ProductCartControl product={product} size="sm" theme="light" />
       </View>

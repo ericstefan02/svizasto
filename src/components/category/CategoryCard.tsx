@@ -1,4 +1,4 @@
-import {Image, Pressable, StyleSheet} from 'react-native';
+import {Image, Pressable, StyleSheet, View} from 'react-native';
 import {Category} from '../../interfaces';
 import {useCustomNavigation} from '../../hooks/useCustomNavigation';
 import React from 'react';
@@ -18,7 +18,7 @@ const CategoryCard: React.FC<CategoryCardProps> = ({category}) => {
   return (
     <Pressable
       onPress={handleCategoryPressed}
-      className="bg-neutral-100 py-10 rounded-3xl items-center justify-center gap-[10px] border border-suplementary-500 min-w-[40%] grow">
+      className="bg-neutral-100 py-6 rounded-3xl items-center justify-center gap-2 border border-suplementary-500">
       <Image
         source={
           category.id !== 0
@@ -27,17 +27,20 @@ const CategoryCard: React.FC<CategoryCardProps> = ({category}) => {
         }
         style={style.cardImage}
       />
-      <CustomText className="text-suplementary-500 font-semibold text-xl">
-        {category.name}
-      </CustomText>
+      <View className="h-[50px] items-center justify-center">
+        <CustomText className="text-suplementary-500 font-semibold text-lg text-center px-4">
+          {category.name}
+        </CustomText>
+      </View>
     </Pressable>
   );
 };
 
 const style = StyleSheet.create({
   cardImage: {
-    height: 64,
-    width: 64,
+    height: 72,
+    resizeMode: 'contain',
+    width: 72,
   },
 });
 

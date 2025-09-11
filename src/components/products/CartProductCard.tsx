@@ -22,7 +22,7 @@ const CartProductCard: React.FC<CartProductCardProps> = ({
   const productInCart = products.find(p => p.id === product.id);
   const productPriceInCart = useMemo(() => {
     if (productInCart) {
-      return productInCart?.price * productInCart?.quantity;
+      return (productInCart?.price * productInCart?.quantity).toFixed(2);
     }
     return 0;
   }, [productInCart]);
@@ -33,7 +33,7 @@ const CartProductCard: React.FC<CartProductCardProps> = ({
   return (
     <Pressable
       onPress={handleProductPressed}
-      className={`${wrapperClassName} p-4 bg-neutral-100 rounded-md gap-4`}>
+      className={`${wrapperClassName} p-4 bg-neutral-100 rounded-lg gap-4 relative`}>
       <View className="flex-row gap-4 items-start">
         <Image
           source={{uri: product.picture}}
@@ -60,6 +60,8 @@ const CartProductCard: React.FC<CartProductCardProps> = ({
           </CustomText>{' '}
           RSD
         </CustomText>
+      </View>
+      <View className="absolute right-0 bottom-0">
         <ProductCartControl product={product} size="sm" theme="light" />
       </View>
     </Pressable>

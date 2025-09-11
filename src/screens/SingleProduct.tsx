@@ -2,7 +2,6 @@ import {Dimensions, Image, Pressable, ScrollView, View} from 'react-native';
 import {useCustomRoute} from '../hooks/useCustomRoute';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import HeaderBasicBar from '../components/layout/HeaderBasicBar';
-import ProductLabel from '../components/products/ProductLabel';
 import ProductCartControl from '../components/products/ProductCartControl';
 import CustomText from '../components/common/CustomText';
 import Ionicon from 'react-native-vector-icons/Ionicons';
@@ -10,6 +9,8 @@ import useCartStore from '../stores/useCartStore';
 import {colors} from '../configs/colors';
 import {useCustomNavigation} from '../hooks/useCustomNavigation';
 import {useEffect, useState} from 'react';
+import Button from '../components/common/Button';
+import CustomModal from '../components/common/CustomModal';
 
 const SingleProduct: React.FC = () => {
   const route = useCustomRoute<'SingleProduct'>();
@@ -17,6 +18,7 @@ const SingleProduct: React.FC = () => {
   const product = route.params.product;
   const navigation = useCustomNavigation();
 
+  const [showRetailPriceDialog, setShowRetailPriceDialog] = useState(false);
   const [imageHeight, setImageHeight] = useState(320);
   const screenWidth = Dimensions.get('window').width;
   const imageWidth = screenWidth * 0.8;
@@ -39,7 +41,9 @@ const SingleProduct: React.FC = () => {
   return (
     <SafeAreaView className="flex-1 bg-suplementary-100 relative">
       <HeaderBasicBar screenName={product.name} />
-      <ScrollView className="px-6 bg-neutral-50 pt-6 rounded-t-3xl">
+      <ScrollView
+        className="px-6 bg-neutral-50 pt-6 rounded-t-3xl"
+        showsVerticalScrollIndicator={false}>
         <Image
           source={{uri: product.picture}}
           style={{
@@ -48,31 +52,47 @@ const SingleProduct: React.FC = () => {
           }}
           className="rounded-lg mx-auto"
         />
-        <View className="mt-4 gap-4">
-          <CustomText className="text-suplementary-700 font-bold text-3xl">
+        <View className="mt-4 mb-10 gap-3">
+          <CustomText className="text-suplementary-700 font-bold text-3xl leading-tight">
             {product.name}
           </CustomText>
           <CustomText className="text-suplementary-700 font-medium text-xl">
             {product.supplier.name}
           </CustomText>
-          <CustomText className="text-suplementary-700 text-lg font-medium">
-            {product.info}
-          </CustomText>
-          <View className="flex-row justify-between">
-            <View className="flex-row gap-1.5 items-center">
-              <CustomText className="text-suplementary-500 text-3xl font-bold">
-                {product.price}
-              </CustomText>
-              <CustomText className="text-suplementary-500 mt-1 text-lg font-medium">
-                RSD
-              </CustomText>
-            </View>
-            {product.supplier.level && (
-              <ProductLabel label={product.supplier.level} fullBorder={true} />
-            )}
-          </View>
           <CustomText className="text-suplementary-700 font-medium">
             {product.weight} {product.unit}
+          </CustomText>
+          <View className="bg-suplementary-100 rounded-3xl gap-4 py-6">
+            <View className="justify-between items-center gap-2">
+              <CustomText className="leading-tight text-lg text-suplementary-700 font-medium">
+                Cena za članove
+              </CustomText>
+              <View className="px-5 py-2 bg-suplementary-500 rounded-full">
+                <CustomText className="text-neutral-50 text-3xl font-black leading-tight">
+                  {product.price}{' '}
+                  <CustomText className="text-neutral-50 text-lg font-medium">
+                    RSD
+                  </CustomText>
+                </CustomText>
+              </View>
+            </View>
+            <View className="items-center justify-between gap-2">
+              <CustomText className="text-2xl font-semibold text-suplementary-700">
+                <CustomText className="text-base">MP cena: </CustomText>
+                {product.marketPrice}{' '}
+                <CustomText className="text-base font-medium">RSD</CustomText>{' '}
+              </CustomText>
+              <Button
+                text="Šta je MP cena?"
+                type="outlined"
+                onPress={() => {
+                  setShowRetailPriceDialog(true);
+                }}
+              />
+            </View>
+          </View>
+          <CustomText className="text-suplementary-700 text-lg font-medium">
+            {product.info}
           </CustomText>
         </View>
       </ScrollView>
@@ -99,6 +119,20 @@ const SingleProduct: React.FC = () => {
           theme="light"
         />
       </View>
+      <CustomModal
+        isVisible={showRetailPriceDialog}
+        onClose={() => {
+          setShowRetailPriceDialog(false);
+        }}
+        centeredContent={true}
+        title="Šta je maloprodajna cena?">
+        <CustomText className="text-center text-suplementary-700 font-medium">
+          Maloprodajna cena se odnosi na kupce van našeg udruženja. Članovi,
+          registrovani na aplikaciji, kupuju sve proizvode po nabavnoj ceni, bez
+          trgovinske marže. Iako je maloprodajna cena sa maržom, i dalje je
+          povoljnija od drugih na tržištu.
+        </CustomText>
+      </CustomModal>
     </SafeAreaView>
   );
 };
