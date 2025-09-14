@@ -11,7 +11,7 @@ const CustomText: React.FC<CustomTextProps> = ({
   const finalClassName = `font-poppins ${className || ''}`.trim();
 
   return (
-    <Text className={finalClassName} {...rest}>
+    <Text className={finalClassName} {...rest} allowFontScaling={false}>
       {children}
     </Text>
   );

@@ -1,4 +1,4 @@
-import {Address} from '../interfaces';
+import {Address, AddressObj} from '../interfaces';
 
 export const formatUserAddress = (userAddress: Address) => {
   if (!userAddress) {
@@ -6,7 +6,15 @@ export const formatUserAddress = (userAddress: Address) => {
   }
 
   const {district, city, street, label} = userAddress;
-  return label ? label : `${city.name}, ${district.name}, ${street}`;
+
+  return label
+    ? label
+    : [city.name, district?.name, street].filter(Boolean).join(', ');
+};
+
+export const formatOrderAddress = (orderAddress: AddressObj) => {
+  const {cityName, districtName, street} = orderAddress;
+  return [cityName, districtName, street].filter(Boolean).join(', ');
 };
 
 export const formatDateEUtime = (timestamp: string | null, showTime = true) => {

@@ -32,6 +32,7 @@ const style = StyleSheet.create({
   imageSize: {
     height: 60,
     width: 60,
+    resizeMode: 'contain',
   },
 });
 

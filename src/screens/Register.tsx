@@ -93,20 +93,25 @@ const Register: React.FC = () => {
           phoneNumber: phoneNumber!,
           organizationId: (organization as any).id,
         };
-        const response = await userServices.registerWithEmail(body);
+        await userServices.registerWithEmail(body);
         Toast.show({
           type: 'success',
           visibilityTime: 6000,
           text1: 'Uspeh',
           text2:
-            'Uspešno ste poslali zahtev za registraciju, kada je budemo pregledali obavestićemo Vas putem mejla',
+            'Hvala na registraciji! Vaš zahtev je uspešno poslat. Obavestićemo vas putem e-maila čim vaša organizacija odobri vaš nalog.',
         });
-        // TODO: hendlati response
-        console.log(response);
       }
       resetRegisterForm();
     } catch (err) {
       console.log('Error while attempting registration', err);
+      Toast.show({
+        type: 'error',
+        visibilityTime: 4000,
+        text1: 'Greška',
+        text2:
+          'Žao nam je, došlo je do greške prilikom registracije, molimo Vas pokušajte ponovo kasnije',
+      });
     } finally {
       setLoading(false);
     }

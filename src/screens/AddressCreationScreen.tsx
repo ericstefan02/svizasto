@@ -35,6 +35,8 @@ const AddressCreationScreen: React.FC = () => {
   const [cities, setCities] = useState<City[]>([]);
   const [districts, setDistricts] = useState<District[]>([]);
 
+  const hasDistricts = districts.length > 0;
+
   const isFirstRender = useRef(true);
 
   const formik = useFormik<AddressForm>({
@@ -44,7 +46,7 @@ const AddressCreationScreen: React.FC = () => {
       street: address?.street || '',
       label: address?.label || '',
     },
-    validationSchema: createAddressSchema,
+    validationSchema: createAddressSchema(hasDistricts),
     onSubmit: values => handleSubmit(values),
   });
 
@@ -112,7 +114,7 @@ const AddressCreationScreen: React.FC = () => {
       setLoading(true);
       const {district, city, street, label} = values;
       const body: AddressBody = {
-        districtId: district!.id,
+        districtId: district?.id || null,
         cityId: city!.id,
         userId: user?.id,
         type: 'USER_ADDRESS',

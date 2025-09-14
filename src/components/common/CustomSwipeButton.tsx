@@ -25,6 +25,7 @@ const CustomSwipeButton: React.FC<CustomSwipeButtonProps> = ({
       railBorderColor={colors.suplementary_500}
       thumbIconBackgroundColor={colors.suplementary_800}
       thumbIconBorderColor={colors.suplementary_800}
+      titleMaxFontScale={1}
       titleColor={colors.neutral_50}
       titleFontSize={18}
       titleStyles={styles.title}

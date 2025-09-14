@@ -8,6 +8,8 @@ import CustomText from './CustomText';
 interface InputProps extends TextInputProps {
   holderClassName?: string;
   appendIcon?: string;
+  prependIcon?: string;
+  prependIconPress?: () => void;
   appendIconPress?: () => void;
   errorMessage?: string;
   radius?: number;
@@ -22,7 +24,9 @@ const Input: React.FC<InputProps> = ({
   onFocus = () => {},
   errorMessage = '',
   appendIcon = '',
+  prependIcon = '',
   appendIconPress = () => {},
+  prependIconPress = () => {},
   placeholder = '',
   holderClassName = '',
   multiline = false,
@@ -58,9 +62,9 @@ const Input: React.FC<InputProps> = ({
       color: colors.suplementary_700,
       borderWidth: 1,
       borderRadius: radius,
-      paddingVertical: 14,
-      paddingLeft: 24,
-      paddingRight: appendIcon ? 38 : 24,
+      paddingVertical: 12,
+      paddingLeft: prependIcon ? 40 : 24,
+      paddingRight: appendIcon ? 40 : 24,
       borderColor: returnBorderColor(),
       backgroundColor: colors.suplementary_100,
     },
@@ -68,7 +72,13 @@ const Input: React.FC<InputProps> = ({
       position: 'absolute',
       right: 12,
       top: '50%',
-      transform: [{translateY: -14}],
+      transform: [{translateY: -12}],
+    },
+    leftIcon: {
+      position: 'absolute',
+      left: 12,
+      top: '50%',
+      transform: [{translateY: -12}],
     },
   });
 
@@ -88,7 +98,20 @@ const Input: React.FC<InputProps> = ({
           placeholder={placeholder}
           placeholderTextColor={colors.suplementary_500}
           cursorColor={colors.suplementary_800}
+          allowFontScaling={false}
         />
+        {prependIcon && (
+          <Pressable
+            hitSlop={8}
+            onPress={prependIconPress}
+            style={inputStyles.leftIcon}>
+            <Ionicon
+              color={colors.suplementary_500}
+              name={prependIcon}
+              size={24}
+            />
+          </Pressable>
+        )}
         {appendIcon && (
           <Pressable
             hitSlop={8}

@@ -43,7 +43,7 @@ const SearchProductCard: React.FC<SearchProductCardProps> = ({
           </CustomText>
         </View>
         <View className="mt-auto gap-0.5">
-          <CustomText className="text-2xl text-suplementary-500 font-semibold leading-none">
+          <CustomText className="text-2xl text-suplementary-500 font-bold leading-none">
             {product.price}{' '}
             <CustomText className="text-suplementary-500 font-medium text-sm">
               RSD

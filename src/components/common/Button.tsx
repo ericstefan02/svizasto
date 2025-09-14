@@ -8,6 +8,7 @@ interface ButtonProps extends PressableProps {
   type?: ButtonType;
   text?: string;
   isLoading?: boolean;
+  bgColor?: string;
   textColor?: string;
   stretched?: boolean;
   rounded?: string;
@@ -18,6 +19,7 @@ interface ButtonProps extends PressableProps {
 const Button: React.FC<ButtonProps> = ({
   type = 'filled',
   text = '',
+  bgColor = 'bg-suplementary-500',
   textColor = 'text-suplementary-500',
   isLoading = false,
   disabled = false,
@@ -29,7 +31,7 @@ const Button: React.FC<ButtonProps> = ({
 }) => {
   const classSyles = {
     filled: {
-      View: `bg-suplementary-500 ${rounded}`,
+      View: `${bgColor} ${rounded}`,
       Text: `text-neutral-50 ${textSize}`,
     },
     outlined: {

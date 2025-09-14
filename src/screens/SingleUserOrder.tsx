@@ -3,8 +3,8 @@ import {useCustomRoute} from '../hooks/useCustomRoute';
 import HeaderBasicBar from '../components/layout/HeaderBasicBar';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 
-import {ScrollView, View} from 'react-native';
-import {formatDateEUtime, formatUserAddress} from '../utils';
+import {Alert, ScrollView, View} from 'react-native';
+import {formatDateEUtime, formatOrderAddress} from '../utils';
 import {useState} from 'react';
 import {colors} from '../configs/colors';
 import productServices from '../services/productServices';
@@ -13,10 +13,14 @@ import {useCustomNavigation} from '../hooks/useCustomNavigation';
 import OrderItem from '../components/orders/OrderItem';
 import CustomText from '../components/common/CustomText';
 import Button from '../components/common/Button';
+import orderServices from '../services/orderServices';
+import Toast from 'react-native-toast-message';
+import useOrdersStore from '../stores/useOrdersStore';
 
 const SingleUserOrder: React.FC = () => {
   const route = useCustomRoute<'SingleUserOrder'>();
-  const order = route.params.order;
+  const [order, setOrder] = useState(route.params.order);
+  const updateOrderInStore = useOrdersStore(state => state.updateOrder);
 
   const addProductsWithQuantity = useCartStore(
     state => state.addProductsWithQuantity,
@@ -24,6 +28,13 @@ const SingleUserOrder: React.FC = () => {
   const navigation = useCustomNavigation();
 
   const [loading, setLoading] = useState(false);
+
+  const orderDate = new Date(order.created_at);
+  const now = new Date();
+  const timeDifference = now.getTime() - orderDate.getTime();
+  const oneHourInMs = 60 * 60 * 1000;
+
+  const canCancel = timeDifference < oneHourInMs;
 
   const iconByStatus = {
     PENDING: 'bag-handle-outline',
@@ -81,13 +92,56 @@ const SingleUserOrder: React.FC = () => {
     }
   };
 
+  const cancelOrder = async () => {
+    try {
+      setLoading(true);
+      const canceledOrder = await orderServices.changeOrderStatus(
+        order.id,
+        'CANCELED',
+      );
+      setOrder(canceledOrder);
+      updateOrderInStore(canceledOrder);
+    } catch (err) {
+      Toast.show({
+        text1: 'Greška',
+        text2:
+          'Žao nam je, došlo je do greške prilikom otakazivanja porudžbine',
+        type: 'error',
+      });
+      console.log('Error while canceling order', err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const promptOrderCancel = () => {
+    Alert.alert(
+      'Upozorenje',
+      'Ova akcija je nepovratna! Da li ste sigurni da želite da otkažete porudžbinu?',
+      [
+        {
+          text: 'Da',
+          onPress: cancelOrder,
+        },
+        {
+          text: 'Ne',
+          onPress: () => null,
+          style: 'cancel',
+        },
+      ],
+      {
+        cancelable: true,
+      },
+    );
+  };
+
   return (
     <SafeAreaView className="flex-1 bg-suplementary-100">
       <HeaderBasicBar
         screenName={`Porudžbina - ${formatDateEUtime(order.created_at)}`}
       />
-      <ScrollView className="px-4 bg-neutral-50 rounded-3xl">
-        <View className="gap-6 pt-6">
+      <ScrollView className="px-4 bg-neutral-50 rounded-t-3xl">
+        <View className="gap-6 pt-6 pb-4">
           <CustomText className="text-suplementary-700 text-xl font-bold">
             {formatDateEUtime(order.created_at)}
           </CustomText>
@@ -102,7 +156,7 @@ const SingleUserOrder: React.FC = () => {
                 size={20}
               />
               <CustomText className="text-suplementary-700 leading-tight">
-                {formatUserAddress(order.address)}
+                {formatOrderAddress(order.address)}
               </CustomText>
             </View>
           </View>
@@ -187,7 +241,7 @@ const SingleUserOrder: React.FC = () => {
           <CustomText className="text-suplementary-700 text-xl font-bold">
             Informacije o porudžbini
           </CustomText>
-          <View className="gap-2 mb-4">
+          <View className="gap-2">
             <CustomText className="text-suplementary-700">
               Broj porudžbine: {order.orderNumber}
             </CustomText>
@@ -201,6 +255,18 @@ const SingleUserOrder: React.FC = () => {
               Status plaćanja: {textByPaymentStatus[order.paymentStatus]}
             </CustomText>
           </View>
+          {canCancel && order.status === 'PENDING' && (
+            <Button
+              text="Otkaži poružbinu"
+              bgColor="bg-error"
+              textSize="text-lg"
+              rounded="rounded-md"
+              paddingVertical="py-5"
+              stretched={true}
+              isLoading={loading}
+              onPress={promptOrderCancel}
+            />
+          )}
         </View>
       </ScrollView>
     </SafeAreaView>

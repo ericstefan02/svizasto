@@ -126,9 +126,18 @@ export interface OrderProduct {
   unit: string;
   quantity: number;
 }
+
+export interface AddressObj {
+  id: number;
+  street: string;
+  type: AddressType;
+  cityName: string;
+  districtName?: string;
+  label: string | null;
+}
 export interface CreateOrder {
   userId: string;
-  addressId: number;
+  address: AddressObj;
   paymentType: PaymentType;
   notes?: string;
   items: OrderProduct[];
@@ -150,7 +159,7 @@ export type AddressType = 'USER_ADDRESS' | 'ORGANIZATION_ADDRESS';
 
 export interface AddressBody {
   cityId: number;
-  districtId: number;
+  districtId?: number | null;
   street: string;
   type: AddressType;
   userId: string | null;
@@ -164,27 +173,27 @@ export interface Address {
   label: string | null;
   type: AddressType;
   city: City;
-  district: District;
+  district: District | null;
   user: User | null;
   organization: Organization | null;
 }
 
-export type orderStatus = 'PENDING' | 'DELIVERED' | 'CANCELED';
+export type OrderStatus = 'PENDING' | 'DELIVERED' | 'CANCELED';
 
 export type PaymentStatus = 'PAID' | 'UNPAID';
 
 export interface Order {
-  id: number;
+  id: string;
   totalPrice: number;
   itemsTotalPrice: number;
   deliveryTotalPrice: number;
   paymentType: PaymentType;
   paymentStatus: PaymentStatus;
-  status: orderStatus;
+  status: OrderStatus;
   items: OrderProduct[];
   notes: string;
   user: User;
-  address: Address;
+  address: AddressObj;
   orderNumber: string;
   deliveryDate: string;
   deliveredDate: string;

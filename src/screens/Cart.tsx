@@ -126,9 +126,10 @@ const Cart: React.FC = () => {
   const fullPrice = useMemo(() => {
     const subtotal = parseFloat(fullProductsPrice);
     const finalPrice =
-      subtotal + (deliveryPlan?.price ? deliveryPlan?.price : 0);
+      subtotal +
+      (deliveryPlan?.price ? deliveryPlan?.price : averageDeliveryPlanPrice);
     return finalPrice.toFixed(2);
-  }, [fullProductsPrice, deliveryPlan]);
+  }, [fullProductsPrice, deliveryPlan, averageDeliveryPlanPrice]);
 
   const renderCartItem: ListRenderItem<CartProduct> = useCallback(
     ({item, index}) => {
@@ -280,7 +281,14 @@ const Cart: React.FC = () => {
       const body: CreateOrder = {
         userId: user?.id as string,
         paymentType: paymentMethod?.value as PaymentType,
-        addressId: selectedAddress?.id as number,
+        address: {
+          id: selectedAddress!.id,
+          street: selectedAddress!.street,
+          cityName: selectedAddress!.city.name,
+          districtName: selectedAddress!.district?.name,
+          type: selectedAddress!.type,
+          label: selectedAddress!.label,
+        },
         items: formatItemsForOrder(products),
         notes: note,
         deliveryPlanId: deliveryPlan!.id,
@@ -447,7 +455,7 @@ const Cart: React.FC = () => {
         onClose={() => {
           setShowDeliveryPriceWarningModal(false);
         }}>
-        <CustomText className="text-suplementary-700 font-medium">
+        <CustomText className="text-suplementary-700 font-medium text-center">
           Poštovani, dok ne odaberete tačnu adresu dostave, prikazana je
           prosečna cena dostave za ovu težinu proizvoda u svim gradovima. Molimo
           vas da klikom na dugme poruči izaberete adresu kako biste videli tačan

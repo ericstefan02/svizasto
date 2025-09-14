@@ -1,6 +1,6 @@
 import {SafeAreaView} from 'react-native-safe-area-context';
 import HeaderBasicBar from '../components/layout/HeaderBasicBar';
-import {useCallback, useEffect, useState} from 'react';
+import {useCallback, useEffect} from 'react';
 import {Order} from '../interfaces';
 import orderServices from '../services/orderServices';
 import useUserStore from '../stores/useUserStore';
@@ -9,6 +9,7 @@ import {ActivityIndicator, FlatList, ListRenderItem, View} from 'react-native';
 import {colors} from '../configs/colors';
 import EmptyOrdersHistoryFlatList from '../components/orders/EmptyOrdersHistoryFlatList';
 import OrderHistoryCard from '../components/orders/OrderHistoryCard';
+import useOrdersStore from '../stores/useOrdersStore';
 
 const LIMIT = 10;
 
@@ -18,7 +19,9 @@ const UserOrdersHistory: React.FC = () => {
   const {page, loading, setLoading, setTotal, increasePageIfPossible} =
     usePagination({limit: LIMIT});
 
-  const [orders, setOrders] = useState<Order[]>([]);
+  const orders = useOrdersStore(state => state.orders);
+  const addOrders = useOrdersStore(state => state.addOrders);
+  const setInitialOrders = useOrdersStore(state => state.setInitialOrders);
 
   useEffect(() => {
     const fetchOrders = async () => {
@@ -32,7 +35,11 @@ const UserOrdersHistory: React.FC = () => {
           LIMIT,
           user?.id,
         );
-        setOrders(prevOrders => [...prevOrders, ...response.orders]);
+        if (page === 1) {
+          setInitialOrders(response.orders);
+        } else {
+          addOrders(response.orders);
+        }
         setTotal(response.total);
       } catch (err) {
         console.log('Error while fetching user orders');
@@ -41,7 +48,7 @@ const UserOrdersHistory: React.FC = () => {
       }
     };
     fetchOrders();
-  }, [page, user?.id, setLoading, setTotal]);
+  }, [page, user?.id, setLoading, setTotal, addOrders, setInitialOrders]);
 
   const renderItem: ListRenderItem<Order> = useCallback(({item, index}) => {
     return (

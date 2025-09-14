@@ -14,6 +14,8 @@ import usePagination from '../hooks/usePagination';
 import CartShortcut from '../components/products/CartShortcut';
 import Tabs from '../components/common/HorizontalTabs';
 import useManufacturersStore from '../stores/useManufacturersStore';
+import SideModal from '../components/common/SideModal';
+import TitleText from '../components/common/TitleText';
 
 const LIMIT = 15;
 const SEARCH_DELAY = 300;
@@ -50,6 +52,8 @@ const ProductsSearch: React.FC = () => {
   );
 
   const [search, setSearch] = useState<string>('');
+  const [isFiltersModalVisible, setIsFiltersModalVisible] =
+    useState<boolean>(false);
 
   const {page, setTotal, loading, setLoading, increasePageIfPossible, setPage} =
     usePagination({limit: LIMIT});
@@ -127,7 +131,11 @@ const ProductsSearch: React.FC = () => {
           value={search}
           onChangeText={handleSearchInput}
           placeholder="Pretraži proizvode"
-          appendIcon="search-outline"
+          prependIcon="search-outline"
+          appendIcon="options-outline"
+          appendIconPress={() => {
+            setIsFiltersModalVisible(true);
+          }}
           holderClassName="px-4 mb-2"
           radius={24}
         />
@@ -165,6 +173,17 @@ const ProductsSearch: React.FC = () => {
         />
       </View>
       <CartShortcut />
+      <SideModal
+        isOpen={isFiltersModalVisible}
+        onClose={() => {
+          setIsFiltersModalVisible(false);
+        }}
+        direction="RIGHT">
+        <View className="gap-6">
+          <TitleText text="Filteri" />
+          {/* TODO: popuniti filtere */}
+        </View>
+      </SideModal>
     </SafeAreaView>
   );
 };

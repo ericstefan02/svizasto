@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {Image, Pressable, View} from 'react-native';
+import {Image, Pressable, ScrollView, View} from 'react-native';
 import CustomModal from './CustomModal';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {colors} from '../../configs/colors';
@@ -61,7 +61,7 @@ const CustomSelectModal = <T,>({
           disabled && 'opacity-50'
         } ${
           errorMessage ? 'border-error' : 'border-suplementary-400'
-        } rounded pl-6 pr-5 h-16`}
+        } rounded pl-6 pr-5 h-[54px]`}
         onPress={() => {
           if (!disabled) {
             setAreOptionsVisible(true);
@@ -110,49 +110,54 @@ const CustomSelectModal = <T,>({
         onClose={() => {
           setAreOptionsVisible(false);
         }}>
-        <View className={`${items.length ? 'gap-3' : 'gap-10'}`}>
-          {items.length ? (
-            items.map((i, index) => (
-              <React.Fragment key={index}>
-                <Pressable
-                  onPress={() => {
-                    handleItemPressed(i);
-                  }}
-                  className={`flex-row items-center justify-between p-4 rounded-lg ${
-                    isThisSelectedItem(i) && 'bg-suplementary-100'
-                  }`}>
-                  <CustomText
-                    className={`${
-                      isThisSelectedItem(i)
-                        ? 'text-suplementay-700'
-                        : 'text-suplementary-500'
-                    } text-lg font-medium flex-1`}>
-                    {typeof itemText === 'function'
-                      ? itemText(i)
-                      : String(i[itemText])}
-                  </CustomText>
-                  {itemPictureKey && typeof i[itemPictureKey] === 'string' && (
-                    <Image source={{uri: i[itemPictureKey]}} />
+        <ScrollView showsVerticalScrollIndicator={false}>
+          <View className={`${items.length ? 'gap-3' : 'gap-10'}`}>
+            {items.length ? (
+              items.map((i, index) => (
+                <React.Fragment key={index}>
+                  <Pressable
+                    onPress={() => {
+                      handleItemPressed(i);
+                    }}
+                    className={`flex-row items-center justify-between p-4 rounded-lg ${
+                      isThisSelectedItem(i) && 'bg-suplementary-100'
+                    }`}>
+                    <CustomText
+                      className={`${
+                        isThisSelectedItem(i)
+                          ? 'text-suplementay-700'
+                          : 'text-suplementary-500'
+                      } text-lg font-medium flex-1`}>
+                      {typeof itemText === 'function'
+                        ? itemText(i)
+                        : String(i[itemText])}
+                    </CustomText>
+                    {itemPictureKey &&
+                      typeof i[itemPictureKey] === 'string' && (
+                        <Image source={{uri: i[itemPictureKey]}} />
+                      )}
+                    {itemIconKey && typeof i[itemIconKey] === 'string' && (
+                      <Ionicons
+                        name={i[itemIconKey]}
+                        size={24}
+                        color={colors.suplementary_500}
+                      />
+                    )}
+                  </Pressable>
+                  {index !== items.length - 1 && (
+                    <View className="w-full h-px bg-suplementary-500/30" />
                   )}
-                  {itemIconKey && typeof i[itemIconKey] === 'string' && (
-                    <Ionicons
-                      name={i[itemIconKey]}
-                      size={24}
-                      color={colors.suplementary_500}
-                    />
-                  )}
-                </Pressable>
-                {index !== items.length - 1 && (
-                  <View className="w-full h-px bg-suplementary-500/30" />
-                )}
-              </React.Fragment>
-            ))
-          ) : (
-            <CustomText className="text-suplementary-700 text-xl font-bold text-center">
-              {itemsEmptyMessage}
-            </CustomText>
-          )}
-          {additionalControlButtonText && (
+                </React.Fragment>
+              ))
+            ) : (
+              <CustomText className="text-suplementary-700 text-xl font-bold text-center">
+                {itemsEmptyMessage}
+              </CustomText>
+            )}
+          </View>
+        </ScrollView>
+        {additionalControlButtonText && (
+          <View className="mt-4">
             <Button
               text={additionalControlButtonText}
               textSize="text-lg"
@@ -161,8 +166,8 @@ const CustomSelectModal = <T,>({
               stretched={true}
               onPress={onAdditionalControlButtonPress}
             />
-          )}
-        </View>
+          </View>
+        )}
       </CustomModal>
     </View>
   );

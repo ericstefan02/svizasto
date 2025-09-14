@@ -14,7 +14,7 @@ import UserProfile from '../screens/UserProfile';
 import Offers from '../screens/Offers';
 import AxiosErrorHandler from '../api/AxiosErrorHandler';
 import useUserStore from '../stores/useUserStore';
-import {useEffect} from 'react';
+import {useEffect, useState} from 'react';
 import organizationServices from '../services/organizationServices';
 import manufacturersServices from '../services/manufacturersServices';
 import useOrganizationsStore from '../stores/useOrganizationsStore';
@@ -54,6 +54,7 @@ const Stack = createNativeStackNavigator<RootStackParamList>();
 
 const AppNavigator = () => {
   const isUserLoaded = useUserStore(state => state.isUserLoaded);
+  const [loadingInitData, setLoadingInitData] = useState(true);
   const setShowBootSplashScreen = useCommonStore(
     state => state.setShowBootSplashScreen,
   );
@@ -129,11 +130,16 @@ const AppNavigator = () => {
         getTrendingProducts(),
       ];
       await Promise.all(calls);
+      setLoadingInitData(false);
       setShowBootSplashScreen(true);
     };
 
     fetchData();
   }, [isUserLoaded, setShowBootSplashScreen]);
+
+  if (loadingInitData) {
+    return null;
+  }
 
   return (
     <NavigationContainer>

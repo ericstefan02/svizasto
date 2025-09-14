@@ -76,6 +76,7 @@ const styles = StyleSheet.create({
   imageSize: {
     height: 70,
     width: 70,
+    resizeMode: 'contain',
   },
 });
 

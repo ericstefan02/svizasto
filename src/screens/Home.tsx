@@ -25,7 +25,7 @@ const Home: React.FC = () => {
       <ScrollView
         className="bg-neutral-50 rounded-t-3xl"
         showsVerticalScrollIndicator={false}>
-        <View className="gap-6 pt-6">
+        <View className="gap-6 pt-6 mb-4">
           <View className="gap-2.5">
             <TitleText text="Izdvajamo ponudu" className="px-4" />
             <SponsoredOffersCarousel />

@@ -1,18 +1,28 @@
 import {useEffect, useRef, useState} from 'react';
-import {Animated, Modal, Pressable, StyleSheet} from 'react-native';
-
+import {Animated, Dimensions, Modal, Pressable, StyleSheet} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
+
+type Direction = 'LEFT' | 'RIGHT';
 
 interface SideModalProps {
   isOpen: boolean;
   onClose: () => void;
   children: React.ReactNode;
+  direction?: Direction;
 }
 
-const SideModal: React.FC<SideModalProps> = ({isOpen, onClose, children}) => {
-  const slideAnim = useRef(new Animated.Value(-296)).current;
+const MODAL_WIDTH = 296;
+const {width: SCREEN_WIDTH} = Dimensions.get('window');
 
-  //   mora se napraviti novi state da bi animacija bila potpuna, ne moze samo preko prop-a
+const SideModal: React.FC<SideModalProps> = ({
+  isOpen,
+  onClose,
+  children,
+  direction = 'LEFT',
+}) => {
+  const initialValue = direction === 'LEFT' ? -MODAL_WIDTH : SCREEN_WIDTH;
+  const slideAnim = useRef(new Animated.Value(initialValue)).current;
+
   const [visible, setVisible] = useState(isOpen);
 
   useEffect(() => {
@@ -25,12 +35,12 @@ const SideModal: React.FC<SideModalProps> = ({isOpen, onClose, children}) => {
       setVisible(true);
     } else {
       Animated.timing(slideAnim, {
-        toValue: -296,
+        toValue: direction === 'LEFT' ? -MODAL_WIDTH : SCREEN_WIDTH,
         duration: 500,
         useNativeDriver: true,
       }).start(() => setVisible(false));
     }
-  }, [slideAnim, isOpen]);
+  }, [slideAnim, isOpen, direction]);
 
   return (
     <Modal
@@ -43,6 +53,7 @@ const SideModal: React.FC<SideModalProps> = ({isOpen, onClose, children}) => {
           <Animated.View
             style={[
               styles.dialogContainer,
+              direction === 'RIGHT' && styles.rightModal,
               {transform: [{translateX: slideAnim}]},
             ]}>
             <Pressable className="h-full p-8 bg-suplementary-100">
@@ -62,9 +73,12 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   dialogContainer: {
-    width: 296,
-    flex: 1,
+    width: MODAL_WIDTH,
     height: '100%',
+  },
+  rightModal: {
+    right: 0,
+    position: 'absolute',
   },
 });
 

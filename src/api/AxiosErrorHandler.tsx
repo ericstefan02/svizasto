@@ -14,7 +14,7 @@ const AxiosErrorHandler = ({children}: {children?: React.ReactNode}) => {
       async error => {
         const {status} = error.response || {};
 
-        if (!error.response) {
+        if (error.code === 'ERR_NETWORK' || !error.response) {
           // kada ne stigne response sa servera to u najvecem broju slucaja znaci da je greska vezana za mrezu
           useCommonStore.getState().setShowNetworkErrorModal(true);
           return Promise.reject(error);

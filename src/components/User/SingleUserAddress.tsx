@@ -24,7 +24,7 @@ const SingleUserAddress: React.FC<SingleUserAddressProps> = ({
 
   const formatAddress = () => {
     const {city, district, street} = address;
-    return [city.name, district.name, street].filter(Boolean).join(', ');
+    return [city.name, district?.name, street].filter(Boolean).join(', ');
   };
 
   const deleteAddress = async () => {

@@ -22,7 +22,8 @@ const CartProductCard: React.FC<CartProductCardProps> = ({
   const productInCart = products.find(p => p.id === product.id);
   const productPriceInCart = useMemo(() => {
     if (productInCart) {
-      return (productInCart?.price * productInCart?.quantity).toFixed(2);
+      const value = productInCart.price * productInCart.quantity;
+      return Number.isInteger(value) ? value : value.toFixed(2);
     }
     return 0;
   }, [productInCart]);
@@ -37,7 +38,7 @@ const CartProductCard: React.FC<CartProductCardProps> = ({
       <View className="flex-row gap-4 items-start">
         <Image
           source={{uri: product.picture}}
-          style={{height: 80, width: 80}}
+          style={{height: 80, width: 80, resizeMode: 'contain'}}
           className="rounded-md"
         />
         <View className="flex-1 gap-1">
