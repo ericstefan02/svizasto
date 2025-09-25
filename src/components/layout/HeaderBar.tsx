@@ -41,7 +41,7 @@ const HeaderBar = () => {
   const openContactMail = () => {
     try {
       // TODO: dodati mejl
-      Linking.openURL('mailto:contact@underdogz.com');
+      Linking.openURL('mailto:svizastodev@gmail.com');
       setIsSideModalOpen(false);
     } catch {
       Toast.show({
