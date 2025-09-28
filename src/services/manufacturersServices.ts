@@ -21,6 +21,22 @@ const getManufacturersWithPagination = async (
   return response.data;
 };
 
+const getManufacturerByCategoryId = async (
+  categoryId: number,
+): Promise<Manufacturer[]> => {
+  const response = await apiClient.get<Manufacturer[]>('supplier/by-category', {
+    params: {categoryId},
+  });
+  return response.data;
+};
+
+const getAllManufacturers = async (): Promise<Manufacturer[]> => {
+  const response = await apiClient.get<Manufacturer[]>('supplier/all');
+  return response.data;
+};
+
 export default {
   getManufacturersWithPagination,
+  getManufacturerByCategoryId,
+  getAllManufacturers,
 };

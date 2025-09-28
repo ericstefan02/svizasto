@@ -9,6 +9,7 @@ interface SideModalProps {
   onClose: () => void;
   children: React.ReactNode;
   direction?: Direction;
+  fullWidth?: boolean;
 }
 
 const MODAL_WIDTH = 296;
@@ -19,28 +20,46 @@ const SideModal: React.FC<SideModalProps> = ({
   onClose,
   children,
   direction = 'LEFT',
+  fullWidth = false,
 }) => {
-  const initialValue = direction === 'LEFT' ? -MODAL_WIDTH : SCREEN_WIDTH;
+  const currentModalWidth = fullWidth ? SCREEN_WIDTH : MODAL_WIDTH;
+
+  const initialValue = direction === 'LEFT' ? -currentModalWidth : SCREEN_WIDTH;
+
   const slideAnim = useRef(new Animated.Value(initialValue)).current;
 
   const [visible, setVisible] = useState(isOpen);
 
   useEffect(() => {
+    const toValue = 0;
+
+    const hiddenValue =
+      direction === 'LEFT' ? -currentModalWidth : SCREEN_WIDTH;
+
     if (isOpen) {
       Animated.timing(slideAnim, {
-        toValue: 0,
+        toValue: toValue,
         duration: 500,
         useNativeDriver: true,
       }).start();
       setVisible(true);
     } else {
       Animated.timing(slideAnim, {
-        toValue: direction === 'LEFT' ? -MODAL_WIDTH : SCREEN_WIDTH,
+        toValue: hiddenValue,
         duration: 500,
         useNativeDriver: true,
       }).start(() => setVisible(false));
     }
-  }, [slideAnim, isOpen, direction]);
+  }, [slideAnim, isOpen, direction, currentModalWidth]); // currentModalWidth dodat kao zavisnost
+
+  const dialogStyles = [
+    styles.dialogContainer,
+    direction === 'RIGHT' && styles.rightModal,
+    {
+      width: currentModalWidth,
+      transform: [{translateX: slideAnim}],
+    },
+  ];
 
   return (
     <Modal
@@ -50,12 +69,7 @@ const SideModal: React.FC<SideModalProps> = ({
       animationType="fade">
       <SafeAreaView className="flex-1">
         <Pressable onPress={onClose} style={styles.overlay}>
-          <Animated.View
-            style={[
-              styles.dialogContainer,
-              direction === 'RIGHT' && styles.rightModal,
-              {transform: [{translateX: slideAnim}]},
-            ]}>
+          <Animated.View style={dialogStyles}>
             <Pressable className="h-full p-8 bg-suplementary-100">
               {children}
             </Pressable>
@@ -73,7 +87,6 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   dialogContainer: {
-    width: MODAL_WIDTH,
     height: '100%',
   },
   rightModal: {

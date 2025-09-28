@@ -4,7 +4,7 @@ import HeaderBasicBar from '../components/layout/HeaderBasicBar';
 import Input from '../components/common/Input';
 import {useCallback, useEffect, useMemo, useState} from 'react';
 import {ActivityIndicator, FlatList, ListRenderItem, View} from 'react-native';
-import {Category, Product} from '../interfaces';
+import {Category, Product, ProductSearchFilters} from '../interfaces';
 import SearchProductCard from '../components/products/SearchProductCard';
 import productServices from '../services/productServices';
 import {useDebouncedState} from '../hooks/useDebouncedState';
@@ -14,8 +14,8 @@ import usePagination from '../hooks/usePagination';
 import CartShortcut from '../components/products/CartShortcut';
 import Tabs from '../components/common/HorizontalTabs';
 import useManufacturersStore from '../stores/useManufacturersStore';
-import SideModal from '../components/common/SideModal';
-import TitleText from '../components/common/TitleText';
+import ProductsFilters from '../components/products/ProductFilters';
+import {usePriceRange} from '../hooks/usePriceRange';
 
 const LIMIT = 15;
 const SEARCH_DELAY = 300;
@@ -23,11 +23,21 @@ const SEARCH_DELAY = 300;
 const ProductsSearch: React.FC = () => {
   const route = useCustomRoute<'ProductsSearch'>();
   const category = route.params?.category;
-  const supplierId = route.params?.manufacturerId;
+  const [supplierId, setSupplierId] = useState(route.params?.manufacturerId);
 
   const [categoryId, setCategoryId] = useState(
     category?.id === 0 ? undefined : category?.id,
   );
+
+  const {min, max} = usePriceRange(categoryId);
+
+  useEffect(() => {
+    setMinPrice(min);
+    setMaxPrice(max);
+  }, [min, max]);
+
+  const [minPrice, setMinPrice] = useState(min);
+  const [maxPrice, setMaxPrice] = useState(max);
 
   const parentCategoryTab = useMemo(() => {
     if (category) {
@@ -84,6 +94,25 @@ const ProductsSearch: React.FC = () => {
     setSearch(val);
   };
 
+  const handleApplyFilters = (filters: ProductSearchFilters) => {
+    const {
+      manufacturer,
+      minPrice: minPriceFilter,
+      maxPrice: maxPriceFilter,
+    } = filters;
+    setSupplierId(manufacturer?.id);
+    setMinPrice(minPriceFilter);
+    setMaxPrice(maxPriceFilter);
+    setIsFiltersModalVisible(false);
+  };
+
+  const handleResetFilters = () => {
+    setSupplierId(undefined);
+    setMinPrice(min);
+    setMaxPrice(max);
+    setIsFiltersModalVisible(false);
+  };
+
   useEffect(() => {
     const fetchItems = async () => {
       try {
@@ -94,6 +123,8 @@ const ProductsSearch: React.FC = () => {
           debouncedSearch,
           categoryId,
           supplierId,
+          minPrice,
+          maxPrice,
         );
         if (page === 1) {
           setProducts(response.items);
@@ -108,7 +139,16 @@ const ProductsSearch: React.FC = () => {
       }
     };
     fetchItems();
-  }, [page, debouncedSearch, categoryId, supplierId, setLoading, setTotal]);
+  }, [
+    page,
+    debouncedSearch,
+    categoryId,
+    supplierId,
+    minPrice,
+    maxPrice,
+    setLoading,
+    setTotal,
+  ]);
 
   const returnScreenName = () => {
     if (category) {
@@ -173,17 +213,19 @@ const ProductsSearch: React.FC = () => {
         />
       </View>
       <CartShortcut />
-      <SideModal
-        isOpen={isFiltersModalVisible}
-        onClose={() => {
+      <ProductsFilters
+        categoryId={categoryId}
+        supplierId={supplierId}
+        isModalVisible={isFiltersModalVisible}
+        minPriceProp={min}
+        maxPriceProp={max}
+        onModalClose={() => {
           setIsFiltersModalVisible(false);
         }}
-        direction="RIGHT">
-        <View className="gap-6">
-          <TitleText text="Filteri" />
-          {/* TODO: popuniti filtere */}
-        </View>
-      </SideModal>
+        onApplyFilters={handleApplyFilters}
+        onResetFilters={handleResetFilters}
+        loading={loading}
+      />
     </SafeAreaView>
   );
 };

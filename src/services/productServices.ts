@@ -1,5 +1,5 @@
 import apiClient from '../api';
-import {Product} from '../interfaces';
+import {PriceRangeResponse, Product} from '../interfaces';
 
 const getProductsWithPagination = async (
   page: number,
@@ -7,6 +7,8 @@ const getProductsWithPagination = async (
   name?: string,
   categoryId?: number,
   supplierId?: number,
+  minPrice?: number,
+  maxPrice?: number,
 ): Promise<{items: Product[]; total: number}> => {
   const response = await apiClient.get<{items: Product[]; total: number}>(
     'item',
@@ -17,6 +19,8 @@ const getProductsWithPagination = async (
         name,
         categoryId,
         supplierId,
+        minPrice,
+        maxPrice,
       },
     },
   );
@@ -36,8 +40,18 @@ const getLiveProductsByIds = async (itemIds: number[]): Promise<Product[]> => {
   return response.data;
 };
 
+const getItemsInCategoryPriceRange = async (categoryId: number | undefined) => {
+  const response = await apiClient<PriceRangeResponse>('item/price-range', {
+    params: {
+      categoryId,
+    },
+  });
+  return response.data;
+};
+
 export default {
   getProductsWithPagination,
   getProductById,
   getLiveProductsByIds,
+  getItemsInCategoryPriceRange,
 };

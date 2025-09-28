@@ -1,4 +1,4 @@
-import {Pressable, View} from 'react-native';
+import {Pressable, TouchableOpacity, View} from 'react-native';
 import {Product} from '../../interfaces';
 import useCartStore from '../../stores/useCartStore';
 import Ionicons from 'react-native-vector-icons/Ionicons';
@@ -64,18 +64,16 @@ const ProductCartControl: React.FC<ProductCartControlProps> = ({
 
   const dimensionsBySize = {
     sm: {
-      wrapper: 'gap-2 px-2.5 py-1.5',
-      iconsSize: 20,
-      count: 'text-[18px] min-w-[20px]',
+      wrapper: 'gap-2 px-2.5 min-h-10',
+      iconsSize: 22,
       addButton: {
         iconSize: 22,
-        wrapper: 'min-h-10 min-w-10 border',
+        wrapper: 'min-h-10 min-w-10 px-2.5',
       },
     },
     lg: {
       wrapper: 'gap-2.5 px-3.5 py-2.5',
-      iconsSize: 22,
-      count: 'text-xl min-w-[20px]',
+      iconsSize: 24,
       addButton: {
         iconSize: 26,
         wrapper: 'min-h-12 min-w-12 border-[1.5px]',
@@ -94,14 +92,14 @@ const ProductCartControl: React.FC<ProductCartControlProps> = ({
           } ${size === 'lg' ? 'rounded-full' : 'rounded-tl-lg rounded-br-lg'} ${
             dimensionsBySize[size].wrapper
           }`}>
-          <Pressable hitSlop={6} onPress={() => removeProduct(product)}>
+          <TouchableOpacity hitSlop={6} onPress={() => removeProduct(product)}>
             <Ionicons
               color={colors.highlight}
               name="close-outline"
               size={dimensionsBySize[size].iconsSize}
             />
-          </Pressable>
-          <Pressable
+          </TouchableOpacity>
+          <TouchableOpacity
             hitSlop={6}
             className={`${decreaseDisabled && 'opacity-50'}`}
             onPress={handleDecreaseQuantity}>
@@ -110,12 +108,11 @@ const ProductCartControl: React.FC<ProductCartControlProps> = ({
               name="remove-outline"
               size={dimensionsBySize[size].iconsSize}
             />
-          </Pressable>
-          <CustomText
-            className={`text-neutral-50 font-bold ${dimensionsBySize[size].count} text-center leading-tight`}>
+          </TouchableOpacity>
+          <CustomText className="text-neutral-50 font-bold text-xl min-w-[24px] text-center leading-tight">
             {productCount}
           </CustomText>
-          <Pressable
+          <TouchableOpacity
             hitSlop={6}
             className={`${increaseDisabled && 'opacity-50'}`}
             onPress={handleIncreaseQuantity}>
@@ -124,14 +121,14 @@ const ProductCartControl: React.FC<ProductCartControlProps> = ({
               name="add-outline"
               size={dimensionsBySize[size].iconsSize}
             />
-          </Pressable>
+          </TouchableOpacity>
         </View>
       ) : (
         <Pressable
           className={`${dimensionsBySize[size].addButton.wrapper} ${
             textVariant ? 'px-4' : 'px-2'
           } flex-row gap-2 items-center justify-center  ${
-            size === 'lg' ? 'border-suplementary-700' : 'border-transparent'
+            size === 'lg' ? 'border-transparent' : 'border-transparent'
           } ${
             size === 'lg' ? 'rounded-full' : 'rounded-tl-lg rounded-br-lg'
           }  ${

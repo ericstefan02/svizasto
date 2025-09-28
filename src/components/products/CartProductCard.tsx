@@ -59,7 +59,7 @@ const CartProductCard: React.FC<CartProductCardProps> = ({
           <CustomText className="text-suplementary-700">
             {productPriceInCart}
           </CustomText>{' '}
-          RSD
+          <CustomText className="text-sm">RSD</CustomText>
         </CustomText>
       </View>
       <View className="absolute right-0 bottom-0">

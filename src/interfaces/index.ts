@@ -272,3 +272,14 @@ export interface AppVersions {
   ios: AppVersionBody;
   android: AppVersionBody;
 }
+
+export interface ProductSearchFilters {
+  manufacturer: Manufacturer | null;
+  minPrice: number;
+  maxPrice: number;
+}
+
+export interface PriceRangeResponse {
+  minPrice: number;
+  maxPrice: number;
+}
