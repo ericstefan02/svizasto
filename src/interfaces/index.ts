@@ -42,6 +42,8 @@ export interface Organization {
   additionalPhoneNumber?: string;
   picture?: string;
   isActive: boolean;
+  parentOrganization: Organization | null;
+  childOrganizations: Organization[];
 }
 
 export type supplierLevel = 'PLATINUM' | 'GOLD' | 'SILVER' | 'BRONZE';

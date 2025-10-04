@@ -46,6 +46,7 @@ const Register: React.FC = () => {
       password: '',
       confirmPassword: '',
       organization: null as any,
+      childOrganization: null as any,
       userUniqueIdentifier: '',
       phoneNumber: '',
     },
@@ -76,22 +77,31 @@ const Register: React.FC = () => {
     try {
       setLoading(true);
       if (organizationState === 'SENIOR') {
-        const {organization, userUniqueIdentifier} = values;
+        const {organization, userUniqueIdentifier, childOrganization} = values;
         const body: RegisterUniqueNumber = {
-          organizationId: (organization as any).id,
+          organizationId:
+            (childOrganization as any)?.id || (organization as any).id,
           userUniqueIdentifier: userUniqueIdentifier!,
         };
         const response = await userServices.registerWithUniqueNumber(body);
         // TODO: ulogovati budale odmah
         console.log(response);
       } else {
-        const {organization, fullName, email, password, phoneNumber} = values;
+        const {
+          childOrganization,
+          organization,
+          fullName,
+          email,
+          password,
+          phoneNumber,
+        } = values;
         const body: RegisterEmail = {
           fullName: fullName!,
           email: email!,
           password: password!,
           phoneNumber: phoneNumber!,
-          organizationId: (organization as any).id,
+          organizationId:
+            (childOrganization as any)?.id || (organization as any).id,
         };
         await userServices.registerWithEmail(body);
         Toast.show({
@@ -160,6 +170,26 @@ const Register: React.FC = () => {
                 />
               ) : (
                 <>
+                  {!!(formik.values.organization as any).childOrganizations
+                    ?.length && (
+                    <CustomSelectModal
+                      selectText="Izaberite jedinicu"
+                      items={
+                        (formik.values.organization as any).childOrganizations
+                      }
+                      itemText={(item: any) => item.name}
+                      onSelect={item => {
+                        formik.setFieldValue('childOrganization', item);
+                        formik.setFieldError('childOrganization', '');
+                      }}
+                      onClear={() => {
+                        formik.setFieldValue('childOrganization', null);
+                      }}
+                      selectedValue={formik.values.childOrganization}
+                      errorMessage={getFieldError(formik, 'childOrganization')}
+                      modalTitle="Jedinice"
+                    />
+                  )}
                   <Input
                     value={formik.values.fullName}
                     onChangeText={formik.handleChange('fullName')}

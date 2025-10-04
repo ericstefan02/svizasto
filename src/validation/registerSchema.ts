@@ -44,6 +44,12 @@ const registerSchema = yup.object().shape({
     otherwise: schema => schema.notRequired(),
   }),
   organization: yup.object().required('Organizacija je obavezna'),
+  childOrganization: yup.object().when('organization', {
+    is: (organization: any) =>
+      (organization?.childOrganizations?.length || 0) > 0,
+    then: schema => schema.required('Jedinica organizacije je obavezna'),
+    otherwise: schema => schema.notRequired(),
+  }),
   phoneNumber: yup.string().when('organization', {
     is: (organization: any) =>
       organization?.name !== 'Udruženje penzionerski servis',
