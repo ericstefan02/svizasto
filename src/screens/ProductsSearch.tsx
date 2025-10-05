@@ -103,10 +103,12 @@ const ProductsSearch: React.FC = () => {
     setSupplierId(manufacturer?.id);
     setMinPrice(minPriceFilter);
     setMaxPrice(maxPriceFilter);
+    setPage(1);
     setIsFiltersModalVisible(false);
   };
 
   const handleResetFilters = () => {
+    setPage(1);
     setSupplierId(undefined);
     setMinPrice(min);
     setMaxPrice(max);
