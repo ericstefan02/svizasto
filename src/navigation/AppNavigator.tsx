@@ -33,6 +33,7 @@ import useProductsStore from '../stores/useProductsStore';
 import productServices from '../services/productServices';
 import TermsOfUse from '../screens/TermsOfUse';
 import PrivacyPolicy from '../screens/PrivacyPolicy';
+import ForgotPassword from '../screens/ForgotPassword';
 
 export type RootStackParamList = {
   Home: undefined;
@@ -52,6 +53,7 @@ export type RootStackParamList = {
   UserSavings: undefined;
   TermsOfUse: undefined;
   PrivacyPolicy: undefined;
+  ForgotPassword: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -175,6 +177,7 @@ const AppNavigator = () => {
             <Stack.Screen name="UserSavings" component={UserSavings} />
             <Stack.Screen name="TermsOfUse" component={TermsOfUse} />
             <Stack.Screen name="PrivacyPolicy" component={PrivacyPolicy} />
+            <Stack.Screen name="ForgotPassword" component={ForgotPassword} />
           </Stack.Group>
         </Stack.Navigator>
       </AxiosErrorHandler>

@@ -37,6 +37,10 @@ const registerWithUniqueNumber = async (body: RegisterUniqueNumber) => {
   return response.data;
 };
 
+const sendResetPasswordRequest = async (email: string): Promise<void> => {
+  await apiClient.post('user/forgot-password-init', {email});
+};
+
 const editUser = async (
   userId: string,
   body: UserEditFormValues,
@@ -98,4 +102,5 @@ export default {
   getWeeklySavings,
   getMonthlySavings,
   getYearlysavings,
+  sendResetPasswordRequest,
 };

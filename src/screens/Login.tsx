@@ -92,7 +92,13 @@ const Login: React.FC = () => {
               Korisnik sa ovim kredenicjalima nije pronađen
             </CustomText>
           )}
-          <Button text="Zaboravili ste lozinku?" type="text" />
+          <Button
+            text="Zaboravili ste lozinku?"
+            type="text"
+            onPress={() => {
+              navigation.navigate('ForgotPassword');
+            }}
+          />
           <Button
             text="Ulogujte se"
             textSize="text-lg"
