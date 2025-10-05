@@ -31,6 +31,8 @@ import useOffersStore from '../stores/useOffersStore';
 import orderServices from '../services/orderServices';
 import useProductsStore from '../stores/useProductsStore';
 import productServices from '../services/productServices';
+import TermsOfUse from '../screens/TermsOfUse';
+import PrivacyPolicy from '../screens/PrivacyPolicy';
 
 export type RootStackParamList = {
   Home: undefined;
@@ -48,6 +50,8 @@ export type RootStackParamList = {
   AddressCreationScreen: {address: Address} | undefined;
   SingleUserOrder: {order: Order};
   UserSavings: undefined;
+  TermsOfUse: undefined;
+  PrivacyPolicy: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -169,6 +173,8 @@ const AppNavigator = () => {
               component={AddressCreationScreen}
             />
             <Stack.Screen name="UserSavings" component={UserSavings} />
+            <Stack.Screen name="TermsOfUse" component={TermsOfUse} />
+            <Stack.Screen name="PrivacyPolicy" component={PrivacyPolicy} />
           </Stack.Group>
         </Stack.Navigator>
       </AxiosErrorHandler>

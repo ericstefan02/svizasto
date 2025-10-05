@@ -90,6 +90,21 @@ const UserProfile: React.FC = () => {
     },
   ];
 
+  const otherLinkItems: UserSettingsItemType[] = [
+    {
+      text: 'Pravila korišćenja',
+      onPress: () => {
+        navigation.navigate('TermsOfUse');
+      },
+    },
+    {
+      text: 'Politika privatnosti',
+      onPress: () => {
+        navigation.navigate('PrivacyPolicy');
+      },
+    },
+  ];
+
   return (
     <SafeAreaView className="flex-1 bg-suplementary-100">
       <HeaderBasicBar screenName="Moj profil" />
@@ -99,6 +114,7 @@ const UserProfile: React.FC = () => {
         <View className="gap-6 items-center px-6 pt-6 pb-4">
           <UserPicture user={user} disabled={true} size={108} />
           <UserSettingsSection title="Brzi linkovi" items={linkItems} />
+          <UserSettingsSection title="Ostali linkovi" items={otherLinkItems} />
           <View className="gap-4 w-full">
             <CustomText className="text-xl font-medium text-suplementary-700">
               Upravljaj profilom

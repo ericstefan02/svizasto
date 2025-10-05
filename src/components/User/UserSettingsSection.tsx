@@ -17,8 +17,7 @@ const UserSettingsSection: React.FC<UserSettingsSectionProps> = ({
     <View className="w-full gap-4">
       {!!title && (
         <CustomText className="text-suplementary-700 font-medium text-xl leading-tight">
-          {' '}
-          Brzi linkovi{' '}
+          {title}
         </CustomText>
       )}
       <View className="w-full p-4 border border-suplementary-700/30 bg-suplementary-100 rounded-xl gap-2">

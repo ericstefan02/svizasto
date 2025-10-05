@@ -257,8 +257,24 @@ const Register: React.FC = () => {
               onValueChange={() => setReadPrivacyPolicy(!readPrivacyPolicy)}
             />
             <CustomText className="text-suplementary-700 text-sm flex-1 font-medium">
-              Pročitao sam politiku privatnosti i slažem se da se moji podaci o
-              ličnosti obrađuju u skladu sa njom
+              Pročitao/la sam i razumem{' '}
+              <CustomText
+                className="text-suplementary-500"
+                onPress={() => {
+                  navigation.navigate('TermsOfUse');
+                }}>
+                Uslove korišćenja
+              </CustomText>{' '}
+              i{' '}
+              <CustomText
+                className="text-suplementary-500"
+                onPress={() => {
+                  navigation.navigate('PrivacyPolicy');
+                }}>
+                Politiku privatnosti
+              </CustomText>{' '}
+              , i slažem se da se moji podaci o ličnosti obrađuju u skladu sa
+              njima.
             </CustomText>
           </View>
           <Button
