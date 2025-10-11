@@ -101,13 +101,23 @@ const SingleUserOrder: React.FC = () => {
       );
       setOrder(canceledOrder);
       updateOrderInStore(canceledOrder);
-    } catch (err) {
-      Toast.show({
-        text1: 'Greška',
-        text2:
-          'Žao nam je, došlo je do greške prilikom otakazivanja porudžbine',
-        type: 'error',
-      });
+    } catch (err: any) {
+      const {status} = err.response;
+      if (status === 403) {
+        Toast.show({
+          text1: 'Greška',
+          text2:
+            'Porudžbinu možete otkazati samo u prvih sat vremena od potvrde porudžbine',
+          type: 'error',
+        });
+      } else {
+        Toast.show({
+          text1: 'Greška',
+          text2:
+            'Žao nam je, došlo je do greške prilikom otakazivanja porudžbine',
+          type: 'error',
+        });
+      }
       console.log('Error while canceling order', err);
     } finally {
       setLoading(false);

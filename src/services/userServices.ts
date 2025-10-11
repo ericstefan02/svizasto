@@ -41,6 +41,18 @@ const sendResetPasswordRequest = async (email: string): Promise<void> => {
   await apiClient.post('user/forgot-password-init', {email});
 };
 
+const resetPassword = async (
+  email: string,
+  password: string,
+  token: string,
+): Promise<void> => {
+  await apiClient.post('user/forgot-password-change', {
+    email,
+    password,
+    token,
+  });
+};
+
 const editUser = async (
   userId: string,
   body: UserEditFormValues,
@@ -103,4 +115,5 @@ export default {
   getMonthlySavings,
   getYearlysavings,
   sendResetPasswordRequest,
+  resetPassword,
 };

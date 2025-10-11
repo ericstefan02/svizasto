@@ -34,6 +34,7 @@ import productServices from '../services/productServices';
 import TermsOfUse from '../screens/TermsOfUse';
 import PrivacyPolicy from '../screens/PrivacyPolicy';
 import ForgotPassword from '../screens/ForgotPassword';
+import ResetPassword from '../screens/ResetPassword';
 
 export type RootStackParamList = {
   Home: undefined;
@@ -54,9 +55,27 @@ export type RootStackParamList = {
   TermsOfUse: undefined;
   PrivacyPolicy: undefined;
   ForgotPassword: undefined;
+  ResetPassword: {email: string; resetToken: string};
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
+
+const config = {
+  screens: {
+    ResetPassword: {
+      path: 'user-control/reset-password',
+    },
+  },
+};
+
+const linking = {
+  prefixes: [
+    'svizasto://',
+    'https://admin.svizasto.com',
+    'https://staging-admin.svizasto.com',
+  ],
+  config,
+};
 
 const AppNavigator = () => {
   const isUserLoaded = useUserStore(state => state.isUserLoaded);
@@ -148,7 +167,7 @@ const AppNavigator = () => {
   }
 
   return (
-    <NavigationContainer>
+    <NavigationContainer linking={linking}>
       <AxiosErrorHandler>
         <Stack.Navigator
           initialRouteName="Home"
@@ -178,6 +197,7 @@ const AppNavigator = () => {
             <Stack.Screen name="TermsOfUse" component={TermsOfUse} />
             <Stack.Screen name="PrivacyPolicy" component={PrivacyPolicy} />
             <Stack.Screen name="ForgotPassword" component={ForgotPassword} />
+            <Stack.Screen name="ResetPassword" component={ResetPassword} />
           </Stack.Group>
         </Stack.Navigator>
       </AxiosErrorHandler>
