@@ -4,7 +4,7 @@ export interface BottomNavigationTab {
   icon: string;
 }
 
-type nutriScoreType = 'A' | 'B' | 'C' | 'D' | 'E';
+export type nutriScoreType = 'A' | 'B' | 'C' | 'D' | 'E';
 
 export interface Product {
   id: number;

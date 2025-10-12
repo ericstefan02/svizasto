@@ -8,9 +8,10 @@ import Ionicon from 'react-native-vector-icons/Ionicons';
 import useCartStore from '../stores/useCartStore';
 import {colors} from '../configs/colors';
 import {useCustomNavigation} from '../hooks/useCustomNavigation';
-import {useEffect, useState} from 'react';
+import {useCallback, useEffect, useRef, useState} from 'react';
 import Button from '../components/common/Button';
 import CustomModal from '../components/common/CustomModal';
+import ProductNutriScore from '../components/products/ProductNutriScore';
 
 const SingleProduct: React.FC = () => {
   const route = useCustomRoute<'SingleProduct'>();
@@ -22,6 +23,40 @@ const SingleProduct: React.FC = () => {
   const [imageHeight, setImageHeight] = useState(320);
   const screenWidth = Dimensions.get('window').width;
   const imageWidth = screenWidth * 0.8;
+
+  const [isNutriScoreVisible, setIsNutriScoreVisible] = useState(false);
+
+  const scrollViewRef = useRef<ScrollView>(null);
+  const nutriScoreRef = useRef<View>(null);
+
+  const checkNutriScoreVisibility = useCallback(() => {
+    if (!nutriScoreRef.current) {
+      return;
+    }
+
+    nutriScoreRef.current.measure((x, y, width, height, pageX, pageY) => {
+      const windowHeight = Dimensions.get('window').height;
+      const elementVisibleBottom = pageY + height;
+      const isVisible =
+        elementVisibleBottom < windowHeight && pageY + height + 72 > 0;
+
+      if (isVisible !== isNutriScoreVisible) {
+        setIsNutriScoreVisible(isVisible);
+      }
+    });
+  }, [isNutriScoreVisible]);
+
+  const handleScroll = () => {
+    checkNutriScoreVisibility();
+  };
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      checkNutriScoreVisibility();
+    }, 100);
+
+    return () => clearTimeout(timer);
+  }, [product.nutriScore, checkNutriScoreVisibility]);
 
   useEffect(() => {
     if (product.picture) {
@@ -42,6 +77,9 @@ const SingleProduct: React.FC = () => {
     <SafeAreaView className="flex-1 bg-suplementary-100 relative">
       <HeaderBasicBar screenName={product.name} />
       <ScrollView
+        ref={scrollViewRef}
+        onScroll={handleScroll}
+        scrollEventThrottle={16}
         className="px-6 bg-neutral-50 pt-6 rounded-t-3xl"
         showsVerticalScrollIndicator={false}>
         <Image
@@ -94,6 +132,14 @@ const SingleProduct: React.FC = () => {
           <CustomText className="text-suplementary-700 text-lg font-medium">
             {product.info}
           </CustomText>
+          {!!product.nutriScore && (
+            <View ref={nutriScoreRef}>
+              <ProductNutriScore
+                product={product}
+                isVisible={isNutriScoreVisible}
+              />
+            </View>
+          )}
         </View>
       </ScrollView>
       <View className="h-[72px] bg-suplementary-100 mt-auto w-full flex flex-row gap-6 justify-center items-center">

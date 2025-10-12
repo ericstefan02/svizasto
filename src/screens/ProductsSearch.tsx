@@ -117,6 +117,9 @@ const ProductsSearch: React.FC = () => {
 
   useEffect(() => {
     const fetchItems = async () => {
+      if (loading) {
+        return;
+      }
       try {
         setLoading(true);
         const response = await productServices.getProductsWithPagination(
@@ -141,6 +144,8 @@ const ProductsSearch: React.FC = () => {
       }
     };
     fetchItems();
+    // ovo je dodato zbog loading state-a
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     page,
     debouncedSearch,
