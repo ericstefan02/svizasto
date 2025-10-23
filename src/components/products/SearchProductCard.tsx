@@ -5,6 +5,9 @@ import {Pressable} from 'react-native';
 import {useCustomNavigation} from '../../hooks/useCustomNavigation';
 import ProductCartControl from './ProductCartControl';
 import CustomText from '../common/CustomText';
+import {GlobalStyles} from '../../assets/style/GlobalStyles';
+import ProductActionLabel from './ProductActionLabel';
+import {formatPriceRSD} from '../../utils';
 
 interface SearchProductCardProps {
   product: Product;
@@ -22,7 +25,9 @@ const SearchProductCard: React.FC<SearchProductCardProps> = ({
       onPress={() => {
         navigation.navigate('SingleProduct', {product});
       }}
-      className={`${holderClassName} flex-row rounded-lg relative bg-neutral-100`}>
+      className={`${holderClassName} flex-row rounded-lg relative bg-neutral-50`}
+      style={GlobalStyles.productCardHolder}>
+      <ProductActionLabel product={product} />
       <View className="px-1 py-1 h-28 w-28 items-center justify-center my-auto">
         <Image
           source={{uri: product.picture}}
@@ -31,7 +36,7 @@ const SearchProductCard: React.FC<SearchProductCardProps> = ({
         />
       </View>
       <View className="flex-1 rounded-r-md p-4 gap-1.5">
-        <CustomText className="text-suplementary-700 leading-tight text-lg font-bold ">
+        <CustomText className="text-suplementary-700 leading-tight text-lg font-bold">
           {product.name}
         </CustomText>
         <CustomText className="text-suplementary-700 text-sm font-medium leading-tight">
@@ -43,15 +48,15 @@ const SearchProductCard: React.FC<SearchProductCardProps> = ({
           </CustomText>
         </View>
         <View className="mt-auto gap-0.5">
-          <CustomText className="text-2xl text-suplementary-500 font-bold leading-none">
-            {product.price}{' '}
+          <CustomText className="text-2xl text-suplementary-500 font-bold leading-tight">
+            {formatPriceRSD(product.actionPrice || product.price, false)}{' '}
             <CustomText className="text-suplementary-500 font-medium text-sm">
               RSD
             </CustomText>
           </CustomText>
 
-          <CustomText className="text-sm text-suplementary-700 leading-tigth">
-            {product.marketPrice}{' '}
+          <CustomText className="text-sm text-suplementary-700 leading-tight">
+            {formatPriceRSD(product.marketPrice, false)}{' '}
             <CustomText className="text-xs">RSD</CustomText>
           </CustomText>
         </View>

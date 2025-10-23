@@ -10,10 +10,10 @@ const usePagination = ({limit}: {limit: number}) => {
   }, [page, limit, total]);
 
   const increasePageIfPossible = useCallback(() => {
-    if (!isEndReached) {
+    if (!isEndReached && !loading) {
       setPage(prevPage => prevPage + 1);
     }
-  }, [isEndReached]);
+  }, [isEndReached, loading]);
 
   return {
     page,

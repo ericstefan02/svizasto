@@ -1,6 +1,8 @@
 import {Image, StyleSheet, View} from 'react-native';
 import {OrderProduct} from '../../interfaces';
 import CustomText from '../common/CustomText';
+import {GlobalStyles} from '../../assets/style/GlobalStyles';
+import {formatPriceRSD} from '../../utils';
 
 interface OrderItemProps {
   item: OrderProduct;
@@ -8,19 +10,21 @@ interface OrderItemProps {
 
 const OrderItem: React.FC<OrderItemProps> = ({item}) => {
   return (
-    <View className="px-4 py-3 rounded-md bg-neutral-100 flex-row gap-6 items-center">
+    <View
+      className="px-4 py-3 rounded-md bg-neutral-50 flex-row gap-6 items-center"
+      style={GlobalStyles.productCardHolder}>
       <Image source={{uri: item.picture}} style={style.imageSize} />
-      <View className="gap-2">
+      <View className="gap-2 flex-1">
         <CustomText className="text-suplementary-700 font-medium">
           {item.name}
         </CustomText>
         <CustomText className="text-suplementary-700">
-          {item.price}/{item.unit}
+          {formatPriceRSD(item.price)}/{item.unit}
         </CustomText>
         <CustomText className="text-suplementary-500">
-          Ukupno: {item.price} x{item.quantity} ={' '}
+          Ukupno: {formatPriceRSD(item.price, false)} x{item.quantity} ={' '}
           <CustomText className="font-bold">
-            {item.price * item.quantity} RSD
+            {formatPriceRSD(item.price * item.quantity)}
           </CustomText>
         </CustomText>
       </View>

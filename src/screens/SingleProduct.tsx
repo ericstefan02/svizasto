@@ -1,4 +1,12 @@
-import {Dimensions, Image, Pressable, ScrollView, View} from 'react-native';
+/* eslint-disable react-native/no-inline-styles */
+import {
+  Dimensions,
+  Image,
+  Platform,
+  Pressable,
+  ScrollView,
+  View,
+} from 'react-native';
 import {useCustomRoute} from '../hooks/useCustomRoute';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import HeaderBasicBar from '../components/layout/HeaderBasicBar';
@@ -12,6 +20,8 @@ import {useCallback, useEffect, useRef, useState} from 'react';
 import Button from '../components/common/Button';
 import CustomModal from '../components/common/CustomModal';
 import ProductNutriScore from '../components/products/ProductNutriScore';
+import ProductActionLabel from '../components/products/ProductActionLabel';
+import {formatPriceRSD, formatDateEUtime} from '../utils';
 
 const SingleProduct: React.FC = () => {
   const route = useCustomRoute<'SingleProduct'>();
@@ -63,7 +73,10 @@ const SingleProduct: React.FC = () => {
       Image.getSize(
         product.picture,
         (width, height) => {
-          const calculatedHeight = (imageWidth / width) * height;
+          let calculatedHeight = (imageWidth / width) * height;
+          if (calculatedHeight > 320) {
+            calculatedHeight = 320;
+          }
           setImageHeight(calculatedHeight);
         },
         error => {
@@ -85,6 +98,7 @@ const SingleProduct: React.FC = () => {
         <Image
           source={{uri: product.picture}}
           style={{
+            resizeMode: 'contain',
             width: imageWidth,
             height: imageHeight,
           }}
@@ -95,29 +109,61 @@ const SingleProduct: React.FC = () => {
             {product.name}
           </CustomText>
           <CustomText className="text-suplementary-700 font-medium text-xl">
-            {product.supplier.name}
+            {product.supplier?.name}
           </CustomText>
           <CustomText className="text-suplementary-700 font-medium">
             {product.weight} {product.unit}
           </CustomText>
-          <View className="bg-suplementary-100 rounded-3xl gap-4 py-6">
+          <View
+            className={`bg-suplementary-100 rounded-3xl gap-4 ${
+              product.onAction ? 'pt-14' : 'pt-6'
+            } pb-6 relative`}>
+            <ProductActionLabel product={product} size="large" />
             <View className="justify-between items-center gap-2">
               <CustomText className="leading-tight text-lg text-suplementary-700 font-medium">
                 Cena za članove
               </CustomText>
-              <View className="px-5 py-2 bg-suplementary-500 rounded-full">
+              <View className="flex-row items-center gap-4 px-5 py-2 bg-suplementary-500 rounded-full relative">
+                {/* Ne treba za sada */}
+                {/* {!!product.actionPrice && (
+                  <Ionicon
+                    name="pricetag"
+                    style={{transform: [{scaleX: -1}]}}
+                    className="absolute -top-1 -right-3"
+                    size={32}
+                    color={colors.suplementary_400}
+                  />
+                )} */}
                 <CustomText className="text-neutral-50 text-3xl font-black leading-tight">
-                  {product.price}{' '}
-                  <CustomText className="text-neutral-50 text-lg font-medium">
+                  {formatPriceRSD(product.actionPrice || product.price, false)}{' '}
+                  <CustomText className="text-neutral-50 text-base font-medium">
                     RSD
                   </CustomText>
                 </CustomText>
+                {product.actionPrice && (
+                  <CustomText className="text-neutral-50 text font-medium line-through">
+                    {formatPriceRSD(product.price)}
+                  </CustomText>
+                )}
               </View>
             </View>
+            {product.offer?.expirationDate && (
+              <View className="items-center justify-center -mt-2">
+                <CustomText className="leading-tight text-sm font-medium text-suplementary-700">
+                  Akcija važi do:{' '}
+                  {formatDateEUtime(product.offer?.expirationDate)}
+                </CustomText>
+              </View>
+            )}
             <View className="items-center justify-between gap-2">
               <CustomText className="text-2xl font-semibold text-suplementary-700">
-                <CustomText className="text-base">MP cena: </CustomText>
-                {product.marketPrice}{' '}
+                <CustomText
+                  className={`text-base ${
+                    Platform.OS === 'ios' && 'leading-relaxed'
+                  }`}>
+                  MP cena:{' '}
+                </CustomText>
+                {formatPriceRSD(product.marketPrice, false)}{' '}
                 <CustomText className="text-base font-medium">RSD</CustomText>{' '}
               </CustomText>
               <Button

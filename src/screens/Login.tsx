@@ -62,7 +62,7 @@ const Login: React.FC = () => {
             resizeMode="contain"
           />
 
-          <CustomText className="text-3xl leading-none font-bold text-suplementary-700">
+          <CustomText className="text-3xl leading-tight font-bold text-suplementary-700">
             Dobro došli nazad
           </CustomText>
 

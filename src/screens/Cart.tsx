@@ -8,6 +8,7 @@ import {
   ActivityIndicator,
   FlatList,
   ListRenderItem,
+  Platform,
   Pressable,
   View,
 } from 'react-native';
@@ -28,7 +29,7 @@ import CustomModal from '../components/common/CustomModal';
 import CustomSwipeButton from '../components/common/CustomSwipeButton';
 import {useUserAddresses} from '../hooks/useUserAddresses';
 import CustomSelectModal from '../components/common/CustomSelectModal';
-import {formatUserAddress} from '../utils/index';
+import {formatPriceRSD, formatUserAddress} from '../utils/index';
 import orderServices from '../services/orderServices';
 import Input from '../components/common/Input';
 import useCommonStore from '../stores/useCommonStore';
@@ -45,7 +46,11 @@ const Cart: React.FC = () => {
 
   const fullProductsPrice = useMemo(() => {
     return products
-      .reduce((total, item) => total + item.quantity * item.price, 0)
+      .reduce(
+        (total, item) =>
+          total + item.quantity * (item.actionPrice || item.price),
+        0,
+      )
       .toFixed(2);
   }, [products]);
 
@@ -75,6 +80,7 @@ const Cart: React.FC = () => {
           productsIds,
         );
         updateProductsPrices(liveProducts);
+        setIsCartSynced(true);
         console.log('Sync cart items run');
       } catch (err) {
         console.log('Error while fetching live products');
@@ -82,7 +88,6 @@ const Cart: React.FC = () => {
     };
     if (!isCartSynced && products.length) {
       syncCart();
-      setIsCartSynced(true);
     }
   }, [isCartSynced, products, setIsCartSynced, updateProductsPrices]);
 
@@ -158,7 +163,7 @@ const Cart: React.FC = () => {
             Cena artikala ( sa PDV-om )
           </CustomText>
           <CustomText className="text-suplementary-700 font-medium">
-            {fullProductsPrice} RSD
+            {formatPriceRSD(fullProductsPrice)}
           </CustomText>
         </View>
         <View className="flex-row items-center justify-between">
@@ -177,9 +182,9 @@ const Cart: React.FC = () => {
               />
             ) : (
               <CustomText className="text-suplementary-700 font-medium">
-                {deliveryPlan?.price?.toFixed(2) ||
-                  averageDeliveryPlanPrice.toFixed(2)}{' '}
-                RSD
+                {formatPriceRSD(
+                  deliveryPlan?.price || averageDeliveryPlanPrice,
+                )}
               </CustomText>
             )}
             {!deliveryPlan && !!averageDeliveryPlanPrice && (
@@ -202,7 +207,7 @@ const Cart: React.FC = () => {
             Ukupna cena ( sa PDV-om )
           </CustomText>
           <CustomText className="text-suplementary-700 font-medium">
-            {fullPrice} RSD
+            {formatPriceRSD(fullPrice)}
           </CustomText>
         </View>
       </View>
@@ -262,7 +267,7 @@ const Cart: React.FC = () => {
       id: p.id,
       name: p.name,
       picture: p.picture,
-      price: +p.price,
+      price: p.actionPrice ? +p.actionPrice : +p.price,
       marketPrice: p.marketPrice ? +p.marketPrice : null,
       weight: +p.weight,
       unit: p.unit,
@@ -348,12 +353,12 @@ const Cart: React.FC = () => {
       <View className="flex-1 bg-neutral-50 rounded-t-3xl">
         <FlatList
           data={products}
-          className="px-4 my-4"
+          className="px-4 my-3"
           renderItem={renderCartItem}
           ListFooterComponent={renderCartFooter}
           keyExtractor={item => item.id.toString()}
           showsVerticalScrollIndicator={false}
-          contentContainerClassName={products.length ? '' : 'my-auto'}
+          contentContainerClassName={`${products.length ? '' : 'my-auto'} py-1`}
           ListEmptyComponent={renderListEmpty}
         />
         {!!products.length && (
@@ -368,7 +373,7 @@ const Cart: React.FC = () => {
                 <ActivityIndicator size={32} color={colors.suplementary_500} />
               ) : (
                 <CustomText className="text-suplementary-500 font-black text-3xl">
-                  {fullPrice} RSD
+                  {formatPriceRSD(fullPrice)}
                 </CustomText>
               )}
             </View>
@@ -399,9 +404,13 @@ const Cart: React.FC = () => {
             modalTitle="Adrese"
             selectText="Izaberite adresu dostave"
             itemsEmptyMessage="Nemate sačuvanih adresa"
-            additionalControlButtonText="Dodaj adresu"
+            // TODO: isključiti za prvu verziju, pa dodati kasnije
+            // additionalControlButtonText="Dodaj adresu"
             onAdditionalControlButtonPress={() => {
               navigation.navigate('AddressCreationScreen');
+              if (Platform.OS === 'ios') {
+                setShowFinishOrderModal(false);
+              }
             }}
             selectedValue={selectedAddress}
             onSelect={address => {

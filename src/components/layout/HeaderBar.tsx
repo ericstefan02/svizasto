@@ -1,4 +1,4 @@
-import {Linking, Pressable, View} from 'react-native';
+import {Linking, Platform, Pressable, View} from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {colors} from '../../configs/colors.js';
 import UserPicture from '../User/UserPicture';
@@ -124,8 +124,11 @@ const HeaderBar = () => {
             color={colors.suplementary_500}
           />
           {!!productsInCart && (
-            <View className="absolute bg-suplementary-500  -top-1 -right-2 items-center justify-center rounded-full h-[18px] w-[18px]">
-              <CustomText className="text-suplementary-100 leading-tight font-bold text-xs">
+            <View className="absolute bg-suplementary-500  -top-1 -right-2 items-center justify-center rounded-full h-5 w-5">
+              <CustomText
+                className={`text-suplementary-100 ${
+                  Platform.OS === 'android' && 'leading-tight'
+                } font-bold text-xs`}>
                 {productsCount()}
               </CustomText>
             </View>

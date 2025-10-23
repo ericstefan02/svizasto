@@ -1,6 +1,7 @@
 import {Image, StyleSheet, View} from 'react-native';
 import {Organization} from '../../interfaces';
 import CustomText from '../common/CustomText';
+import {GlobalStyles} from '../../assets/style/GlobalStyles';
 
 interface OrganizationCardProps {
   organization: Organization;
@@ -8,9 +9,11 @@ interface OrganizationCardProps {
 
 const OrganizationCard: React.FC<OrganizationCardProps> = ({organization}) => {
   return (
-    <View className="rounded-lg bg-neutral-100 h-full px-10 items-center justify-center border border-suplementary-200 gap-4">
+    <View
+      className="rounded-lg bg-neutral-50 h-full px-10 items-center justify-center gap-4"
+      style={GlobalStyles.productCardHolder}>
       <Image source={{uri: organization.picture}} style={styles.imageSyle} />
-      <CustomText className="text-xl font-semibold text-suplementary-700">
+      <CustomText className="text-xl font-semibold text-suplementary-700 text-center">
         {organization.name}
       </CustomText>
     </View>

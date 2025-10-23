@@ -32,7 +32,7 @@ const HeaderBasicBar: React.FC<HeaderBasicBarProps> = ({screenName}) => {
           color={colors.suplementary_500}
         />
         <CustomText
-          className="text-suplementary-500 font-medium leading-tight flex-1"
+          className="text-suplementary-500 font-medium leading-tight flex-1 pr-2"
           numberOfLines={1}>
           {screenName}
         </CustomText>
@@ -43,7 +43,7 @@ const HeaderBasicBar: React.FC<HeaderBasicBarProps> = ({screenName}) => {
         }}>
         <Image
           source={require('../../assets/img/logoLight.png')}
-          style={{height: 34, width: 34}}
+          style={{resizeMode: 'contain', width: 34}}
         />
       </Pressable>
     </View>

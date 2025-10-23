@@ -58,7 +58,11 @@ const useCartStore = create<CartStore>()(
             );
 
             if (liveProduct) {
-              return {...product, price: liveProduct.price};
+              return {
+                ...product,
+                price: liveProduct.price,
+                actionPrice: liveProduct.actionPrice,
+              };
             }
 
             return product;

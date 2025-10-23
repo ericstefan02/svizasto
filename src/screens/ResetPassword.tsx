@@ -76,7 +76,7 @@ const ResetPassword: React.FC = () => {
             style={{width: 200, height: 195}}
             resizeMode="contain"
           />
-          <CustomText className="text-3xl text-center leading-none font-bold text-suplementary-700">
+          <CustomText className="text-3xl text-center leading-tight font-bold text-suplementary-700">
             Promena lozinke
           </CustomText>
 

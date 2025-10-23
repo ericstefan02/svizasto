@@ -61,13 +61,13 @@ const UserOrdersHistory: React.FC = () => {
       <HeaderBasicBar screenName="Istorija porudžbina" />
       <View className="flex-1 bg-neutral-50 rounded-t-3xl">
         <FlatList
-          className="px-4 my-4"
+          className="px-4 my-3"
           data={orders}
           renderItem={renderItem}
           keyExtractor={order => order.id.toString()}
           onEndReached={increasePageIfPossible}
           showsVerticalScrollIndicator={false}
-          contentContainerClassName={orders.length ? '' : 'my-auto'}
+          contentContainerClassName={`${orders.length ? '' : 'my-auto'} py-1`}
           ListEmptyComponent={<EmptyOrdersHistoryFlatList loading={loading} />}
           ListFooterComponent={
             <>

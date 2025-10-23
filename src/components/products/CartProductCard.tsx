@@ -6,6 +6,8 @@ import useCartStore from '../../stores/useCartStore';
 import {useMemo} from 'react';
 import {useCustomNavigation} from '../../hooks/useCustomNavigation';
 import CustomText from '../common/CustomText';
+import {GlobalStyles} from '../../assets/style/GlobalStyles';
+import {formatPriceRSD} from '../../utils';
 
 interface CartProductCardProps {
   product: CartProduct;
@@ -22,8 +24,10 @@ const CartProductCard: React.FC<CartProductCardProps> = ({
   const productInCart = products.find(p => p.id === product.id);
   const productPriceInCart = useMemo(() => {
     if (productInCart) {
-      const value = productInCart.price * productInCart.quantity;
-      return Number.isInteger(value) ? value : value.toFixed(2);
+      const value =
+        (productInCart.actionPrice || productInCart.price) *
+        productInCart.quantity;
+      return formatPriceRSD(value, false);
     }
     return 0;
   }, [productInCart]);
@@ -34,7 +38,8 @@ const CartProductCard: React.FC<CartProductCardProps> = ({
   return (
     <Pressable
       onPress={handleProductPressed}
-      className={`${wrapperClassName} p-4 bg-neutral-100 rounded-lg gap-4 relative`}>
+      className={`${wrapperClassName} p-4 bg-neutral-50 rounded-lg gap-4 relative`}
+      style={GlobalStyles.productCardHolder}>
       <View className="flex-row gap-4 items-start">
         <Image
           source={{uri: product.picture}}
@@ -49,7 +54,8 @@ const CartProductCard: React.FC<CartProductCardProps> = ({
             {product.supplier.name}
           </CustomText>
           <CustomText className="text-suplementary-500 font-bold">
-            {product.price} RSD / {product.unit}
+            {formatPriceRSD(product.actionPrice || product.price)} /{' '}
+            {product.unit.toLowerCase()}
           </CustomText>
         </View>
       </View>
@@ -58,8 +64,7 @@ const CartProductCard: React.FC<CartProductCardProps> = ({
           Cena artikala:{' '}
           <CustomText className="text-suplementary-700">
             {productPriceInCart}
-          </CustomText>{' '}
-          <CustomText className="text-sm">RSD</CustomText>
+          </CustomText>
         </CustomText>
       </View>
       <View className="absolute right-0 bottom-0">

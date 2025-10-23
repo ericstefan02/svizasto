@@ -1,8 +1,9 @@
 import {Image, Pressable, StyleSheet, View} from 'react-native';
 import {Order} from '../../interfaces';
 import {useCustomNavigation} from '../../hooks/useCustomNavigation';
-import {formatDateEUtime} from '../../utils';
+import {formatDateEUtime, formatPriceRSD} from '../../utils';
 import CustomText from '../common/CustomText';
+import {GlobalStyles} from '../../assets/style/GlobalStyles';
 
 interface OrderHistoryCardProps {
   order: Order;
@@ -37,7 +38,8 @@ const OrderHistoryCard: React.FC<OrderHistoryCardProps> = ({
 
   return (
     <Pressable
-      className={`${holderClassName} px-4 py-3 bg-neutral-100 rounded-md flex-row items-center gap-4`}
+      className={`${holderClassName} px-4 py-3 bg-neutral-50 rounded-md flex-row items-center gap-4`}
+      style={GlobalStyles.productCardHolder}
       onPress={navigateToSingleOrderScreen}>
       <Image
         source={{uri: order.items[0].picture}}
@@ -50,7 +52,7 @@ const OrderHistoryCard: React.FC<OrderHistoryCardProps> = ({
             {formatDateEUtime(order.created_at)}
           </CustomText>
           <CustomText className="text-lg font-bold text-suplementary-500">
-            {order.totalPrice} RSD
+            {formatPriceRSD(order.totalPrice)}
           </CustomText>
         </View>
         <CustomText

@@ -12,6 +12,7 @@ import {colors} from '../configs/colors';
 import CustomText from '../components/common/CustomText';
 import Button from '../components/common/Button';
 import {useCustomNavigation} from '../hooks/useCustomNavigation';
+import {formatPriceRSD} from '../utils';
 
 const LIMIT = 20;
 
@@ -148,7 +149,7 @@ const UserSavings: React.FC = () => {
             Nedeljna ušteda
           </CustomText>
           <CustomText className="text-xl font-bold text-suplementary-500 leading-tight">
-            {weeklySavedAmount.toFixed(2)} RSD
+            {formatPriceRSD(weeklySavedAmount)}
           </CustomText>
         </View>
         <View className="w-full h-px bg-suplementary-500/30" />
@@ -157,7 +158,7 @@ const UserSavings: React.FC = () => {
             Mesečna ušteda
           </CustomText>
           <CustomText className="text-xl font-bold text-suplementary-500 leading-tight">
-            {monthlySavedAmount.toFixed(2)} RSD
+            {formatPriceRSD(monthlySavedAmount)}
           </CustomText>
         </View>
         <View className="w-full h-px bg-suplementary-500/30" />
@@ -166,7 +167,7 @@ const UserSavings: React.FC = () => {
             Godišnja ušteda
           </CustomText>
           <CustomText className="text-xl font-bold text-suplementary-500 leading-tight">
-            {yearlySavedAmount.toFixed(2)} RSD
+            {formatPriceRSD(yearlySavedAmount)}
           </CustomText>
         </View>
       </View>

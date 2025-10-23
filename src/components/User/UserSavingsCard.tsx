@@ -2,7 +2,7 @@ import {Pressable} from 'react-native';
 import {UserSavings} from '../../interfaces';
 import CustomText from '../common/CustomText';
 import {useCustomNavigation} from '../../hooks/useCustomNavigation';
-import {formatDateEUtime} from '../../utils';
+import {formatDateEUtime, formatPriceRSD} from '../../utils';
 
 interface UserSavingsProps {
   userSavings: UserSavings;
@@ -24,7 +24,7 @@ const UserSavingsCard: React.FC<UserSavingsProps> = ({
         {formatDateEUtime(userSavings.created_at, false)}
       </CustomText>
       <CustomText className="text-suplementary-500 font-semibold text-lg">
-        {Number(userSavings.amountSaved).toFixed(2)} RSD
+        {formatPriceRSD(userSavings.amountSaved)}
       </CustomText>
     </Pressable>
   );

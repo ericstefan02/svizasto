@@ -61,9 +61,11 @@ const editUser = async (
   return response.data;
 };
 
-const deleteUser = async (userId: string) => {
-  const response = await apiClient.delete(`user/${userId}`);
-  return response.data;
+const deactivateUser = async (
+  userId: string,
+  password: string,
+): Promise<void> => {
+  await apiClient.patch(`user/${userId}`, {password});
 };
 
 const getUserSavings = async (
@@ -108,7 +110,7 @@ export default {
   logout,
   registerWithEmail,
   registerWithUniqueNumber,
-  deleteUser,
+  deactivateUser,
   editUser,
   getUserSavings,
   getWeeklySavings,

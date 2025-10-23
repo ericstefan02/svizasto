@@ -16,11 +16,13 @@ import Tabs from '../components/common/HorizontalTabs';
 import useManufacturersStore from '../stores/useManufacturersStore';
 import ProductsFilters from '../components/products/ProductFilters';
 import {usePriceRange} from '../hooks/usePriceRange';
+import {useCustomNavigation} from '../hooks/useCustomNavigation';
 
 const LIMIT = 15;
 const SEARCH_DELAY = 300;
 
 const ProductsSearch: React.FC = () => {
+  const navigation = useCustomNavigation();
   const route = useCustomRoute<'ProductsSearch'>();
   const category = route.params?.category;
   const [supplierId, setSupplierId] = useState(route.params?.manufacturerId);
@@ -74,11 +76,20 @@ const ProductsSearch: React.FC = () => {
 
   const onCategoryTabPress = useCallback(
     (categoryParam: Category) => {
+      if (
+        categoryParam.childCategories.length &&
+        categoryParam.id !== category?.id
+      ) {
+        navigation.push('ProductsSearch', {category: categoryParam});
+        return;
+      }
       setActiveCategoryTab(categoryParam);
       setPage(1);
       setCategoryId(categoryParam.id);
     },
-    [setPage, setCategoryId],
+    // ovo je dodato zbog category id-ja
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [setPage, setCategoryId, navigation],
   );
 
   const renderItem: ListRenderItem<Product> = useCallback(({item, index}) => {
@@ -198,13 +209,13 @@ const ProductsSearch: React.FC = () => {
           </View>
         )}
         <FlatList
-          className="px-4 my-4"
+          className="px-4 my-3"
           data={products}
           renderItem={renderItem}
           keyExtractor={item => item.id.toString()}
           onEndReached={increasePageIfPossible}
           showsVerticalScrollIndicator={false}
-          contentContainerClassName={products.length ? '' : 'my-auto'}
+          contentContainerClassName={`${products.length ? '' : 'my-auto'} py-1`}
           ListEmptyComponent={<EmptyProductsFlatList loading={loading} />}
           ListFooterComponent={
             <>

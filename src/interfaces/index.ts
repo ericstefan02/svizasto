@@ -10,6 +10,7 @@ export interface Product {
   id: number;
   name: string;
   price: number;
+  actionPrice: number | null;
   marketPrice: number | null;
   weight: number;
   unit: string;
@@ -20,6 +21,8 @@ export interface Product {
   supplier: Manufacturer;
   lagerQuantity: number | null;
   maxPerOrderQuantity: number | null;
+  onAction: boolean;
+  offer: Offer | null;
 }
 
 export interface CartProduct extends Product {
@@ -237,7 +240,7 @@ export interface DeliveryPlan {
 
 export type OfferEntityType = 'ITEM' | 'ORGANIZATION' | 'SUPPLIER' | 'COURIER';
 
-export type OfferType = 'SPECIAL' | 'DISCOUNT';
+export type OfferType = 'SPECIAL' | 'ACTION';
 
 export type OfferStatus = 'ACTIVE' | 'CLOSED';
 
@@ -248,6 +251,12 @@ export interface Offer {
   status: OfferStatus;
   entityType: OfferEntityType;
   entityId: number;
+  entity: Product | Organization | Manufacturer | null;
+  subEntityId: number | null;
+  subEntityType: OfferEntityType | null;
+  subEntity: Product | Organization | Manufacturer | null;
+  mainPaige: boolean;
+  expirationDate: string;
 }
 
 export interface TrendingProduct {

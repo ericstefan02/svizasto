@@ -1,4 +1,4 @@
-import {FlatList, ListRenderItem, View} from 'react-native';
+import {FlatList, ListRenderItem, Platform, View} from 'react-native';
 import CustomModal from '../common/CustomModal';
 import {useCustomNavigation} from '../../hooks/useCustomNavigation';
 import Ionicons from 'react-native-vector-icons/Ionicons';
@@ -66,7 +66,13 @@ const UserAddressesModal: React.FC<UserAddressesModalProps> = ({
         rounded="rounded-md"
         paddingVertical="py-5"
         stretched={true}
-        onPress={() => navigation.navigate('AddressCreationScreen')}
+        onPress={() => {
+          navigation.navigate('AddressCreationScreen');
+          // Trebalo bi da mora samo na IOS-u
+          if (Platform.OS === 'ios') {
+            onClose();
+          }
+        }}
       />
     </CustomModal>
   );

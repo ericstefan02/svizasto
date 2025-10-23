@@ -117,19 +117,22 @@ const AppNavigator = () => {
         const response = await categoryServices.getAllParentCategories();
         useCategoriesStore.getState().setParentCategories(response);
       } catch (err) {
-        console.log('Error while fetching parent categories');
+        console.log('Error while fetching parent categories', err);
       }
     };
 
     const getPremiumManufacturerOffers = async () => {
       try {
         const response = await offerServices.getOffersWithPagination(
+          1,
+          12,
           'SUPPLIER',
           'SPECIAL',
+          true,
         );
         useOffersStore.getState().setPremiumOffers(response.offers);
       } catch (err) {
-        console.log('Error while fetching premium offers');
+        console.log('Error while fetching premium offers', err);
       }
     };
 
@@ -140,7 +143,7 @@ const AppNavigator = () => {
         const wholeProducts = await productServices.getLiveProductsByIds(ids);
         useProductsStore.getState().setTrendingProducts(wholeProducts);
       } catch (err) {
-        console.log('Error while fetching trending products');
+        console.log('Error while fetching trending products', err);
       }
     };
 

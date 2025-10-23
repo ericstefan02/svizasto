@@ -9,6 +9,14 @@ const apiClient = axios.create({
 });
 
 const noRefreshRoutes = ['auth/login', 'auth/refresh', 'auth/logout'];
+const publicRoutes = [
+  'organization/all',
+  'supplier',
+  'category/all-parents',
+  'offer',
+  'order/top-items',
+  'item/sync-cart-items',
+];
 
 let isRefreshing = false;
 
@@ -53,44 +61,55 @@ apiClient.interceptors.request.use(
       const isTokenExpired = Date.now() >= decodedToken.exp * 1000;
       const refreshToken = await getToken('refreshToken');
 
-      if (isTokenExpired && refreshToken) {
-        if (isRefreshing) {
-          return new Promise<InternalAxiosRequestConfig>((resolve, reject) => {
-            failedQueue.push({
-              resolve: (newConfigFromQueue: InternalAxiosRequestConfig) => {
-                config.headers.Authorization =
-                  newConfigFromQueue.headers?.Authorization;
-                resolve(config);
-              },
-              reject: reject,
-            });
-          });
+      if (isTokenExpired) {
+        const isPublic = publicRoutes.some(route =>
+          (config.url as string).startsWith(route),
+        );
+        if (isPublic) {
+          delete config.headers.Authorization;
+          return config;
         }
-
-        isRefreshing = true;
-
-        try {
-          const newAuthToken = await refreshTokenService(refreshToken);
-          if (newAuthToken) {
-            await storeTokens(newAuthToken);
-            config.headers.Authorization = `Bearer ${newAuthToken}`;
-            processQueue(null, newAuthToken);
-          } else {
-            const error = new AxiosError(
-              'Failed to refresh token: New auth token is null.',
-              'TOKEN_REFRESH_FAILED',
-              config,
-              null,
-              {status: 401, data: 'Refresh token invalid or expired.'} as any,
+        if (refreshToken) {
+          if (isRefreshing) {
+            return new Promise<InternalAxiosRequestConfig>(
+              (resolve, reject) => {
+                failedQueue.push({
+                  resolve: (newConfigFromQueue: InternalAxiosRequestConfig) => {
+                    config.headers.Authorization =
+                      newConfigFromQueue.headers?.Authorization;
+                    resolve(config);
+                  },
+                  reject: reject,
+                });
+              },
             );
-            processQueue(error);
-            return Promise.reject(error);
           }
-        } catch (refreshError) {
-          processQueue(refreshError as AxiosError);
-          return Promise.reject(refreshError);
-        } finally {
-          isRefreshing = false;
+
+          isRefreshing = true;
+
+          try {
+            const newAuthToken = await refreshTokenService(refreshToken);
+            if (newAuthToken) {
+              await storeTokens(newAuthToken);
+              config.headers.Authorization = `Bearer ${newAuthToken}`;
+              processQueue(null, newAuthToken);
+            } else {
+              const error = new AxiosError(
+                'Failed to refresh token: New auth token is null.',
+                'TOKEN_REFRESH_FAILED',
+                config,
+                null,
+                {status: 401, data: 'Refresh token invalid or expired.'} as any,
+              );
+              processQueue(error);
+              return Promise.reject(error);
+            }
+          } catch (refreshError) {
+            processQueue(refreshError as AxiosError);
+            return Promise.reject(refreshError);
+          } finally {
+            isRefreshing = false;
+          }
         }
       }
     }

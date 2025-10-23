@@ -4,7 +4,7 @@ import HeaderBasicBar from '../components/layout/HeaderBasicBar';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 
 import {Alert, ScrollView, View} from 'react-native';
-import {formatDateEUtime, formatOrderAddress} from '../utils';
+import {formatDateEUtime, formatOrderAddress, formatPriceRSD} from '../utils';
 import {useState} from 'react';
 import {colors} from '../configs/colors';
 import productServices from '../services/productServices';
@@ -201,7 +201,7 @@ const SingleUserOrder: React.FC = () => {
               />
               <CustomText className="text-suplementary-700 font-medium leading-tight">
                 {' '}
-                {Number(order.totalPrice).toFixed(2)} RSD
+                {formatPriceRSD(order.totalPrice)}
               </CustomText>
             </View>
           </View>
@@ -222,7 +222,7 @@ const SingleUserOrder: React.FC = () => {
               Naručeni proizvodi
             </CustomText>
             <CustomText className="text-suplementary-500 text-lg font-bold">
-              {order.itemsTotalPrice} RSD
+              {formatPriceRSD(order.itemsTotalPrice)}
             </CustomText>
           </View>
           <View className="gap-4">
@@ -235,7 +235,7 @@ const SingleUserOrder: React.FC = () => {
               Cena dostave
             </CustomText>
             <CustomText className="text-suplementary-500 text-lg font-bold">
-              {order.deliveryTotalPrice} RSD
+              {formatPriceRSD(order.deliveryTotalPrice)}
             </CustomText>
           </View>
           <View className="h-px w-full bg-suplementary-700/30" />
@@ -244,7 +244,7 @@ const SingleUserOrder: React.FC = () => {
               Ukupno u RSD ( sa PDV-om)
             </CustomText>
             <CustomText className="text-suplementary-500 text-lg font-bold">
-              {order.totalPrice} RSD
+              {formatPriceRSD(order.totalPrice)}
             </CustomText>
           </View>
           <View className="h-px w-full bg-suplementary-700/30" />

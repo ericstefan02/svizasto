@@ -33,3 +33,25 @@ export const formatDateEUtime = (timestamp: string | null, showTime = true) => {
 
   return `${day}.${month}.${year} ${showTime ? `| ${hours}:${minutes}` : ''}`;
 };
+
+export const formatPriceRSD = (
+  price: number | string | null,
+  includeCurrency = true,
+) => {
+  const options: Intl.NumberFormatOptions = {
+    style: includeCurrency ? 'currency' : 'decimal',
+    currency: 'RSD',
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  };
+
+  const formatter = new Intl.NumberFormat('sr-RS', options);
+
+  if (price === null) {
+    return formatter.format(0);
+  }
+
+  const numericPrice = typeof price === 'string' ? parseFloat(price) : price;
+
+  return formatter.format(numericPrice);
+};

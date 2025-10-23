@@ -1,4 +1,4 @@
-import {Alert, ScrollView, View} from 'react-native';
+import {Alert, Platform, ScrollView, View} from 'react-native';
 // import {useCustomNavigation} from '../hooks/useCustomNavigation';
 import useUserStore from '../stores/useUserStore';
 import {SafeAreaView} from 'react-native-safe-area-context';
@@ -14,6 +14,7 @@ import CustomText from '../components/common/CustomText';
 import UserEditForm from '../components/User/UserEditForm';
 import {useState} from 'react';
 import UserAddressesModal from '../components/User/UserAddressesModal';
+import UserPasswordConfirmModal from '../components/User/UserPasswordConfirmModal';
 
 const UserProfile: React.FC = () => {
   const navigation = useCustomNavigation();
@@ -21,19 +22,32 @@ const UserProfile: React.FC = () => {
   const {logoutLocally} = useLogin();
 
   const [showAddressesModal, setShowAddressesModal] = useState(false);
+  const [showConfirmDeleteModal, setShowConfirmDeleteModal] = useState(false);
+  const [loadingDeactivate, setLoadingDeactivate] = useState(false);
+  const [deactivateError, setDeactivateError] = useState<string>('');
 
-  const deleteUser = async () => {
+  const deactivateUserProfile = async (password: string) => {
     try {
-      await userServices.deleteUser(user?.id as string);
+      setLoadingDeactivate(true);
+      await userServices.deactivateUser(user?.id as string, password);
+      setDeactivateError('');
       await logoutLocally();
+      if (Platform.OS === 'ios') {
+        setShowConfirmDeleteModal(false);
+      }
       navigation.navigate('Login');
       Toast.show({
         text1: 'Uspeh',
         text2: 'Uspešno ste deaktivirali nalog',
         type: 'info',
       });
-    } catch (err) {
+    } catch (err: any) {
       console.log('Error while deleting user');
+      const {status} = err.response;
+      if (status === 403) {
+        setDeactivateError('Pogrešna lozinka, molimo pokušajte ponovo');
+        return;
+      }
       Toast.show({
         text1: 'Greška',
         text2:
@@ -41,6 +55,8 @@ const UserProfile: React.FC = () => {
         type: 'error',
         visibilityTime: 6000,
       });
+    } finally {
+      setLoadingDeactivate(false);
     }
   };
 
@@ -51,7 +67,9 @@ const UserProfile: React.FC = () => {
       [
         {
           text: 'Da',
-          onPress: deleteUser,
+          onPress: () => {
+            setShowConfirmDeleteModal(true);
+          },
         },
         {
           text: 'Ne',
@@ -72,12 +90,13 @@ const UserProfile: React.FC = () => {
         navigation.navigate('UserOrdersHistory');
       },
     },
-    {
-      text: 'Adrese',
-      onPress: () => {
-        setShowAddressesModal(true);
-      },
-    },
+    // TODO: za prvu verziju izostaviti, pa kasnije dodati
+    // {
+    //   text: 'Adrese',
+    //   onPress: () => {
+    //     setShowAddressesModal(true);
+    //   },
+    // },
     {
       text: 'Pregled uštede',
       onPress: () => {
@@ -128,6 +147,15 @@ const UserProfile: React.FC = () => {
         onClose={() => {
           setShowAddressesModal(false);
         }}
+      />
+      <UserPasswordConfirmModal
+        isVisible={showConfirmDeleteModal}
+        loading={loadingDeactivate}
+        error={deactivateError}
+        onClose={() => {
+          setShowConfirmDeleteModal(false);
+        }}
+        onConfirm={deactivateUserProfile}
       />
     </SafeAreaView>
   );

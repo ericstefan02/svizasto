@@ -2,6 +2,9 @@ import {Image, Pressable, StyleSheet, View} from 'react-native';
 import {Product} from '../../interfaces';
 import CustomText from '../common/CustomText';
 import {useCustomNavigation} from '../../hooks/useCustomNavigation';
+import {GlobalStyles} from '../../assets/style/GlobalStyles';
+import ProductActionLabel from './ProductActionLabel';
+import {formatPriceRSD} from '../../utils';
 
 interface TrendingProductProps {
   product: Product;
@@ -11,10 +14,12 @@ const TrendingProduct: React.FC<TrendingProductProps> = ({product}) => {
   const navigation = useCustomNavigation();
   return (
     <Pressable
-      className="rounded-xl bg-neutral-100 p-4 gap-2 items-center"
+      className="rounded-xl bg-neutral-50 p-4 mt-6 mb-4 gap-2 relative items-center"
+      style={GlobalStyles.productCardHolder}
       onPress={() => {
         navigation.navigate('SingleProduct', {product});
       }}>
+      <ProductActionLabel product={product} />
       <Image
         source={{uri: product.picture}}
         style={styles.trendingProductPicture}
@@ -25,7 +30,7 @@ const TrendingProduct: React.FC<TrendingProductProps> = ({product}) => {
         </CustomText>
       </View>
       <CustomText className="text-lg font-bold text-suplementary-700">
-        {parseFloat(product.price as any).toFixed(2)} RSD
+        {formatPriceRSD(product.actionPrice ?? product.price)}
       </CustomText>
     </Pressable>
   );

@@ -2,10 +2,11 @@ import apiClient from '../api';
 import {Offer, OfferEntityType, OfferType} from '../interfaces';
 
 const getOffersWithPagination = async (
-  entityType: OfferEntityType,
-  offerType: OfferType,
-  limit: number = 12,
-  page: number = 1,
+  page: number,
+  limit: number,
+  entityType?: OfferEntityType,
+  offerType?: OfferType,
+  mainPaige: boolean = false,
 ): Promise<{
   offers: Offer[];
   total: number;
@@ -19,6 +20,7 @@ const getOffersWithPagination = async (
       offerType,
       limit,
       page,
+      mainPaige,
     },
   });
   return response.data;
