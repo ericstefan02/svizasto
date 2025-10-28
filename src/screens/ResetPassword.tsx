@@ -14,6 +14,7 @@ import resetPasswordSchema, {
 } from '../validation/resetPasswordSchema';
 import {useCustomNavigation} from '../hooks/useCustomNavigation';
 import {useCustomRoute} from '../hooks/useCustomRoute';
+import CustomKeyboardAvoidingView from '../components/common/CustomKeyboardAvoidingView';
 
 const ResetPassword: React.FC = () => {
   const navigation = useCustomNavigation();
@@ -67,60 +68,63 @@ const ResetPassword: React.FC = () => {
   };
   return (
     <SafeAreaView className="flex-1 bg-neutral-50">
-      <ScrollView
-        contentContainerStyle={{flexGrow: 1}}
-        showsVerticalScrollIndicator={false}>
-        <View className="gap-6 items-center justify-center pb-4 grow max-w-[320px] mx-auto w-full">
-          <Image
-            source={require('../assets/img/logoTextVertical.png')}
-            style={{width: 200, height: 195}}
-            resizeMode="contain"
-          />
-          <CustomText className="text-3xl text-center leading-tight font-bold text-suplementary-700">
-            Promena lozinke
-          </CustomText>
-
-          <CustomText className="font-medium text-suplementary-700 leading-tight">
-            Unesite novu lozinku
-          </CustomText>
-          <Input
-            value={formik.values.password}
-            onChangeText={formik.handleChange('password')}
-            onBlur={formik.handleBlur('password')}
-            errorMessage={getFieldError(formik, 'password')}
-            placeholder="Lozinka"
-            secureTextEntry={isPasswordHidden}
-            appendIcon={isPasswordHidden ? 'eye-off' : 'eye'}
-            appendIconPress={() => setIsPasswordHidden(!isPasswordHidden)}
-          />
-          <Input
-            value={formik.values.confirmPassword}
-            onChangeText={formik.handleChange('confirmPassword')}
-            onBlur={formik.handleBlur('confirmPassword')}
-            errorMessage={getFieldError(formik, 'confirmPassword')}
-            placeholder="Potvrdi lozinku"
-            secureTextEntry={isConfirmPasswordHidden}
-            appendIcon={isConfirmPasswordHidden ? 'eye-off' : 'eye'}
-            appendIconPress={() =>
-              setIsConfirmPasswordHidden(!isConfirmPasswordHidden)
-            }
-          />
-          {showNotFoundError && (
-            <CustomText className="text-error leading-tight font-medium">
-              Žao nam je, korisnik za promenu lozinke nije pronađen
+      <CustomKeyboardAvoidingView>
+        <ScrollView
+          contentContainerStyle={{flexGrow: 1}}
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled">
+          <View className="gap-6 items-center justify-center pb-4 grow max-w-[320px] mx-auto w-full">
+            <Image
+              source={require('../assets/img/logoTextVertical.png')}
+              style={{width: 200, height: 195}}
+              resizeMode="contain"
+            />
+            <CustomText className="text-3xl text-center leading-tight font-bold text-suplementary-700">
+              Promena lozinke
             </CustomText>
-          )}
-          <Button
-            text="Promeni lozinku"
-            textSize="text-lg"
-            rounded="rounded-md"
-            paddingVertical="py-5"
-            stretched={true}
-            isLoading={loading}
-            onPress={() => formik.handleSubmit()}
-          />
-        </View>
-      </ScrollView>
+
+            <CustomText className="font-medium text-suplementary-700 leading-tight">
+              Unesite novu lozinku
+            </CustomText>
+            <Input
+              value={formik.values.password}
+              onChangeText={formik.handleChange('password')}
+              onBlur={formik.handleBlur('password')}
+              errorMessage={getFieldError(formik, 'password')}
+              placeholder="Lozinka"
+              secureTextEntry={isPasswordHidden}
+              appendIcon={isPasswordHidden ? 'eye-off' : 'eye'}
+              appendIconPress={() => setIsPasswordHidden(!isPasswordHidden)}
+            />
+            <Input
+              value={formik.values.confirmPassword}
+              onChangeText={formik.handleChange('confirmPassword')}
+              onBlur={formik.handleBlur('confirmPassword')}
+              errorMessage={getFieldError(formik, 'confirmPassword')}
+              placeholder="Potvrdi lozinku"
+              secureTextEntry={isConfirmPasswordHidden}
+              appendIcon={isConfirmPasswordHidden ? 'eye-off' : 'eye'}
+              appendIconPress={() =>
+                setIsConfirmPasswordHidden(!isConfirmPasswordHidden)
+              }
+            />
+            {showNotFoundError && (
+              <CustomText className="text-error leading-tight font-medium">
+                Žao nam je, korisnik za promenu lozinke nije pronađen
+              </CustomText>
+            )}
+            <Button
+              text="Promeni lozinku"
+              textSize="text-lg"
+              rounded="rounded-md"
+              paddingVertical="py-5"
+              stretched={true}
+              isLoading={loading}
+              onPress={() => formik.handleSubmit()}
+            />
+          </View>
+        </ScrollView>
+      </CustomKeyboardAvoidingView>
     </SafeAreaView>
   );
 };

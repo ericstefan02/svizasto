@@ -4,7 +4,7 @@ import productServices from '../services/productServices';
 
 const FALLBACK_PRICES = {
   min: 0,
-  max: 9999,
+  max: 99999,
 };
 
 export const usePriceRange = (categoryId: number | undefined) => {

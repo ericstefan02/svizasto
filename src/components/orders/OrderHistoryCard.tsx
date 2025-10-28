@@ -26,12 +26,14 @@ const OrderHistoryCard: React.FC<OrderHistoryCardProps> = ({
 
   const textByStatus = {
     PENDING: 'Nije dostavljeno',
+    PACKED: 'Spakovano',
     DELIVERED: 'Dostavljeno',
     CANCELED: 'Otkazano',
   };
 
   const dateByStatus = {
     PENDING: null,
+    PACKED: null,
     DELIVERED: order.deliveredDate,
     CANCELED: order.canceledDate,
   };
@@ -47,7 +49,7 @@ const OrderHistoryCard: React.FC<OrderHistoryCardProps> = ({
         className="rounded-md"
       />
       <View className="gap-2 flex-1">
-        <View className="flex-row justify-between items-center">
+        <View className="flex-row justify-between flex-wrap gap-3 items-center">
           <CustomText className="text-suplementary-700 font-medium">
             {formatDateEUtime(order.created_at)}
           </CustomText>

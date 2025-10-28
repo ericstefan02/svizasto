@@ -21,7 +21,7 @@ import Button from '../components/common/Button';
 import CustomModal from '../components/common/CustomModal';
 import ProductNutriScore from '../components/products/ProductNutriScore';
 import ProductActionLabel from '../components/products/ProductActionLabel';
-import {formatPriceRSD, formatDateEUtime} from '../utils';
+import {formatPriceRSD, formatDateEUtime, formatUnit} from '../utils';
 
 const SingleProduct: React.FC = () => {
   const route = useCustomRoute<'SingleProduct'>();
@@ -112,7 +112,7 @@ const SingleProduct: React.FC = () => {
             {product.supplier?.name}
           </CustomText>
           <CustomText className="text-suplementary-700 font-medium">
-            {product.weight} {product.unit}
+            {product.weight} {formatUnit(product.unit)}
           </CustomText>
           <View
             className={`bg-suplementary-100 rounded-3xl gap-4 ${
@@ -151,7 +151,7 @@ const SingleProduct: React.FC = () => {
               <View className="items-center justify-center -mt-2">
                 <CustomText className="leading-tight text-sm font-medium text-suplementary-700">
                   Akcija važi do:{' '}
-                  {formatDateEUtime(product.offer?.expirationDate)}
+                  {formatDateEUtime(product.offer?.expirationDate, false)}
                 </CustomText>
               </View>
             )}

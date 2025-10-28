@@ -92,8 +92,8 @@ const AppVersionHandler = () => {
     handleAppVersions();
   }, [setShowBootSplashScreen]);
 
-  const navigateToStoreScreen = (version: AppVersionType) => {
-    Linking.openURL(version.storeUrl);
+  const navigateToStoreScreen = async (version: AppVersionType) => {
+    await Linking.openURL(version.storeUrl);
   };
 
   if (loading) {

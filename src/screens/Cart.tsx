@@ -404,8 +404,7 @@ const Cart: React.FC = () => {
             modalTitle="Adrese"
             selectText="Izaberite adresu dostave"
             itemsEmptyMessage="Nemate sačuvanih adresa"
-            // TODO: isključiti za prvu verziju, pa dodati kasnije
-            // additionalControlButtonText="Dodaj adresu"
+            additionalControlButtonText="Dodaj adresu"
             onAdditionalControlButtonPress={() => {
               navigation.navigate('AddressCreationScreen');
               if (Platform.OS === 'ios') {

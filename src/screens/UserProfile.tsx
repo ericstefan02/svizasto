@@ -90,13 +90,12 @@ const UserProfile: React.FC = () => {
         navigation.navigate('UserOrdersHistory');
       },
     },
-    // TODO: za prvu verziju izostaviti, pa kasnije dodati
-    // {
-    //   text: 'Adrese',
-    //   onPress: () => {
-    //     setShowAddressesModal(true);
-    //   },
-    // },
+    {
+      text: 'Adrese',
+      onPress: () => {
+        setShowAddressesModal(true);
+      },
+    },
     {
       text: 'Pregled uštede',
       onPress: () => {

@@ -55,3 +55,11 @@ export const formatPriceRSD = (
 
   return formatter.format(numericPrice);
 };
+
+export const formatUnit = (unit: string) => {
+  if (unit === 'L') {
+    return unit;
+  } else {
+    return unit.toLowerCase();
+  }
+};

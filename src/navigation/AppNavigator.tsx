@@ -35,6 +35,8 @@ import TermsOfUse from '../screens/TermsOfUse';
 import PrivacyPolicy from '../screens/PrivacyPolicy';
 import ForgotPassword from '../screens/ForgotPassword';
 import ResetPassword from '../screens/ResetPassword';
+import {useLogin} from '../hooks/useLogin';
+import userServices from '../services/userServices';
 
 export type RootStackParamList = {
   Home: undefined;
@@ -83,6 +85,24 @@ const AppNavigator = () => {
   const setShowBootSplashScreen = useCommonStore(
     state => state.setShowBootSplashScreen,
   );
+
+  const {logout} = useLogin();
+
+  const logoutUserIfNeeded = async () => {
+    const user = useUserStore.getState().user;
+    let isLogoutNeeded = false;
+    if (user?.verifyExpirationDate) {
+      const currentDate = new Date();
+      const expirationDate = new Date(user.verifyExpirationDate);
+      if (currentDate > expirationDate) {
+        isLogoutNeeded = true;
+      }
+    }
+    if (isLogoutNeeded) {
+      await userServices.checkAndUnverifyExpiredUser(user!.id);
+      await logout();
+    }
+  };
 
   useEffect(() => {
     const getAllOrganizations = async () => {
@@ -150,6 +170,9 @@ const AppNavigator = () => {
     // Fetch data required across whole app
 
     const fetchData = async () => {
+      if (!isUserLoaded) {
+        return;
+      }
       const calls = [
         getAllOrganizations(),
         getPlatinumManufacturers(),
@@ -158,11 +181,14 @@ const AppNavigator = () => {
         getTrendingProducts(),
       ];
       await Promise.all(calls);
+      await logoutUserIfNeeded();
       setLoadingInitData(false);
       setShowBootSplashScreen(true);
     };
 
     fetchData();
+    // dodao zbog logoutUserIfNeeded
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isUserLoaded, setShowBootSplashScreen]);
 
   if (loadingInitData) {

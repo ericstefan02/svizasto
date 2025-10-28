@@ -38,18 +38,21 @@ const SingleUserOrder: React.FC = () => {
 
   const iconByStatus = {
     PENDING: 'bag-handle-outline',
+    PACKED: 'cube-outline',
     DELIVERED: 'bag-check-outline',
     CANCELED: 'trash-outline',
   };
 
   const textByStatus = {
     PENDING: 'Nije dostavljeno',
+    PACKED: 'Spakovano',
     DELIVERED: 'Dostavljeno',
     CANCELED: 'Otkazano',
   };
 
   const dateByStatus = {
     PENDING: null,
+    PACKED: null,
     DELIVERED: order.deliveredDate,
     CANCELED: order.canceledDate,
   };
@@ -101,6 +104,11 @@ const SingleUserOrder: React.FC = () => {
       );
       setOrder(canceledOrder);
       updateOrderInStore(canceledOrder);
+      Toast.show({
+        text1: 'Uspeh',
+        text2: 'Uspešno ste otkazali porudžbinu',
+        type: 'info',
+      });
     } catch (err: any) {
       const {status} = err.response;
       if (status === 403) {
@@ -241,7 +249,7 @@ const SingleUserOrder: React.FC = () => {
           <View className="h-px w-full bg-suplementary-700/30" />
           <View className="flex-row items-center justify-between">
             <CustomText className="text-suplementary-700 text-lg font-bold">
-              Ukupno u RSD ( sa PDV-om)
+              Ukupno ( sa PDV-om)
             </CustomText>
             <CustomText className="text-suplementary-500 text-lg font-bold">
               {formatPriceRSD(order.totalPrice)}

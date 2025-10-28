@@ -11,8 +11,8 @@ interface ForceUpdateScreenProps {
 }
 
 const ForceUpdateScreen: React.FC<ForceUpdateScreenProps> = ({appVersion}) => {
-  const navigateToStoreScreen = (version: AppVersionType) => {
-    Linking.openURL(version.storeUrl);
+  const navigateToStoreScreen = async (version: AppVersionType) => {
+    await Linking.openURL(version.storeUrl);
   };
 
   return (

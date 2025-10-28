@@ -2,6 +2,7 @@ import {SafeAreaView} from 'react-native-safe-area-context';
 import HeaderBasicBar from '../components/layout/HeaderBasicBar';
 import {Linking, ScrollView, View} from 'react-native';
 import CustomText from '../components/common/CustomText';
+import Toast from 'react-native-toast-message';
 
 const PrivacyPolicy: React.FC = () => {
   return (
@@ -11,8 +12,6 @@ const PrivacyPolicy: React.FC = () => {
         className="bg-neutral-50 rounded-t-3xl"
         showsVerticalScrollIndicator={false}>
         <View className="gap-6 px-6 pt-6 pb-4">
-          {/* FIXME: dodati prave podatke */}
-
           {/* NASLOV */}
           <CustomText className="text-xl font-bold text-suplementary-500">
             Politika Privatnosti aplikacije "Svi Za Sto"
@@ -20,7 +19,9 @@ const PrivacyPolicy: React.FC = () => {
 
           <CustomText className="text-base text-suplementary-700">
             Ova Politika Privatnosti objašnjava kako{' '}
-            <CustomText className="font-bold">[IME KOMPANIJE]</CustomText>{' '}
+            <CustomText className="font-bold">
+              Udruženje Srem Naša Kuća
+            </CustomText>{' '}
             ("mi", "naš" ili "nas") prikuplja, koristi, deli i štiti vaše lične
             podatke prilikom korišćenja naše aplikacije. Vaša privatnost nam je
             važna i obavezujemo se da zaštitimo vaše lične podatke u skladu sa
@@ -321,8 +322,17 @@ const PrivacyPolicy: React.FC = () => {
           <View className="ml-4">
             <CustomText
               className="text-base text-suplementary-700"
-              onPress={() => {
-                Linking.openURL('mailto:svizastodev@gmail.com');
+              onPress={async () => {
+                try {
+                  await Linking.openURL('mailto:svizastodev@gmail.com');
+                } catch {
+                  Toast.show({
+                    type: 'error',
+                    text1: 'Greška',
+                    text2:
+                      'Nije moguće otvoriti mail aplikaciju. Proverite da li je ispravno podešena.',
+                  });
+                }
               }}>
               • Email:{' '}
               <CustomText className="font-bold">

@@ -13,10 +13,9 @@ const TermsOfUse: React.FC = () => {
         className="bg-neutral-50 rounded-t-3xl"
         showsVerticalScrollIndicator={false}>
         <View className="gap-6 px-6 pt-6 pb-4">
-          {/* FIXME: dodati prave podatke */}
           {/* 1. NASLOV */}
           <CustomText className="text-xl font-bold text-suplementary-500">
-            Uslovi korišćenja aplikacije za poručivanje hrane i namirnica "Svi
+            Uslovi korišćenja aplikacije za poručivanje hrane, namirnica i kućnih potrepština "Svi
             Za Sto"
           </CustomText>
 
@@ -27,16 +26,16 @@ const TermsOfUse: React.FC = () => {
 
           <CustomText className="text-base text-suplementary-700 ">
             <CustomText className="font-bold">
-              Korišćenjem mobilne aplikacije "[IME APLIKACIJE]"
+              Korišćenjem mobilne aplikacije "Svi Za Sto"
             </CustomText>
             , pristajete na ove Uslove korišćenja, koji predstavljaju pravno
             obavezujući sporazum između Vas, kao Korisnika, i kompanije{' '}
             <CustomText className="font-bold">
               {' '}
-              [IME KOMPANIJE] [Pravna forma, npr. DOO]
+              Udruženje Srem Naša Kuća
             </CustomText>
             , sa sedištem u{' '}
-            <CustomText className="font-bold">[ADRESA, GRAD]</CustomText>, koja
+            <CustomText className="font-bold">Inđiji, Novosadska 2</CustomText>, koja
             je vlasnik i pružalac ove usluge (dalje u tekstu: "Pružalac
             Usluge").
           </CustomText>
@@ -193,7 +192,7 @@ const TermsOfUse: React.FC = () => {
           <CustomText className="text-base text-suplementary-700">
             Svi zaštićeni znakovi, logotipi, tekstovi i grafike dostupni u
             aplikaciji su vlasništvo kompanije{' '}
-            <CustomText className="font-bold">[IME KOMPANIJE]</CustomText> ili
+            <CustomText className="font-bold">Udruženje Srem Naša Kuća</CustomText> ili
             trećih lica. Njihova neovlašćena upotreba, umnožavanje,
             reprodukovanje ili distribuiranje bez prethodne pisane saglasnosti
             Pružaoca Usluge je{' '}
@@ -224,7 +223,7 @@ const TermsOfUse: React.FC = () => {
           </CustomText>
 
           <CustomText className="text-base text-suplementary-700">
-            <CustomText className="font-bold">[IME KOMPANIJE]</CustomText>{' '}
+            <CustomText className="font-bold">Udruženje Srem Naša Kuća</CustomText>{' '}
             zadržava pravo da u bilo kom trenutku promeni ove Uslove korišćenja,
             bez prethodne najave. Promene stupaju na snagu u trenutku
             objavljivanja.
@@ -235,7 +234,7 @@ const TermsOfUse: React.FC = () => {
             <CustomText className="font-bold">Republike Srbije</CustomText>, a
             nadležnost ima sud u{' '}
             <CustomText className="font-bold text-suplementary-500">
-              [GRAD]
+              Inđiji
             </CustomText>
             .
           </CustomText>

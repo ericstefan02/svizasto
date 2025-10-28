@@ -27,7 +27,7 @@ const CartProductCard: React.FC<CartProductCardProps> = ({
       const value =
         (productInCart.actionPrice || productInCart.price) *
         productInCart.quantity;
-      return formatPriceRSD(value, false);
+      return value;
     }
     return 0;
   }, [productInCart]);
@@ -61,9 +61,9 @@ const CartProductCard: React.FC<CartProductCardProps> = ({
       </View>
       <View className="flex-row items-center justify-between">
         <CustomText className="text-lg font-bold text-suplementary-500">
-          Cena artikala:{' '}
+          Ukupno:{' '}
           <CustomText className="text-suplementary-700">
-            {productPriceInCart}
+            {formatPriceRSD(productPriceInCart)}
           </CustomText>
         </CustomText>
       </View>

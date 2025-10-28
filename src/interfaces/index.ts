@@ -13,6 +13,7 @@ export interface Product {
   actionPrice: number | null;
   marketPrice: number | null;
   weight: number;
+  brutoWeight: number | null;
   unit: string;
   nutriScore: nutriScoreType | null;
   info: string;
@@ -80,6 +81,8 @@ export interface User {
   phoneNumber: string;
   additionalPhoneNumber?: string;
   userUniqueIdentifier: string;
+  verifyExpirationDate: string | null;
+  isVip: boolean | null;
   role: Role;
   organization: Organization;
   lastLoginTime: string;
@@ -90,6 +93,7 @@ export interface RegisterEmail {
   fullName: string;
   email: string;
   password: string;
+  userUniqueIdentifier: string;
   phoneNumber: string;
 }
 

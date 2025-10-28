@@ -38,17 +38,18 @@ const HeaderBar = () => {
     setIsSideModalOpen(false);
   };
 
-  const openContactMail = () => {
+  const openContactMail = async () => {
     try {
-      // TODO: dodati mejl
-      Linking.openURL('mailto:svizastodev@gmail.com');
-      setIsSideModalOpen(false);
+      await Linking.openURL('mailto:svizastodev@gmail.com');
     } catch {
       Toast.show({
         type: 'error',
         text1: 'Greška',
-        text2: 'Nije moguće otvoriti mail aplikaciju',
+        text2:
+          'Nije moguće otvoriti mail aplikaciju. Proverite da li je ispravno podešena.',
       });
+    } finally {
+      setIsSideModalOpen(false);
     }
   };
 

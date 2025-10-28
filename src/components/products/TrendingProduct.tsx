@@ -25,7 +25,10 @@ const TrendingProduct: React.FC<TrendingProductProps> = ({product}) => {
         style={styles.trendingProductPicture}
       />
       <View className="items-center justify-center min-h-[44px]">
-        <CustomText className="text-suplementary-700 font-medium w-[184px] text-center">
+        <CustomText
+          className="text-suplementary-700 font-medium w-[184px] text-center"
+          numberOfLines={2}
+          ellipsizeMode="tail">
           {product.name}
         </CustomText>
       </View>

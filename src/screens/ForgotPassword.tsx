@@ -13,6 +13,7 @@ import forgotPasswordInitSchema, {
 import userServices from '../services/userServices';
 import {getFieldError} from '../utils/formHelpers';
 import Toast from 'react-native-toast-message';
+import CustomKeyboardAvoidingView from '../components/common/CustomKeyboardAvoidingView';
 
 const ForgotPassword: React.FC = () => {
   const [loading, setLoading] = useState(false);
@@ -51,46 +52,49 @@ const ForgotPassword: React.FC = () => {
   return (
     <SafeAreaView className="flex-1 bg-suplementary-100">
       <HeaderBasicBar screenName="Zahtev za promenu lozinke" />
-      <ScrollView
-        className="bg-neutral-50 rounded-t-3xl"
-        contentContainerStyle={{flexGrow: 1}}
-        showsVerticalScrollIndicator={false}>
-        <View className="gap-6 items-center justify-center pt-6 pb-4 grow max-w-[320px] mx-auto w-full">
-          <Image
-            source={require('../assets/img/logoTextVertical.png')}
-            style={{width: 200, height: 195}}
-            resizeMode="contain"
-          />
-          <CustomText className="text-3xl text-center leading-tight font-bold text-suplementary-700">
-            Zaboravili ste lozinku?
-          </CustomText>
-
-          <CustomText className="font-medium text-suplementary-700 leading-tight">
-            Pošalji zahtev za promenu lozinke
-          </CustomText>
-          <Input
-            value={formik.values.email}
-            onChangeText={formik.handleChange('email')}
-            onBlur={formik.handleBlur('email')}
-            errorMessage={getFieldError(formik, 'email')}
-            placeholder="Email"
-          />
-          {showNotFoundError && (
-            <CustomText className="text-error leading-tight font-medium">
-              Žao nam je, korisnik sa ovim email-om nije pronađen
+      <CustomKeyboardAvoidingView>
+        <ScrollView
+          className="bg-neutral-50 rounded-t-3xl"
+          contentContainerStyle={{flexGrow: 1}}
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled">
+          <View className="gap-6 items-center justify-center pt-6 pb-4 grow max-w-[320px] mx-auto w-full">
+            <Image
+              source={require('../assets/img/logoTextVertical.png')}
+              style={{width: 200, height: 195}}
+              resizeMode="contain"
+            />
+            <CustomText className="text-3xl text-center leading-tight font-bold text-suplementary-700">
+              Zaboravili ste lozinku?
             </CustomText>
-          )}
-          <Button
-            text="Posalji zahtev"
-            textSize="text-lg"
-            rounded="rounded-md"
-            paddingVertical="py-5"
-            stretched={true}
-            isLoading={loading}
-            onPress={() => formik.handleSubmit()}
-          />
-        </View>
-      </ScrollView>
+
+            <CustomText className="font-medium text-suplementary-700 leading-tight">
+              Pošalji zahtev za promenu lozinke
+            </CustomText>
+            <Input
+              value={formik.values.email}
+              onChangeText={formik.handleChange('email')}
+              onBlur={formik.handleBlur('email')}
+              errorMessage={getFieldError(formik, 'email')}
+              placeholder="Email"
+            />
+            {showNotFoundError && (
+              <CustomText className="text-error leading-tight font-medium">
+                Žao nam je, korisnik sa ovim email-om nije pronađen
+              </CustomText>
+            )}
+            <Button
+              text="Posalji zahtev"
+              textSize="text-lg"
+              rounded="rounded-md"
+              paddingVertical="py-5"
+              stretched={true}
+              isLoading={loading}
+              onPress={() => formik.handleSubmit()}
+            />
+          </View>
+        </ScrollView>
+      </CustomKeyboardAvoidingView>
     </SafeAreaView>
   );
 };

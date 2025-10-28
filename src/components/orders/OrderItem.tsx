@@ -2,7 +2,7 @@ import {Image, StyleSheet, View} from 'react-native';
 import {OrderProduct} from '../../interfaces';
 import CustomText from '../common/CustomText';
 import {GlobalStyles} from '../../assets/style/GlobalStyles';
-import {formatPriceRSD} from '../../utils';
+import {formatPriceRSD, formatUnit} from '../../utils';
 
 interface OrderItemProps {
   item: OrderProduct;
@@ -19,7 +19,7 @@ const OrderItem: React.FC<OrderItemProps> = ({item}) => {
           {item.name}
         </CustomText>
         <CustomText className="text-suplementary-700">
-          {formatPriceRSD(item.price)}/{item.unit}
+          {formatPriceRSD(item.price)}/{formatUnit(item.unit)}
         </CustomText>
         <CustomText className="text-suplementary-500">
           Ukupno: {formatPriceRSD(item.price, false)} x{item.quantity} ={' '}

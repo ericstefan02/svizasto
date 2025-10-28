@@ -105,6 +105,16 @@ const getYearlysavings = async (userId: string): Promise<number> => {
   return response.data;
 };
 
+const checkAndUnverifyExpiredUser = async (userId: string): Promise<void> => {
+  await apiClient.patch(
+    'user/verify-expiration',
+    {},
+    {
+      params: {id: userId},
+    },
+  );
+};
+
 export default {
   login,
   logout,
@@ -118,4 +128,5 @@ export default {
   getYearlysavings,
   sendResetPasswordRequest,
   resetPassword,
+  checkAndUnverifyExpiredUser,
 };

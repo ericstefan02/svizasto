@@ -7,7 +7,7 @@ import ProductCartControl from './ProductCartControl';
 import CustomText from '../common/CustomText';
 import {GlobalStyles} from '../../assets/style/GlobalStyles';
 import ProductActionLabel from './ProductActionLabel';
-import {formatPriceRSD} from '../../utils';
+import {formatPriceRSD, formatUnit} from '../../utils';
 
 interface SearchProductCardProps {
   product: Product;
@@ -44,10 +44,10 @@ const SearchProductCard: React.FC<SearchProductCardProps> = ({
         </CustomText>
         <View>
           <CustomText className="text-suplementary-700 text-sm leading-tight">
-            {product.weight} {product.unit}
+            {product.weight} {formatUnit(product.unit)}
           </CustomText>
         </View>
-        <View className="mt-auto gap-0.5">
+        <View className="mt-auto mb-2 gap-0.5">
           <CustomText className="text-2xl text-suplementary-500 font-bold leading-tight">
             {formatPriceRSD(product.actionPrice || product.price, false)}{' '}
             <CustomText className="text-suplementary-500 font-medium text-sm">

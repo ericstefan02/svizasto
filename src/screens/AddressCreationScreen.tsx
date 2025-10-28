@@ -14,6 +14,7 @@ import addressServices from '../services/addressServices';
 import CustomSelectModal from '../components/common/CustomSelectModal';
 import Button from '../components/common/Button';
 import {useCustomRoute} from '../hooks/useCustomRoute';
+import CustomKeyboardAvoidingView from '../components/common/CustomKeyboardAvoidingView';
 
 interface AddressForm {
   district: District | null;
@@ -138,66 +139,70 @@ const AddressCreationScreen: React.FC = () => {
   return (
     <SafeAreaView className="flex-1 bg-suplementary-100">
       <HeaderBasicBar screenName={address ? 'Izmeni adresu' : 'Dodaj adresu'} />
-      <ScrollView
-        className="px-4 bg-neutral-50 rounded-t-3xl"
-        contentContainerStyle={{flexGrow: 1}}>
-        <View className="items-center justify-center grow max-w-[320px] mx-auto w-full gap-4">
-          <CustomSelectModal
-            items={cities}
-            itemText={'name'}
-            modalTitle="Gradovi"
-            selectText="Izaberite grad"
-            selectedValue={formik.values.city}
-            errorMessage={getFieldError(formik, 'city')}
-            onSelect={city => {
-              formik.setFieldValue('city', city);
-              formik.setFieldError('city', '');
-            }}
-            onClear={() => {
-              formik.setFieldValue('city', null);
-            }}
-          />
-          <CustomSelectModal
-            items={districts}
-            itemText={'name'}
-            disabled={!formik.values.city}
-            modalTitle="Opštine"
-            selectText="Izaberite opštinu"
-            selectedValue={formik.values.district}
-            errorMessage={getFieldError(formik, 'district')}
-            onSelect={district => {
-              formik.setFieldValue('district', district);
-              formik.setFieldError('district', '');
-            }}
-            onClear={() => {
-              formik.setFieldValue('district', null);
-            }}
-          />
-          <Input
-            value={formik.values.street}
-            onChangeText={formik.handleChange('street')}
-            onBlur={formik.handleBlur('street')}
-            errorMessage={getFieldError(formik, 'street')}
-            placeholder="Adresa"
-          />
-          <Input
-            value={formik.values.label}
-            onChangeText={formik.handleChange('label')}
-            onBlur={formik.handleBlur('label')}
-            errorMessage={getFieldError(formik, 'label')}
-            placeholder="Naziv"
-          />
-          <Button
-            text={address ? 'Izmeni adresu' : 'Dodaj adresu'}
-            textSize="text-lg"
-            rounded="rounded-md"
-            paddingVertical="py-5"
-            stretched={true}
-            isLoading={loading}
-            onPress={() => formik.handleSubmit()}
-          />
-        </View>
-      </ScrollView>
+      <CustomKeyboardAvoidingView>
+        <ScrollView
+          className="px-4 bg-neutral-50 rounded-t-3xl"
+          contentContainerStyle={{flexGrow: 1}}
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled">
+          <View className="items-center justify-center grow max-w-[320px] mx-auto w-full gap-4">
+            <CustomSelectModal
+              items={cities}
+              itemText={'name'}
+              modalTitle="Gradovi"
+              selectText="Izaberite grad"
+              selectedValue={formik.values.city}
+              errorMessage={getFieldError(formik, 'city')}
+              onSelect={city => {
+                formik.setFieldValue('city', city);
+                formik.setFieldError('city', '');
+              }}
+              onClear={() => {
+                formik.setFieldValue('city', null);
+              }}
+            />
+            <CustomSelectModal
+              items={districts}
+              itemText={'name'}
+              disabled={!formik.values.city}
+              modalTitle="Opštine"
+              selectText="Izaberite opštinu"
+              selectedValue={formik.values.district}
+              errorMessage={getFieldError(formik, 'district')}
+              onSelect={district => {
+                formik.setFieldValue('district', district);
+                formik.setFieldError('district', '');
+              }}
+              onClear={() => {
+                formik.setFieldValue('district', null);
+              }}
+            />
+            <Input
+              value={formik.values.street}
+              onChangeText={formik.handleChange('street')}
+              onBlur={formik.handleBlur('street')}
+              errorMessage={getFieldError(formik, 'street')}
+              placeholder="Adresa"
+            />
+            <Input
+              value={formik.values.label}
+              onChangeText={formik.handleChange('label')}
+              onBlur={formik.handleBlur('label')}
+              errorMessage={getFieldError(formik, 'label')}
+              placeholder="Naziv"
+            />
+            <Button
+              text={address ? 'Izmeni adresu' : 'Dodaj adresu'}
+              textSize="text-lg"
+              rounded="rounded-md"
+              paddingVertical="py-5"
+              stretched={true}
+              isLoading={loading}
+              onPress={() => formik.handleSubmit()}
+            />
+          </View>
+        </ScrollView>
+      </CustomKeyboardAvoidingView>
     </SafeAreaView>
   );
 };

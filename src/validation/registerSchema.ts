@@ -37,12 +37,7 @@ const registerSchema = yup.object().shape({
         .oneOf([yup.ref('password')], 'Lozinke se ne podudaraju'),
     otherwise: schema => schema.notRequired(),
   }),
-  userUniqueIdentifier: yup.string().when('organization', {
-    is: (organization: any) =>
-      organization?.name === 'Udruženje penzionerski servis',
-    then: schema => schema.required('Registarski broj je obavezan'),
-    otherwise: schema => schema.notRequired(),
-  }),
+  userUniqueIdentifier: yup.string().required('Jedinstveni broj je obavezan'),
   organization: yup.object().required('Organizacija je obavezna'),
   childOrganization: yup.object().when('organization', {
     is: (organization: any) =>
