@@ -51,6 +51,7 @@ const AppVersionHandler = () => {
     const getAppVersions = async () => {
       try {
         const response = await appVersionServices.getAppVersions();
+        console.log('App versions fetched:', response);
         return response;
       } catch (err) {
         console.log('Error while fetching app versions', err);

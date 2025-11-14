@@ -1,4 +1,4 @@
-package com.foodapp
+package com.svizasto.svizasto
 
 import android.app.Application
 import com.facebook.react.PackageList
