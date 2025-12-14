@@ -2,7 +2,7 @@ import {SafeAreaView} from 'react-native-safe-area-context';
 import {useCustomRoute} from '../hooks/useCustomRoute';
 import HeaderBasicBar from '../components/layout/HeaderBasicBar';
 import Input from '../components/common/Input';
-import {useCallback, useEffect, useMemo, useState} from 'react';
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {ActivityIndicator, FlatList, ListRenderItem, View} from 'react-native';
 import {Category, Product, ProductSearchFilters} from '../interfaces';
 import SearchProductCard from '../components/products/SearchProductCard';
@@ -31,7 +31,19 @@ const ProductsSearch: React.FC = () => {
     category?.id === 0 ? undefined : category?.id,
   );
 
-  const {min, max} = usePriceRange(categoryId);
+  const {min, max, isPriceRangeLoading} = usePriceRange(categoryId);
+
+  const [isPriceFilterApplied, setIsPriceFilterApplied] = useState(false);
+
+  const productsFlatList = useRef<FlatList<Product>>(null);
+
+  const scrollFlatListToTop = () => {
+    productsFlatList.current?.scrollToOffset({offset: 0, animated: true});
+  };
+
+  useEffect(() => {
+    setIsPriceFilterApplied(false);
+  }, [categoryId]);
 
   useEffect(() => {
     setMinPrice(min);
@@ -40,6 +52,8 @@ const ProductsSearch: React.FC = () => {
 
   const [minPrice, setMinPrice] = useState(min);
   const [maxPrice, setMaxPrice] = useState(max);
+
+  const lastFetchedParams = useRef<string>('');
 
   const parentCategoryTab = useMemo(() => {
     if (category) {
@@ -70,6 +84,8 @@ const ProductsSearch: React.FC = () => {
   const {page, setTotal, loading, setLoading, increasePageIfPossible, setPage} =
     usePagination({limit: LIMIT});
 
+  const [loadingFirstPage, setLoadingFirstPage] = useState(false);
+
   const [products, setProducts] = useState<Product[]>([]);
 
   const debouncedSearch = useDebouncedState(search, SEARCH_DELAY);
@@ -85,12 +101,26 @@ const ProductsSearch: React.FC = () => {
       }
       setActiveCategoryTab(categoryParam);
       setPage(1);
+      scrollFlatListToTop();
       setCategoryId(categoryParam.id);
     },
     // ovo je dodato zbog category id-ja
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [setPage, setCategoryId, navigation],
   );
+
+  useEffect(() => {
+    const shouldBeVisible = (loading || isPriceRangeLoading) && page === 1;
+
+    if (shouldBeVisible) {
+      setLoadingFirstPage(true);
+    } else {
+      const timer = setTimeout(() => {
+        setLoadingFirstPage(false);
+      }, 50);
+      return () => clearTimeout(timer);
+    }
+  }, [loading, isPriceRangeLoading, page]);
 
   const renderItem: ListRenderItem<Product> = useCallback(({item, index}) => {
     return (
@@ -101,6 +131,7 @@ const ProductsSearch: React.FC = () => {
   const handleSearchInput = (val: string) => {
     if (val !== search) {
       setPage(1);
+      scrollFlatListToTop();
     }
     setSearch(val);
   };
@@ -114,33 +145,56 @@ const ProductsSearch: React.FC = () => {
     setSupplierId(manufacturer?.id);
     setMinPrice(minPriceFilter);
     setMaxPrice(maxPriceFilter);
+    setIsPriceFilterApplied(true);
     setPage(1);
+    scrollFlatListToTop();
     setIsFiltersModalVisible(false);
   };
 
   const handleResetFilters = () => {
     setPage(1);
+    scrollFlatListToTop();
     setSupplierId(undefined);
     setMinPrice(min);
     setMaxPrice(max);
+    setIsPriceFilterApplied(false);
     setIsFiltersModalVisible(false);
   };
 
   useEffect(() => {
     const fetchItems = async () => {
-      if (loading) {
+      if (loading || isPriceRangeLoading) {
         return;
       }
+
+      const effectiveMin = isPriceFilterApplied ? minPrice : min;
+      const effectiveMax = isPriceFilterApplied ? maxPrice : max;
+
+      const currentParams = JSON.stringify({
+        page,
+        LIMIT,
+        debouncedSearch,
+        categoryId,
+        supplierId,
+        min: effectiveMin,
+        max: effectiveMax,
+      });
+
+      if (lastFetchedParams.current === currentParams) {
+        return;
+      }
+
       try {
         setLoading(true);
+        lastFetchedParams.current = currentParams;
         const response = await productServices.getProductsWithPagination(
           page,
           LIMIT,
           debouncedSearch,
           categoryId,
           supplierId,
-          minPrice,
-          maxPrice,
+          effectiveMin,
+          effectiveMax,
         );
         if (page === 1) {
           setProducts(response.items);
@@ -150,6 +204,7 @@ const ProductsSearch: React.FC = () => {
         setTotal(response.total);
       } catch (err) {
         console.log('Error while fetching products');
+        lastFetchedParams.current = '';
       } finally {
         setLoading(false);
       }
@@ -160,12 +215,16 @@ const ProductsSearch: React.FC = () => {
   }, [
     page,
     debouncedSearch,
+    isPriceRangeLoading,
     categoryId,
     supplierId,
     minPrice,
     maxPrice,
     setLoading,
     setTotal,
+    isPriceFilterApplied,
+    min,
+    max,
   ]);
 
   const returnScreenName = () => {
@@ -209,6 +268,7 @@ const ProductsSearch: React.FC = () => {
           </View>
         )}
         <FlatList
+          ref={productsFlatList}
           className="px-4 my-3"
           data={products}
           renderItem={renderItem}
@@ -216,10 +276,12 @@ const ProductsSearch: React.FC = () => {
           onEndReached={increasePageIfPossible}
           showsVerticalScrollIndicator={false}
           contentContainerClassName={`${products.length ? '' : 'my-auto'} py-1`}
-          ListEmptyComponent={<EmptyProductsFlatList loading={loading} />}
+          ListEmptyComponent={
+            <EmptyProductsFlatList loading={loading || isPriceRangeLoading} />
+          }
           ListFooterComponent={
             <>
-              {loading && (
+              {loading && page > 1 && (
                 <ActivityIndicator
                   className="my-4"
                   size="large"
@@ -229,6 +291,11 @@ const ProductsSearch: React.FC = () => {
             </>
           }
         />
+        {loadingFirstPage && (
+          <View className="absolute top-0 bottom-0 left-0 right-0 items-center justify-center bg-neutral-50/50 rounded-t-3xl z-50">
+            <ActivityIndicator size="large" color={colors.suplementary_500} />
+          </View>
+        )}
       </View>
       <CartShortcut />
       <ProductsFilters

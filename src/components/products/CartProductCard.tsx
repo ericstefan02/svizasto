@@ -7,7 +7,7 @@ import {useMemo} from 'react';
 import {useCustomNavigation} from '../../hooks/useCustomNavigation';
 import CustomText from '../common/CustomText';
 import {GlobalStyles} from '../../assets/style/GlobalStyles';
-import {formatPriceRSD} from '../../utils';
+import {formatPriceRSD, formatUnit} from '../../utils';
 
 interface CartProductCardProps {
   product: CartProduct;
@@ -53,9 +53,10 @@ const CartProductCard: React.FC<CartProductCardProps> = ({
           <CustomText className="text-sm font-medium text-suplementary-500">
             {product.supplier.name}
           </CustomText>
-          <CustomText className="text-suplementary-500 font-bold">
+          <CustomText className="text-suplementary-500 font-bold text-sm">
             {formatPriceRSD(product.actionPrice || product.price)} /{' '}
-            {product.unit.toLowerCase()}
+            {product.weight}
+            {formatUnit(product.unit)}
           </CustomText>
         </View>
       </View>

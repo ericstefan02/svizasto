@@ -41,6 +41,11 @@ const ProductsFilters: React.FC<ProductFiltersProps> = ({
   const [minPrice, setMinPrice] = useState(minPriceProp);
   const [maxPrice, setMaxPrice] = useState(maxPriceProp);
 
+  useEffect(() => {
+    setMinPrice(minPriceProp);
+    setMaxPrice(maxPriceProp);
+  }, [minPriceProp, maxPriceProp]);
+
   const areFiltersApplied = () => {
     return (
       manufacturer !== null ||

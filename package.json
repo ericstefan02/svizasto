@@ -40,6 +40,11 @@
     "yup": "^1.6.1",
     "zustand": "^5.0.5"
   },
+  "overrides": {
+    "nativewind": {
+      "react-native-css-interop": "0.1.22"
+    }
+  },
   "devDependencies": {
     "@babel/core": "^7.25.2",
     "@babel/preset-env": "^7.25.3",

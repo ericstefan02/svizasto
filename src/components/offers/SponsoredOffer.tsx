@@ -1,6 +1,7 @@
-import {Image, Pressable, StyleSheet} from 'react-native';
+import {Image, StyleSheet} from 'react-native';
 import {Offer, OfferEntityType} from '../../interfaces';
 import {useCustomNavigation} from '../../hooks/useCustomNavigation';
+import {Pressable} from 'react-native-gesture-handler';
 
 interface SponsoredOfferProps {
   offer: Offer;

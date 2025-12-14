@@ -12,20 +12,35 @@ export const usePriceRange = (categoryId: number | undefined) => {
     maxPrice: FALLBACK_PRICES.max,
     minPrice: FALLBACK_PRICES.min,
   });
+  const [isLoading, setIsLoading] = useState(false);
+  const [fetchedCategoryId, setFetchedCategoryId] = useState<
+    number | undefined | null
+  >(null);
   useEffect(() => {
     const fetchPriceRange = async () => {
-      const response = await productServices.getItemsInCategoryPriceRange(
-        categoryId,
-      );
-      if (response) {
-        setPriceRange(response);
+      setIsLoading(true);
+
+      try {
+        const response = await productServices.getItemsInCategoryPriceRange(
+          categoryId,
+        );
+        if (response) {
+          setFetchedCategoryId(categoryId);
+          setPriceRange(response);
+        }
+      } catch (error) {
+        console.error('Failed to fetch price range:', error);
+      } finally {
+        setIsLoading(false);
       }
     };
+
     fetchPriceRange();
   }, [categoryId]);
 
   return {
     min: priceRange.minPrice,
     max: priceRange.maxPrice,
+    isPriceRangeLoading: isLoading || categoryId !== fetchedCategoryId,
   };
 };
