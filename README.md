@@ -41,3 +41,24 @@ npm install
 # Install iOS Pods
 cd ios && pod install && cd ..
 ```
+
+### Running the App
+
+```bash
+# Start the Metro Bundler
+npm start
+
+# Run on iOS Simulator
+npm run ios
+
+# Run on Android Emulator
+npm run android
+```
+
+## 🧪 Testing
+
+Jest and React Test Renderer are configured for component and logic testing.
+
+```bash
+npm run test
+```
